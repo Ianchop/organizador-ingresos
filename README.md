@@ -1,6 +1,6 @@
 # Organizador de dos ingresos
 
-Página para preparar a la vez los ingresos a Medicina 2027 de la UNS y de la UNICEN: calendario editable, 111 temas con resumen, láminas y tablas, casos para practicar, trámites y un estudio de la competencia por los 64 lugares de la UNS.
+Página para preparar a la vez los ingresos a Medicina 2027 de la UNS y de la UNICEN: calendario editable, 111 temas con resumen, láminas y tablas, un ejemplo de examen resuelto en cada tema de la UNS, casos para practicar, trámites y un estudio de la competencia por los 64 lugares de la UNS.
 
 Se abre en https://ianchop.github.io/organizador-ingresos/
 
