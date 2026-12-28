@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Organizador de dos ingresos</title>
-<meta name="description" content="Página personal, no oficial, para preparar a la vez los ingresos a Medicina 2027 de la UNS y de la UNICEN: calendario editable, 111 temas con resumen, láminas, tablas y preguntas, y casos para practicar.">
+<meta name="description" content="Página personal, no oficial, para preparar a la vez los ingresos a Medicina 2027 de la UNS y de la UNICEN: calendario editable, 111 temas con resumen, láminas, tablas y preguntas, casos para practicar y un estudio de la competencia por los 64 lugares de la UNS.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%231f48d1' d='M0 0h15v32H0z'/%3E%3Cpath fill='%23ffc01f' d='M17 0h15v32H17z'/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -11,7 +11,7 @@
 <style>
 :root{color-scheme:light dark;
 --paper:light-dark(#fff,#14171d);--ink:light-dark(#15171c,#f1f2f4);--soft:light-dark(#555b66,#a8aeb9);
---uns:light-dark(#1f48d1,#86a3ff);--unc:light-dark(#ffc01f,#ffcb48);--borde:light-dark(#b88500,#ffcb48);--tp:light-dark(#8a5600,#b67d22);--red:light-dark(#c91d26,#ff8078);
+--uns:light-dark(#1f48d1,#86a3ff);--uns2:light-dark(#8ba2ea,#435aa8);--unc:light-dark(#ffc01f,#ffcb48);--borde:light-dark(#b88500,#ffcb48);--tp:light-dark(#8a5600,#b67d22);--red:light-dark(#c91d26,#ff8078);
 --azul:light-dark(#1f48d1,#17307f);--ama:light-dark(#ffc01f,#6a4700);--amatxt:light-dark(#15171c,#fff);
 --line:color-mix(in srgb,var(--ink) 17%,transparent);--roce:color-mix(in srgb,var(--ink) 9%,transparent)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -125,7 +125,7 @@ h3{font-size:23px}
 .f{display:grid;gap:5px;font-weight:600}
 .f input,.f select,.f textarea,.tar textarea,.tar input[type=date]{width:100%;min-height:44px;padding:9px 10px;border:1px solid var(--soft);background:var(--paper);font-weight:400;font-size:16px}
 textarea{field-sizing:content;resize:vertical;line-height:1.4}
-#re textarea{min-height:200px}[data-c=pcaso],[data-c=plista]{min-height:148px}[data-c=pcons],[data-c=tnota]{min-height:88px}
+#re textarea{min-height:200px}[data-c=pcaso],[data-c=plista],[data-c=opega]{min-height:148px}[data-c=opega]{max-height:300px;overflow:auto}[data-c=pcons],[data-c=tnota]{min-height:88px}
 
 /* Panel de un día o de un tema */
 dialog{width:min(100%,560px);max-width:none;height:100dvh;max-height:none;margin:0 0 0 auto;border:0;padding:0;background:var(--paper);color:var(--ink);overflow-y:auto;overscroll-behavior:contain;scroll-padding-top:84px}
@@ -281,6 +281,38 @@ figcaption{font-size:15px;line-height:1.4;color:var(--soft);max-width:34em;margi
 .sie3 .b{flex:1;justify-content:center;padding:0 6px}
 }
 
+/* Competencia: un círculo es una persona */
+.pz{display:block;width:100%;height:auto;margin:14px 0 16px}
+.pz path{fill:none;stroke-linecap:round;stroke-width:7.6}.z1{stroke:var(--uns)}.z2,.z3{stroke:var(--uns2)}.pz .z4{stroke:var(--paper);stroke-width:5}
+.ley{display:grid;gap:6px;line-height:1.35}.ley li{display:flex;gap:9px}.ley i{flex:none;width:14px;height:14px;margin-top:4px;border-radius:50%}
+.c1{background:var(--uns)}.c2{background:var(--uns2)}.c3{box-shadow:inset 0 0 0 1.6px var(--uns2)}
+.cuan{display:grid;grid-template-columns:minmax(0,1fr) 88px;gap:14px;align-items:center;margin-top:18px;padding-top:14px;border-top:3px solid var(--ink)}
+.cuan input{width:100%;height:50px;padding:0 4px;border:1px solid var(--soft);background:none;text-align:center;font-size:26px;font-weight:800;font-stretch:75%}
+.gc .ley{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:15px;margin-top:12px}.gc .ley i{border-radius:3px;margin-top:3px}
+.gc figcaption{margin-left:0}
+.tg{font-weight:700;margin-bottom:10px}
+.cols{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.cols>*{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;text-align:center}
+.cols button{height:252px}
+.cols i{display:block;width:min(24px,72%)}.cols b+i{border-radius:4px 4px 0 0}
+.cols b{font-size:15px;font-weight:600;font-stretch:72%;line-height:1.2}
+.cols span{width:100%;border-top:1px solid var(--soft);padding:6px 0 5px;font-size:14px;font-stretch:75%;line-height:1}
+.cols [aria-pressed=true]{background:var(--roce)}.cols [aria-pressed=true]>*{font-weight:800}
+@media(hover:hover){.cols button:hover{background:var(--roce)}}
+.ho>*{min-height:190px}
+.dicho{margin-top:12px;min-height:3em}
+.hb{display:grid;gap:10px}.hb li{display:grid;grid-template-columns:108px minmax(0,1fr);gap:10px;align-items:center}
+.hb div{display:flex;align-items:center;gap:8px}.hb i{height:24px;border-radius:0 4px 4px 0}
+.cz text{font-size:14px;fill:var(--soft)}.cz .vl{font-size:17px;font-weight:800;fill:var(--ink)}
+.gr0{fill:none;stroke:var(--line)}.bd{fill:var(--uns);opacity:.13}.ln{fill:none;stroke:var(--uns);stroke-width:2.5;stroke-linejoin:round}.pn{fill:var(--uns);stroke:var(--paper);stroke-width:2}
+.nu tr>*,.nu tr>:last-child{padding-right:0;padding-left:14px;text-align:right}.nu tr>:first-child{padding-left:0;text-align:left}
+.nu td{white-space:nowrap}.este>*{font-weight:800}
+.nr{white-space:nowrap}
+@media(min-width:600px) and (max-width:959px){.per{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:center}.dicho{min-height:0}}
+@media(max-width:400px){.nu tr>*,.nu tr>:last-child{padding-left:8px}.nu thead th{font-stretch:80%}}
+.paso{display:grid;gap:14px}.paso dl{gap:11px}.paso dl>div{display:grid;grid-template-columns:52px minmax(0,1fr);gap:0}
+.ver{display:grid;gap:20px}.des .ley{padding:0;list-style:none}
+.fu dt{margin-bottom:2px}
 .datos .txt{align-content:start}
 .datos h2{font-size:clamp(26px,3vw,34px)}
 dl{display:grid;gap:14px;align-content:start}
@@ -288,7 +320,7 @@ main dl{margin-top:22px;max-width:60em}
 dt{font-weight:700}
 dd p+p{margin-top:8px}
 .fu{font-size:15px}
-@media(max-width:719px){#estado{display:none}nav{gap:clamp(8px,2.7vw,20px)}nav a{font-size:clamp(15px,4.15vw,18px);font-stretch:75%}}
+@media(max-width:719px){#estado{display:none}nav{gap:clamp(6px,2.3vw,20px)}nav a{position:relative;font-size:clamp(13px,3.9vw,18px);font-stretch:62%}nav a::after{content:"";position:absolute;inset:0 -4px}}
 @media(min-width:960px){
 .cima>div{grid-template-columns:minmax(0,1fr) minmax(0,480px);align-items:start}
 .cima .hoja{grid-row:span 2;grid-column:2}
@@ -311,6 +343,7 @@ dl>div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px}
 .dos+.dos>section{padding-top:0}
 .sw{grid-template-columns:200px minmax(0,1fr) 170px;align-items:center;gap:20px}.sw .cab{display:contents}.sw .tot{order:1;flex-direction:column;align-items:flex-end}
 }
+@media(min-width:960px) and (max-width:1139px){.cima .mio dl>div{grid-template-columns:minmax(0,1fr);gap:1px}}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .foto img{filter:brightness(.9)}}
 :root[data-theme=dark] .foto img{filter:brightness(.9)}
 .pasa{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:26px clamp(28px,4vw,60px);margin-top:14px}.pasa>div{display:grid;gap:14px;align-content:start}.pasa textarea[data-c=pegado]{min-height:112px;max-height:180px;overflow:auto;word-break:break-all}
@@ -319,7 +352,7 @@ dl>div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px}
 <body>
 
 <nav aria-label="Secciones">
-<a href="#calendario">Calendario</a><a href="#temas">Temas</a><a href="#practicar">Practicar</a><a href="#estudio">Estudio</a><a href="#preparacion">Preparación</a>
+<a href="#calendario">Calendario</a><a href="#temas">Temas</a><a href="#practicar">Practicar</a><a href="#estudio">Estudio</a><a href="#competencia">Competencia</a><a href="#preparacion">Preparación</a>
 <p id="estado"></p>
 </nav>
 <div id="app"></div>
@@ -331,7 +364,7 @@ dl>div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px}
 // Tiene la misma forma que la base de la versión de Claude, así el resto de la página es igual en las dos.
 (()=>{
 if(window.claude)return;
-const P='dos-ingresos-dato-',VALE=/^(dia-\d{4}-\d\d-\d\d|(tema|tarea|preg|prac)-[\w-]{1,60}|puntajes|notas)$/,oyen=new Set();
+const P='dos-ingresos-dato-',VALE=/^(dia-\d{4}-\d\d-\d\d|(tema|tarea|preg|prac)-[\w-]{1,60}|orden-20\d\d|puntajes|notas|competencia)$/,oyen=new Set();
 const lee=i=>{try{const v=JSON.parse(localStorage.getItem(P+i));return v&&typeof v=='object'&&!Array.isArray(v)?v:null}catch{return null}};
 const anota=(i,v)=>v?localStorage.setItem(P+i,JSON.stringify(v)):localStorage.removeItem(P+i);
 const todo=()=>{const o={};for(let k=0;k<localStorage.length;k++){const c=localStorage.key(k);if(!c.startsWith(P))continue;const i=c.slice(P.length),v=VALE.test(i)&&lee(i);if(v)o[i]=v}return o};
@@ -2116,7 +2149,7 @@ const preparacion=()=>{const cu=cuenta('uns','UNS','El examen'),cn=cuenta('fin',
 <div><dt>12 de febrero</dt><dd>Vence la certificación del TAU.</dd></div>
 <div><dt>26 de febrero</dt><dd>Termina el módulo.</dd></div>
 <div><dt>5 de marzo</dt><dd>Examen. En 2026 fue presencial, en papel, con 20 preguntas y 4 horas, y había que estar 45 minutos antes con el DNI.</dd></div>
-<div><dt>22 de marzo</dt><dd>Se publica el orden de mérito. Hay 64 lugares.</dd></div>
+<div><dt>22 de marzo</dt><dd>Se publica el orden de mérito. Hay 64 lugares: en <a href="#competencia">Competencia</a> está cuánta gente los busca.</dd></div>
 </dl>
 <p class="fu">Fuentes: <a target="_blank" rel="noopener" href="https://cienciasdelasalud.uns.edu.ar/docs/resoluciones/DCS/2026/682%20-%20Calendario%20M%C3%B3dulo%20de%20ingreso%20Medicina%202027.pdf">fechas del módulo y del examen</a>, <a target="_blank" rel="noopener" href="https://cienciasdelasalud.uns.edu.ar/docs/resoluciones/DCS/2026/355%20-%20Calendario%20ingreso%20Medicina%202027.pdf">fechas del TAU</a>, <a target="_blank" rel="noopener" href="https://cienciasdelasalud.uns.edu.ar/docs/resoluciones/DDCS/2025/125%20-%20Reglamento%20M%C3%B3dulo%20de%20Ingreso%20a%20Medicina.pdf">reglamento 2026</a> y <a target="_blank" rel="noopener" href="https://cienciasdelasalud.uns.edu.ar/ingreso-de-medicina/">página del ingreso</a>.</p></section>
 <section class="ama"><h2>UNICEN: fechas y requisitos</h2><dl>
@@ -2179,6 +2212,221 @@ const ajustes=t=>{const k=AREA[t.a][0];return`<label class="f">Tema<textarea row
 <label class="f">Área<select data-c="tarea-a"${ro()}>${(k=='u'?DE_U:DE_N).map(a=>`<option value="${a}"${a==t.a?' selected':''}>${AREA[a][2]}</option>`).join('')}</select></label>
 ${k=='u'?`<div class="f" role="group" aria-label="Preguntas en exámenes">Preguntas en exámenes<div class="tres">${EX.map(y=>`<label>20${y}<select data-c="tveces" data-y="${y}"${ro()}>${[0,1,2,3,4].map(q=>`<option${q==(t.y[y]||0)?' selected':''}>${q}</option>`).join('')}</select></label>`).join('')}</div></div>`:''}
 <div class="bot"><button class="b" data-h="temax"${ro()}>Borrar tema</button></div>`};
+
+// ───── Competencia: cuántos se anotan, cuántos rinden y cuántos entran a Medicina en la UNS
+// Lo que en pantalla lleva * es una cuenta de esta página: no está publicado
+const LUGARES=64,ANOTADOS=460;
+const LLEGA={p:1582/2942,b:308/591,a:245/440,t:287/440}; // parte de los anotados que rindió: 2017 a 2021, 2022, 2017; y la que en 2017 cumplía los requisitos
+// Año, anotados, rindieron, entraron, marcas y lugares. a: anotados estimados; r: rindieron estimado; h: es cuántos estaban en condiciones; c: es el cupo; s: no se sabe cuántos entraron
+const HIST=[[2005,80,0,37,'',60],[2006,60,39,34,'h',60],[2007,62,41,37,'h',60],[2011,173,0,60,'c'],[2016,0,0,62],[2017,440,245,76],[2018,675,361,62,'ar'],[2019,609,325,66,'ar'],[2020,609,325,64,'ars'],[2021,609,325,64,'rc'],[2022,591,308,64,'hc'],[2023,560,300,64],[2024,582,310,64,'hc'],[2025,693,373,64,'rc'],[2026,550,296,64,'rc'],[2027,460,0,64,'rc']];
+const dec=(x,d=1)=>x.toFixed(d).replace('.',','),mil=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g,'.');
+const enLista=()=>{const v=+S.get('competencia')?.r;return v>=LUGARES?lim(v,LUGARES,ANOTADOS):0},rinden=()=>enLista()||Math.round(ANOTADOS*LLEGA.p);
+const unaDe=n=>`una de cada ${['','una','dos','tres','cuatro','cinco','seis','siete','ocho'][Math.round(n/LUGARES)]}`;
+// Curva normal: qué parte queda por debajo de z, y qué z deja arriba a una parte p
+const fi=z=>{const t=1/(1+.2316419*Math.abs(z)),q=Math.exp(-z*z/2)/Math.sqrt(2*Math.PI)*t*(.31938153+t*(-.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));return z<0?q:1-q};
+const zeta=p=>{let a=-5,b=5;for(let i=0;i<60;i++){const m=(a+b)/2;1-fi(m)>p?a=m:b=m}return a};
+// Cuántos puntos se separan las notas y cuántos mueve el azar, con la confiabilidad publicada del examen: bajo, medio y alto
+const SEPARA=[37,54,76],AZAR=[14.3,19.4,24.4];
+const puestos=n=>{const z=zeta(LUGARES/n),d=Math.exp(-z*z/2)/Math.sqrt(2*Math.PI);return SEPARA.map(s=>Math.round(n*d*20/s))}; // que valen 20 puntos cerca del corte
+const chance=(x,s=AZAR[1])=>fi(x/s);
+
+// Los círculos: una persona cada uno, en el orden en que quedarían
+const circulos=n=>{const C=23,P=(a,z)=>{let d='';for(let i=a;i<z;i++)d+=`M${i%C*10+5} ${Math.floor(i/C)*10+5}h.01`;return d},d=P(n,ANOTADOS);
+return`<svg class="pz" viewBox="0 0 230 200" role="img" aria-label="De ${ANOTADOS} personas anotadas, ${enLista()?'':'unas '}${n} rinden y ${LUGARES} entran"><path class="z1" d="${P(0,LUGARES)}"/><path class="z2" d="${P(LUGARES,n)}"/><path class="z3" d="${d}"/><path class="z4" d="${d}"/></svg>`};
+
+// Columnas por año: se toca una y se leen sus números
+let anoC=2027;
+const serie=()=>HIST.filter(x=>x[0]>2016).map(([y,a,r,e,m=''])=>({y,a,r:y==2027?rinden():r,e,m:y==2027&&enLista()?'c':m}));
+const dichoC=({y,a,r,e,m})=>`${/a/.test(m)?'Se habrían anotado unas':'Se anotaron'} ${a}. ${/r/.test(m)?`${y==2027?'Rendirían':'Habrían rendido'} unas ${r}`:/h/.test(m)?`Podían rendir ${r}`:`${y==2027?'Pueden rendir':y==2023?'Rindieron unas':'Rindieron'} ${r}`}${/s/.test(m)?', para 60 o 64 lugares':y==2017?' y entraron 76, contando a Pigüé':` y ${y==2027?'entran':'entraron'} ${e}`}. Son ${dec(r/e)} por lugar${/[ar]/.test(m)?'*':''}.`;
+const columnas=()=>{const s=serie(),K=200/693,x=s.find(x=>x.y==anoC);
+return`<figure class="gc"><p class="tg">Personas anotadas por año</p>
+<div class="cols" role="group" aria-label="Elegí un año">${s.map(({y,a,r,e,m})=>`<button data-h="anoc" data-y="${y}" aria-pressed="${y==anoC}" aria-label="${y}. ${dichoC({y,a,r,e,m})}"><b>${a}${/a/.test(m)?'*':''}</b><i class="c3" style="height:${((a-r)*K).toFixed(1)}px"></i><i class="c2" style="height:${((r-e)*K).toFixed(1)}px"></i><i class="c1" style="height:${(e*K).toFixed(1)}px"></i><span>${y}</span></button>`).join('')}</div>
+<p class="dicho" aria-live="polite"><b>${x.y}.</b> ${dichoC(x)}</p>
+<ul class="ley"><li><i class="c1"></i>Entran</li><li><i class="c2"></i>Rinden y quedan afuera</li><li><i class="c3"></i>No llegan a rendir</li></ul>
+<figcaption>Tocá un año para leer sus números. Con *, estimado. De 2017 y 2023 se sabe cuántos rindieron; de 2022 y 2024, cuántos podían rendir.</figcaption></figure>`};
+
+// Curva: la chance de entrar según a cuántos puntos del corte está tu nivel
+const curva=()=>{
+  const X=x=>44+(x+50)*3.02,Y=p=>206-p*180,R=Array.from({length:51},(_,i)=>i*2-50),L=(f)=>R.map((x,i)=>`${i?'L':'M'}${X(x).toFixed(1)} ${Y(f(x)).toFixed(1)}`).join('');
+  const alto=x=>Math.max(...AZAR.map(s=>chance(x,s))),bajo=x=>Math.min(...AZAR.map(s=>chance(x,s)));
+  const banda=L(alto)+[...R].reverse().map(x=>`L${X(x).toFixed(1)} ${Y(bajo(x)).toFixed(1)}`).join('')+'Z';
+  return`<figure><p class="tg">Chance de entrar, estimada</p><svg class="cz" viewBox="0 0 360 262" role="img" aria-label="Chance de entrar según el nivel: ${[-20,0,20,40].map(x=>`${x<0?'20 puntos por debajo del corte':x?x+' puntos por encima':'justo en el corte'}, ${Math.round(100*chance(x))} por ciento`).join('; ')}">
+${[0,.5,1].map(p=>`<path class="gr0" d="M44 ${Y(p)}H346"/><text x="38" y="${Y(p)+5}" text-anchor="end">${p*100} %</text>`).join('')}
+<path class="bd" d="${banda}"/><path class="ln" d="${L(chance)}"/>
+${[-20,0,20,40].map(x=>`<circle class="pn" cx="${X(x)}" cy="${Y(chance(x))}" r="5.5"/>`).join('')}
+${[[-20,-10,-11,'end'],[0,-13,-3,'end'],[20,12,18,'start'],[40,0,-12,'middle']].map(([x,a,b,t])=>`<text class="vl" x="${X(x)+a}" y="${Y(chance(x))+b}" text-anchor="${t}">${Math.round(100*chance(x))} %</text>`).join('')}
+${[[-40,'40 abajo'],[-20,'20'],[0,'corte'],[20,'20'],[40,'40 arriba']].map(([x,t])=>`<text x="${X(x)}" y="230" text-anchor="middle">${t}</text>`).join('')}
+<text x="195" y="254" text-anchor="middle">Puntos respecto de la última persona que entra</text></svg>
+<figcaption>La franja clara es el margen de la cuenta. No es un dato de la UNS.</figcaption></figure>`};
+
+// ───── Un orden de mérito pegado: de cada renglón queda solo el puntaje
+const cupoDe=y=>y<2020?60:LUGARES;
+const cadena=(n,va)=>{const D=[],P=[],q=[];let u=-1;for(let i=0;i<n;i++){D[i]=1;P[i]=-1;for(let r=0;r<i;r++)if(D[r]+1>D[i]&&va(r,i)){D[i]=D[r]+1;P[i]=r}if(u<0||D[i]>D[u])u=i}for(;u>=0;u=P[u])q.unshift(u);return q}; // la serie más larga que respeta un orden
+const puntajesDe=t=>{
+  const F=String(t).split(/\r?\n/).filter(l=>!/^\W*(p[áa]g(ina|s?\.)?|hoja|folio)\s*\d/i.test(l)).map(l=>(l.match(/\d{1,3}(?:\.\d{3})+(?!\d)|\d{4,}|\d{1,3}(?:[.,]\d{1,2}(?!\d))?/g)||[]).map(x=>/^\d{1,3}(\.\d{3})+$/.test(x)?1e9:+x.replace(',','.')).filter(x=>x<=400)).filter(f=>f.length);
+  if(!F.length)return[];
+  if(F.length<4&&Math.max(...F.map(f=>f.length))>9)return F.flat(); // todos seguidos en un renglón
+  const c={};for(const f of F)c[f.length]=(c[f.length]||0)+1;
+  const k=+Object.entries(c).sort((a,b)=>b[1]-a[1]||b[0]-a[0])[0][0],G=F.filter(f=>f.length>=k);
+  if(k==1){ // copiada de un PDF, cada dato puede venir en su renglón: puesto, puntaje, puesto, puntaje…
+    const g=[];let n=0;for(const x of F.flat())if(x==n+1&&(!n||g[n-1]!=null))n++;else if(n)g[n-1]=x;
+    const p=g.filter(x=>x!=null);if(p.length>9&&p.length>=.4*F.flat().length)return p;
+  }
+  // el puntaje es la columna que llega más alto, sin contar la del puesto: 1, 2, 3…
+  let m=0,j=0,o=0;for(let i=1;i<=k;i++){const v=G.map(f=>f.at(-i)),s=v.slice(1).filter((x,q)=>x-v[q]==1).length,x=Math.max(...v);if(v.length>2&&s>=.6*(v.length-1))o=i;else if(x>m){m=x;j=i}}
+  if(!j)return[];
+  const q=f=>f.at(-j),R=[];let w=0;
+  F.forEach((f,i)=>{
+    if(f.length>=k)return R.push([q(f),w=o?f.at(-o):0]);
+    const a=F.slice(0,i).reverse().find(g=>g.length>=k),b=F.slice(i+1).find(g=>g.length>=k);
+    if(a&&b&&q(f)<=q(a)&&q(f)>=q(b))R.push([q(f),w]); // un empate puede venir sin su puesto
+  });
+  // lo que rompe el orden de los puntajes o el de los puestos es un título, una fecha o un número de página
+  const baja=(r,i)=>R[r][0]>=R[i][0],sube=(r,i)=>R[r][1]<=R[i][1];
+  for(const va of[(r,i)=>baja(r,i)&&sube(r,i),baja,...o?[sube]:[]]){const z=cadena(R.length,va);if(z.length>=.85*R.length)return z.map(i=>R[i][0])}
+  return R.map(r=>r[0]);
+};
+const orden1=y=>una('orden-'+y,()=>{const p=S.get('orden-'+y)?.p;return(Array.isArray(p)?p:[]).map(Number).filter(x=>x>=0&&x<=400).sort((a,b)=>b-a).slice(0,900)});
+const ordenes=()=>una('ordenes',()=>[...S.keys()].filter(i=>/^orden-20\d\d$/.test(i)).map(i=>+i.slice(6)).filter(y=>orden1(y).length>=cupoDe(y)).sort((a,b)=>b-a));
+const pts=x=>String(Math.round(x*100)/100).replace('.',','),medio=p=>{const n=p.length;return n%2?p[(n-1)/2]:(p[n/2-1]+p[n/2])/2};
+const simulacro=y=>{ // el simulacro entero de ese mismo examen o, si no hay, el mejor de los otros
+  const P=S.get('puntajes')||{},x=SIMU.map(([k,a])=>[+a,DE_U.map(r=>P[k]?.[r])]).filter(x=>x[1].every(v=>v!=null)).map(([a,v])=>[a,v.reduce((s,z)=>s+lim(z,0,80),0)]);
+  return x.find(z=>z[0]==y)||x.sort((a,b)=>b[1]-a[1])[0];
+};
+let anoO=2026,pegaO='';
+const verOrden=y=>{
+  const p=orden1(y),c=cupoDe(y),k=p[c-1],e=p.filter(x=>x>=k).length,ig=p.filter(x=>x==k).length,cer=a=>p.filter(a).length,s=simulacro(y);
+  const lo=Math.floor(p.at(-1)/20)*20,hi=Math.floor(p[0]/20)*20,B=[];for(let b=lo;b<=hi;b+=20){const q=p.filter(x=>x>=b&&x<b+20);B.push([b,q.length,q.filter(x=>x>=k).length])}
+  const K=150/Math.max(...B.map(b=>b[1]));
+  return[`<figure class="gc" id="ver-${y}"><p class="tg">Cómo se repartieron los puntajes de ${y}</p>
+<div class="cols ho" role="img" aria-label="${B.map(b=>`de ${b[0]} a ${b[0]+20}: ${b[1]}`).join('; ')}">${B.map(([b,n,a])=>`<div><b>${n||''}</b>${a?`<i class="c1" style="height:${(a*K).toFixed(1)}px"></i>`:''}${n-a?`<i class="c2" style="height:${((n-a)*K).toFixed(1)}px"></i>`:''}<span>${b}</span></div>`).join('')}</div>
+<ul class="ley"><li><i class="c1"></i>Entraron</li><li><i class="c2"></i>Quedaron afuera</li></ul><figcaption>Cada columna junta 20 puntos, lo que vale una pregunta.</figcaption></figure>`,`<div class="ver"><h3>Qué dice la lista de ${y}</h3><dl><div><dt>Corte</dt><dd>${pts(k)} de 400, en el puesto ${c}.${ig>1?` Hubo ${ig} personas con ese puntaje${e>c?`: con los empatados entran ${e}`:''}.`:''}${y==2020?' No se sabe si ese año los lugares eran 60 o 64: acá van 64.':''}</dd></div>
+<div><dt>Primer puesto</dt><dd>${pts(p[0])}.</dd></div><div><dt>Mitad de la lista</dt><dd>${pts(medio(p))}. Son ${p.length} puntajes: ${dec(p.length/c)} por lugar.</dd></div>
+<div><dt>A una pregunta del corte</dt><dd>${cer(x=>x<k&&x>=k-20)} personas quedaron afuera por 20 puntos o menos. ${cer(x=>x>=k&&x<k+20)} entraron con menos de 20 de sobra.</dd></div>
+<div><dt>Tu simulacro</dt><dd>${s?`Con los ${s[1]} puntos de tu examen ${s[0]} hubieras quedado en el puesto ${1+cer(x=>x>s[1])}.${s[0]==y?'':' Es de otro año: tomalo como una idea.'}`:'Cuando cargues las cinco áreas de un examen en <a href="#estudio">Estudio</a>, acá sale en qué puesto hubieras quedado.'}</dd></div></dl>
+<div class="bot"><button class="b" data-h="oborrar"${ro()}>Borrar la lista de ${y}</button></div></div>`]};
+const PEDIDO='Hola. Pido, por la ley 27.275 de acceso a la información pública, los puntajes del examen de ingreso a Medicina de cada año, desde 2022 hasta 2026, ordenados de mayor a menor y sin nombres, documentos ni legajos. Si no fuera posible, me alcanza con cuántas personas rindieron cada año y el puntaje de la última que entró. Gracias.';
+const cargarV=()=>{const O=ordenes(),hay=O.includes(anoO),[gra,num]=hay?verOrden(anoO):[];return`<section class="sec" id="co-lista"><h2 tabindex="-1">Cargar un orden de mérito</h2>
+<div class="des"><p>Si conseguís la lista de un año, pegala acá. De cada renglón se guarda solo el puntaje: los nombres y los documentos se descartan. Con eso sale el corte, cómo se repartieron las notas y en qué puesto hubiera quedado tu simulacro.</p>
+<label class="f">Año del examen<select id="o-ano" data-c="oano">${[2027,2026,2025,2024,2023,2022,2021,2020,2019,2018,2017,2016].map(y=>`<option value="${y}"${y==anoO?' selected':''}>${y}${O.includes(y)?', cargado':''}</option>`).join('')}</select></label>
+${hay?gra:`<label class="f">La lista, un renglón por persona<textarea id="o-pega" rows="5" data-c="opega" autocomplete="off" spellcheck="false"${ro()}>${esc(pegaO)}</textarea></label>
+<div class="bot"><button class="b ll" data-h="oleer"${ro()}>Leer los puntajes</button></div>`}</div>
+<div class="lad">${hay?num:fijo('co-pedir',()=>`<div class="des"><h3>Cómo conseguirla</h3><p>Quien rindió otro año puede tenerla. También se puede pedir por mail al Departamento, a dcs@uns.edu.ar. La <a href="https://www.argentina.gob.ar/normativa/nacional/ley-27275-265949/texto" target="_blank" rel="noopener">ley 27.275</a> alcanza a las universidades, no obliga a decir para qué y da 15 días hábiles para contestar, que se pueden estirar a 30.</p><p class="viejo">${PEDIDO}</p><div class="bot"><button class="b" data-h="pedido">Copiar el pedido</button></div></div>`)}</div>
+${O.length>1?`<div class="tb an nu"><table><caption>Las listas que cargaste</caption><thead><tr><th scope="col">Año</th><th scope="col">Puntajes</th><th scope="col">Corte</th><th scope="col">Mitad</th><th scope="col">Primero</th></tr></thead><tbody>${O.map(y=>{const p=orden1(y);return`<tr><th scope="row">${y}</th><td>${p.length}</td><td>${pts(p[cupoDe(y)-1])}</td><td>${pts(medio(p))}</td><td>${pts(p[0])}</td></tr>`}).join('')}</tbody></table></div>`:''}</section>`};
+const alPortapapeles=async t=>{
+  try{await navigator.clipboard.writeText(t);return true}catch{}
+  const x=document.createElement('textarea');x.value=t;x.readOnly=true;x.style.cssText='position:fixed;top:0;opacity:0';document.body.append(x);x.select();
+  let k=false;try{k=document.execCommand('copy')}catch{}x.remove();return k;
+};
+const leerOrden=()=>{
+  const p=puntajesDe(pegaO).sort((a,b)=>b-a).slice(0,900),c=cupoDe(anoO);
+  if(!pegaO.trim())return decir('Primero pegá la lista.');
+  if(p.length<c)return decir(p.length?`Se leyeron ${p.length} puntajes. Para saber el corte hacen falta por lo menos ${c}.`:'No se encontró ningún puntaje entre 0 y 400.');
+  pegaO='';aplicar([['orden-'+anoO,{p}]],`Se cargaron ${p.length} puntajes, del ${pts(p[0])} al ${pts(p.at(-1))}.`);dibujar();
+};
+
+// ───── Los textos fijos
+const uns=(d,t)=>`<a href="https://cienciasdelasalud.uns.edu.ar/${d}" target="_blank" rel="noopener">${t}</a>`,web=(u,t)=>`<a href="https://${u}" target="_blank" rel="noopener">${t}</a>`,LN='www.lanueva.com/nota/';
+const PASO=[
+['2007','Se anotaron 62 y aprobaron 37. Desde que abrió, en 2005, nunca se habían llenado los 60 lugares.'],
+['2009','Por primera vez aprueban más de 60. Desde ahí aprobar no alcanza: decide el orden.'],
+['2016','Empate en el puesto 60: entran 62.'],
+['2017','Abre también Pigüé, con 16 lugares. En Bahía rindieron 200 para 60; en Pigüé, 45 para 16.'],
+['2018','Otro empate: entran 62. En Pigüé quedaron 8 lugares libres y se ofrecieron por orden de mérito desde el puesto 61. Los tomaron personas que estaban entre el 65 y el 175.'],
+['2019','Empate por tercera vez: entran 66. El Departamento pide subir el cupo de 60 a 64 y estudiar si puede llegar a 80.'],
+['2021','El cupo ya es de 64. El examen fue por internet, el 8 y el 9 de abril.'],
+['2025','Por la inundación, el examen pasó al 5 de abril y el orden, al 28. En mayo el Departamento pidió revisar cómo se decide cerca del corte.'],
+['2026','Examen el 7 de marzo, orden el 23 y notas el 27. Se agrega una segunda lectura, sin nombres, de los puestos 50 a 80.'],
+['2027','Examen el viernes 5 de marzo, orden el lunes 22 y notas el viernes 26. Tu examen se puede ver del 19 de abril al 28 de mayo.']];
+const CUENTAS=()=>[
+['Por qué rendirían unas 247',`De 2017 a 2021 se anotaron 2.942 personas y rindieron 1.582: el 54 %. Sobre 460 da 247. En 2022 podían rendir 308 de 591; en 2024, 310 de 582; en 2017 rindieron 245 de 440. Con esas partes salen 240, 245 y 256.`],
+['Qué cuenta la cifra de anotados','Se tomó como gente anotada para rendir en marzo de ese año. Una nota de la UNS de 2024 la describe como gente que empieza el TAU. Pero las actas cuentan a quienes hacen el TAU en Acompañamiento Terapéutico, y en 2022 y 2024 esa misma cifra va junto a cuántos podían rendir.'],
+['Los números con asterisco','De 2018 a 2020 no hay cifra año por año. Se conocen el total de 2017 a 2021, el de 2017 y el promedio de 2019 a 2021, que fue 609: 2018 sale de restar. Los que rindieron de 2018 a 2021 salen de repartir los 1.337 que quedan sacando 2017. En 2025, 2026 y 2027 se aplicó el 54 %. En 2020 no se sabe si los lugares eran 60 o 64: se dividió por 64.'],
+['La chance según la vez que se rinde','Está publicado cuántos entraron en cada intento, no cuántos rindieron. La cuenta supone que esos cinco años fueron parecidos y que, de quienes no entran, vuelve a rendir entre el 35 y el 80 %. Con menos del 35 %, los números publicados no cierran.'],
+['Cuánto vale una pregunta','Un estudio del examen, que solo se pudo leer en fragmentos, da una confiabilidad de entre 0,81 y 0,92 sobre 1. Suponiendo que la nota de cada pregunta varía entre 4 y 6 puntos de una persona a otra, el total varía entre 37 y 76, y el azar mueve la nota entre 14 y 24. Las chances usan los valores del medio.'],
+['Dos porcentajes corregidos','La resolución de 2022 dice que rindió el 63 % y que el 67 % de los que entraron lo hizo en el segundo intento. Dividiendo sus propias cantidades da 54 y 46 %, que son los que van acá.'],
+['Pigüé y los puestos de 2018','En 2017 figuran 76 lugares porque se suman los 16 de Pigüé. El informe de 2017 a 2021 no aclara si los 318 que entraron los incluyen. En marzo de 2018 se contaban 6 lugares libres en Pigüé y en abril, 8. Ese número y los puestos salen de la resolución 134 de ese año, que no se enlaza porque tiene nombres y documentos.']];
+const FUENTES=()=>[
+['Anotados',[web(LN+'2026-12-16-9-39-0-uns-record-de-inscriptos-para-el-2027','2027'),web(LN+'2025-12-16-10-11-0-virtualidad-y-salida-laboral-las-claves-de-la-inscripcion-2026-en-la-uns','2026'),web(LN+'2024-12-1-5-0-1-cuales-son-las-carreras-mas-elegidas-para-2025-en-la-uns','2025'),web(LN+'2024-1-7-5-0-22-uns-las-razones-para-una-celebracion-por-partida-doble','2024'),web(LN+'2023-3-13-5-0-58-la-uns-arranca-2023-con-medicina-y-abogacia-como-las-mas-elegidas','2023'),uns('docs/resoluciones/DDCS/2022/046%20-%20Aval%20reglamento%20ingreso%20Medicina%202022.pdf','2022'),uns('docs/resoluciones/DCS/2021/091%20-%20Reglamento%20Ingreso%20Medicina%20no%20presencial.pdf','2021'),uns('docs/resoluciones/DCS/2022/224%20-%20Modificaci%C3%B3n%20ingreso%20Medicina%20TAU.pdf','2017 a 2021'),uns('docs/resoluciones/DCS/2018/266%20-%20Modificacion%20Ingreso%20Medicina.pdf','2017'),web(LN+'2011-2-20-9-0-0-casi-100-mil-pesos-por-cada-medico-egresado-de-la-uns','2011'),web(LN+'2007-3-12-9-0-0-el-40-por-ciento-de-los-inscriptos-en-medicina-no-cursara-este-ano','2005 a 2007')]],
+['Quiénes rindieron y entraron',[uns('docs/resoluciones/DCS/2022/224%20-%20Modificaci%C3%B3n%20ingreso%20Medicina%20TAU.pdf','2017 a 2021 y los intentos'),web(LN+'2017-4-16-7-0-0-falta-de-medicos-una-realidad-con-diagnostico-reservado','2017'),web(LN+'2023-7-1-5-0-29-los-egresados-de-medicina-de-la-uns-y-una-senal-auspiciosa','2023'),uns('docs/actas/2023/Acta%20sesi%C3%B3n%20plenaria%2022-02-2023.pdf','aula de Moodle, 2023'),uns('docs/actas/2024/Acta%20Plenaria%2006-03-2024.pdf','2024 y el TAU')]],
+['Cupo y empates',[uns('docs/resoluciones/DCS/2009/90%20-%20Comision%20Ad-Hoc%20Ingreso.pdf','2009'),uns('docs/resoluciones/DCS/2018/079%20-%20Vacantes%20Pigue%20Medicina.pdf','Pigüé, 2018'),uns('docs/resoluciones/DCS/2019/421%20-%20Ampliaci%C3%B3n%20cupo%20de%20Medicina.pdf','empates y pedido de 64'),uns('docs/resoluciones/DCS/2021/384%20-%20Reactivaci%C3%B3n%20comisi%C3%B3n%20de%20ingreso.pdf','64 lugares, 2021'),uns('docs/resoluciones/DCS/2025/238%20-%20Propuesta%20revisi%C3%B3n%20mecanismo%20de%20ingreso.pdf','revisión de 2025')]],
+['Examen y fechas',[uns('docs/resoluciones/DDCS/2025/125%20-%20Reglamento%20M%C3%B3dulo%20de%20Ingreso%20a%20Medicina.pdf','reglamento 2026'),uns('docs/resoluciones/DCS/2026/682%20-%20Calendario%20M%C3%B3dulo%20de%20ingreso%20Medicina%202027.pdf','calendario 2027'),uns('docs/resoluciones/DDCS/2025/022%20-%20Reprogramaci%C3%B3n%20Calendario%20Ingreso%20Medicina%202025.pdf','calendario 2025'),uns('ingreso-de-medicina/','página del ingreso'),web('www.researchgate.net/publication/374383984_Caracteristicas_predictivas_del_examen_de_ingreso_a_Medicina_de_la_Universidad_Nacional_del_Sur_periodo_2017-2021','estudio del examen')]],
+['Acompañamiento Terapéutico',[uns('docs/actas/2024/Acta%20Plenaria%2006-03-2024.pdf','2024'),web('dib.com.ar/2024/12/ingreso-2025-las-carreras-mas-elegidas-en-la-universidad-nacional-de-sur','2025'),web(LN+'2025-12-16-10-11-0-virtualidad-y-salida-laboral-las-claves-de-la-inscripcion-2026-en-la-uns','2026'),web(LN+'2026-12-16-9-39-0-uns-record-de-inscriptos-para-el-2027','2027'),web('www.enfoqueu.uns.edu.ar/casi-7000-interesados-se-anotaron-para-comenzar-carreras-en-la-uns-en-2025/','la nota de la UNS de 2024')]],
+['UNICEN y San Juan',[web('olavarriahoy.com.ar/nota/22851/con-mas-de-500-aspirantes-comenzaron-los-cursos-de-ingreso-a-medicina-y-enfermeria/','UNICEN 2026'),web('olavarriahoy.com.ar/nota/15967/mas-de-500-ingresantes-en-la-facultad-de-ciencias-de-la-salud/','UNICEN 2024'),web('www.infoeme.com/nota/2026-7-29-9-15-0-la-denuncia-del-vocero-y-la-realidad-de-los-alumnos-extranjeros-en-olavarria','carreras sin cupo'),web('www.telesoldiario.com/provinciales/mas-de-2600-aspirantes-compiten-por-50-cupos-de-medicina-en-la-unsj','San Juan 2027')]]];
+const tablaHist=()=>`<div class="tb nu"><table><caption>Año por año</caption><thead><tr><th scope="col">Año</th><th scope="col">Anotados</th><th scope="col">Rindieron</th><th scope="col">Entraron</th><th scope="col">Por lugar</th></tr></thead><tbody>${HIST.map(([y,a,r,e,m='',l=e])=>{const z=y==2027,q=z?rinden():r,est=/r/.test(m)&&!(z&&enLista())?'*':'';return`<tr${z?' class="este"':''}><th scope="row">${y}</th><td>${a?a+(/a/.test(m)?'*':''):'–'}</td><td>${q?q+est:'–'}</td><td>${/s/.test(m)?'–':e}</td><td>${q?dec(q/l)+est:'–'}</td></tr>`}).reverse().join('')}</tbody></table>
+<p class="pie">Con *, estimado. En 2006, 2007, 2022 y 2024, «Rindieron» cuenta a quienes podían rendir. El 300 de 2023 es redondo: lo dio el decano. En 2011 y desde 2021, «Entraron» es el cupo, porque no se publicó si hubo empates. De los años que faltan no apareció ningún dato.</p></div>`;
+
+const competencia=()=>{
+  const n=rinden(),L=enLista(),co=ordenes()[0],u=L?'':'unas ',af=n-LUGARES,no=ANOTADOS-n,[mx,md,mn]=puestos(n),pc=x=>Math.round(100*x)+' %';
+  const fila=(t,x,c='')=>`<tr${c}><th scope="row">${t}</th><td>${x}</td><td>${dec(x/LUGARES)}</td><td>${pc(LUGARES/x)}</td></tr>`,q=x=>Math.round(ANOTADOS*x);
+return`
+<header class="cima azul"><div>
+<div class="txt"><h1>${L?n:'Unas 250'} personas para ${LUGARES} lugares</h1><p>${L?`Para el examen de la UNS de marzo de 2027 se anotaron ${ANOTADOS}, y ${n} figuran en la lista para rendir. Entra ${unaDe(n)}: el ${pc(LUGARES/n)}.`:`Para rendir Medicina en la UNS en marzo de 2027 se anotaron ${ANOTADOS}. Otros años llegó al examen poco más de la mitad. Si se repite, entra ${unaDe(n)}.`}</p></div>
+<div class="hoja"><h2>Cada círculo es una persona</h2><div class="per">${circulos(n)}
+<div><ul class="ley"><li><i class="c1"></i>${LUGARES} entran</li><li><i class="c2"></i>${L?'':'Unas '}${af} rinden y quedan afuera${L?'':'*'}</li><li><i class="c3"></i>${L?'':'Unas '}${no} se anotaron y no llegan a rendir${L?'':'*'}</li></ul>
+<div class="cuan"><label class="f" for="c-lista">Cuántos figuran en la lista de Moodle</label><input id="c-lista" inputmode="numeric" maxlength="3" autocomplete="off" data-c="lista" value="${L||''}"${ro()}></div>
+<p class="pie">${L?'Las cuentas de esta página usan ese número. Si lo borrás, vuelve el estimado.':'*Estimado. La lista definitiva sale 48 horas antes del examen: cuando la veas, poné el número y se rehacen las cuentas.'}</p></div></div></div>
+<div class="mio"><dl>
+<div><dt>Cuántos rinden</dt><dd>${L?`En la lista figuran ${n}. Pueden ir menos: en 2017 podían rendir 287 y se presentaron 245.`:`Entre ${q(LLEGA.b)} y ${q(LLEGA.a)}, si pasa lo mismo que de 2017 a 2024. Anotados hay ${ANOTADOS}.`}</dd></div>
+<div><dt>Cuántos entran</dt><dd>${LUGARES}. Las veces que hubo empate en el último lugar entraron todos los empatados.</dd></div>
+<div><dt>Cuántos ya se preparan</dt><dd>Nadie publica ese porcentaje. Hay dos pistas: en febrero de 2023 el 55 % de los anotados ya había entrado al aula de Moodle, y de cada diez que entraron de 2017 a 2021, seis habían rendido antes.</dd></div>
+<div><dt>Qué chance hay</dt><dd>En promedio, ${unaDe(n)}. De 2017 a 2021, la primera vez entró entre una de cada nueve y una de cada cinco personas. La segunda, más de una de cada tres*.</dd></div>
+<div><dt>Con qué puntaje se entra</dt><dd>${co?`En ${co}, con ${pts(orden1(co)[cupoDe(co)-1])} de 400, según la lista que cargaste.`:'No está publicado: en internet no hay ningún orden de mérito de la UNS con puntajes. Si conseguís uno, lo podés cargar más abajo.'}</dd></div></dl>
+<p>Ir a ${[['co-anos','año por año',','],['co-marzo','marzo de 2027',','],['co-antes','resultados anteriores',','],['co-veces','quiénes ya rindieron',','],['co-corte','el corte',','],['co-lista','cargar una lista',''],['co-fuentes','fuentes','.']].map(([d,x,z])=>`<span class="nr">${z=='.'?'y ':''}<button class="en" data-h="saltar-a" data-d="${d}">${x}</button>${z}</span>`).join(' ')}</p></div>
+</div></header>
+<div class="ma cuerpo">
+<section class="sec" id="co-anos"><h2 tabindex="-1">Es el año con menos anotados desde 2017</h2>
+<div class="des"><p>En 2025 se anotaron 693 personas, la cifra más alta que se conoce. Para 2027 son ${ANOTADOS}, un tercio menos. Los lugares son los mismos: por cada uno ${L?'rinden':'rendirían'} ${dec(n/LUGARES)} personas, y en 2025 habrían sido 5,8*.</p>
+<p>La baja se ve venir un año antes. Para rendir hay que tener aprobado el TAU o un año de otra carrera, y quienes hacen el TAU figuran anotados en Acompañamiento Terapéutico.</p>
+<div class="tb nu"><table><thead><tr><th scope="col">Año</th><th scope="col">Anotados en Acompañamiento Terapéutico</th><th scope="col">Anotados en Medicina un año después</th></tr></thead><tbody><tr><th scope="row">2024</th><td>782</td><td>693</td></tr><tr><th scope="row">2025</th><td>610</td><td>550</td></tr><tr><th scope="row">2026</th><td>432</td><td>460</td></tr><tr><th scope="row">2027</th><td>501</td><td>440 a 530*</td></tr></tbody></table></div>
+<p>En 2027 esa inscripción volvió a subir. Para 2028 se puede esperar un poco más de gente. Son solo tres años de datos: es una pista.</p></div>
+<div class="lad">${columnas()}</div></section>
+<section class="sec" id="co-marzo"><h2 tabindex="-1">Cuántos van a rendir en marzo</h2>
+<div class="des"><p>Anotarse no alcanza. Para figurar en la lista hay que aprobar Comprensión de Textos, que se tomó el 27 de noviembre y el 11 de diciembre, y certificar el TAU o el año previo hasta el 12 de febrero.</p>
+<p>De 2017 a 2021 se anotaron 2.942 personas, rindieron 1.582 y entraron 318. Después la proporción casi no cambió. Y no todos los de la lista van: en 2017 podían rendir 287 y se presentaron 245.</p>
+<p>${L?`Con ${n} en la lista`:`Con ${ANOTADOS} anotados`}, para entrar hay que quedar por delante de ${u}${af} personas.</p></div>
+<div class="lad"><div class="tb nu"><table><caption>Marzo de 2027, si llega la misma parte que otros años*</caption><thead><tr><th scope="col">Como en</th><th scope="col">Rinden</th><th scope="col">Por lugar</th><th scope="col">Entra</th></tr></thead><tbody>
+${L?fila('La lista de Moodle',n,' class="este"'):''}${fila('2022, el año en que llegó la parte más chica',q(LLEGA.b))}${fila('El promedio de 2017 a 2021',q(LLEGA.p),L?'':' class="este"')}${fila('2017, el año en que llegó la más grande',q(LLEGA.a))}${fila('2017, si se hubieran presentado todos los que podían',q(LLEGA.t))}</tbody></table></div></div>
+<div class="tb an nu"><table><caption>Al lado de otras universidades</caption><thead><tr><th scope="col">Medicina</th><th scope="col">Anotados</th><th scope="col">Lugares</th><th scope="col">Anotados por lugar</th></tr></thead><tbody><tr class="este"><th scope="row">UNS, 2027</th><td>460</td><td>64</td><td>7</td></tr><tr><th scope="row">San Juan, 2027</th><td>2.621</td><td>50</td><td>52</td></tr><tr><th scope="row">UNICEN, 2026</th><td>294</td><td>sin cupo</td><td>–</td></tr></tbody></table>
+<p class="pie">San Juan abre la carrera en 2027 y tiene además cupos especiales. El dato de la UNICEN es de quienes empezaron el curso de ingreso.</p></div></section>
+<section class="sec" id="co-antes"><h2 tabindex="-1">Resultados de otros años</h2>
+<div class="des"><p>En internet no aparece ningún orden de mérito de la UNS con puntajes, ni con cuánto entró la última persona de cada año. Se buscó en el sitio del Departamento, en el archivo de internet, en los diarios y en sitios de apuntes. Lo que sí se puede reconstruir es cuánta gente hubo y qué pasó en el límite del cupo.</p>
+${tablaHist()}</div>
+<div class="lad"><div class="paso"><h3>Qué pasó con el orden de mérito</h3>${fijo('co-paso',()=>`<dl>${PASO.map(([y,t])=>`<div><dt>${y}</dt><dd>${t}</dd></div>`).join('')}</dl>`)}</div></div></section>
+<section class="sec" id="co-veces"><h2 tabindex="-1">Seis de cada diez que entraron ya habían rendido</h2>
+<div class="des"><p>El Departamento contó en qué intento entraron las 318 personas que ingresaron de 2017 a 2021. Para 125 fue la primera vez. Las otras 193 ya habían rendido.</p>
+<p>Qué porcentaje se está preparando para 2027 no lo publica nadie. Esto es lo más cercano:</p>
+<ul><li>En febrero de 2023, a dos semanas de empezado el módulo, unas 300 de las 550 personas anotadas habían entrado al aula de Moodle: el 55 %.</li>
+<li>Quienes se anotaron para 2017 llevaban en promedio 2,4 años en la universidad. El 60 % llevaba dos o más y el 30 %, tres o más.</li>
+<li>De quienes rinden, entre 3 y 6 de cada 10 ya rindieron otro año*.</li></ul></div>
+<div class="lad"><figure class="gc"><p class="tg">En qué intento entraron, de 2017 a 2021</p><ul class="hb">${[['Primero',125],['Segundo',147],['Tercero',33],['Cuarto o más',13]].map(([t,k])=>`<li><span>${t}</span><div><i class="c1" style="width:${(k/147*78).toFixed(1)}%"></i><b>${k}</b></div></li>`).join('')}</ul><figcaption>Son 318 personas: el 39 % entró en el primer intento, el 46 % en el segundo, el 10 % en el tercero y el 4 % después.</figcaption></figure></div>
+<div class="tb an nu"><table><caption>Chance de entrar según el intento, de 2017 a 2021</caption><thead><tr><th scope="col">Intento</th><th scope="col">Entraron</th><th scope="col">Habrían rendido*</th><th scope="col">Chance*</th></tr></thead><tbody><tr><th scope="row">Primero</th><td>125</td><td>570 a 1.140</td><td>11 a 22 %</td></tr><tr><th scope="row">Segundo</th><td>147</td><td>355 a 420</td><td>35 a 41 %</td></tr><tr><th scope="row">Tercero</th><td>33</td><td>75 a 175</td><td>19 a 45 %</td></tr></tbody></table>
+<p class="pie">*Estimado: no se publicó cuántos rindieron en cada intento. En 2027 hay menos gente por lugar que en esos años, así que las chances serían algo más altas para todos.</p></div>
+<div class="des an"><p>Quien rinde por segunda vez entra bastante más. Ya conoce el examen, y eso se puede entrenar antes de marzo: hacer exámenes enteros con el <a href="#preparacion">reloj</a> y corregirte con la lista de cotejo en <a href="#practicar">Practicar</a>.</p></div></section>
+<section class="sec" id="co-corte"><h2 tabindex="-1">Qué separa al puesto 64 del 65</h2>
+<div class="des"><p>Son 20 preguntas de 20 puntos, cuatro por área. Cada una la corrige una persona distinta, sin saber de quién es la hoja. El máximo es 400 y hay medios puntos, por eso los empates son frecuentes.</p>
+<p>Cerca del corte la gente está apretada: una pregunta de 20 puntos vale unos ${md} puestos*. La cuenta da entre ${mn} y ${mx}, según cuánto se separen las notas.</p>
+<p>Ningún examen mide exacto. Quien lo rindiera otra vez sabiendo lo mismo sacaría unos 20 puntos más o menos*. Con el nivel justo del corte, entrar es tirar una moneda. Con una pregunta más, la chance sube a cerca del ${Math.round(100*chance(20))} %. Con dos, al ${Math.round(100*chance(40))} %.</p>
+<p>En 2026 se volvieron a leer, sin nombres, los exámenes que habían quedado entre los puestos 50 y 80. Después de eso, el puntaje no se puede apelar.</p></div>
+<div class="lad">${curva()}</div></section>
+${cargarV()}
+</div>
+<div class="dos datos">
+<section class="azul"><h2>Qué hacer con estos números</h2><dl>
+<div><dt>Contestar las 20</dt><dd>Una pregunta en blanco son 20 puntos menos: cerca del corte, unos ${md} puestos*.</dd></div>
+<div><dt>Apuntar más arriba</dt><dd>${co?`El corte de este año no se conoce: el de ${co} fue de ${pts(orden1(co)[cupoDe(co)-1])}.`:'El corte no se conoce.'} Con el nivel justo, la chance es del 50 %; con dos preguntas más, del ${Math.round(100*chance(40))} %*.</dd></div>
+<div><dt>Las cinco áreas</dt><dd>Cada una vale 80 puntos. En <a href="#estudio">Estudio</a>, los simulacros marcan en rojo la más floja.</dd></div>
+<div><dt>Cuidar la hoja</dt><dd>Cada respuesta va en su hoja. Si aparece tu nombre o tu DNI, esa pregunta cuenta como no respondida. La hoja de repuesto lleva el número de la consigna.</dd></div>
+<div><dt>Mirar la lista</dt><dd>Con las reglas de 2026, la provisoria sale 5 días antes y la definitiva, 48 horas antes: hacia el 3 de marzo.</dd></div></dl></section>
+<section class="ama"><h2>La UNICEN no tiene cupo</h2><dl>
+<div><dt>Con quién competís</dt><dd>Con nadie. Alcanza con aprobar, haya 100 personas o 300.</dd></div>
+<div><dt>Qué hay que aprobar</dt><dd>Cada evaluación semanal, con 50 %. Cada una de las tres áreas del final, con 60 %.</dd></div>
+<div><dt>Cuántos empiezan</dt><dd>En 2026 arrancaron el curso de Medicina 294 personas. En 2024, 269. No aparece publicado cuántas aprueban.</dd></div>
+<div><dt>Si no alcanza</dt><dd>Hay recuperatorio. En 2023 se rendían solo las áreas que faltaban, y quien no aprobaba podía repetir el Módulo 0 en el primer cuatrimestre. Preguntá si sigue así.</dd></div>
+<div><dt>Cómo repartir el tiempo</dt><dd>Para entrar alcanza con pasar el 60 % en las tres áreas: sacar más no suma. En la UNS, cada punto mueve puestos.</dd></div></dl></section>
+</div>
+<div class="ma cuerpo"><div class="fin2"><div><section class="pte" id="co-cuentas"><h2 tabindex="-1">Cómo están hechas las cuentas</h2>${fijo('co-cu',()=>`<div class="pr">${CUENTAS().map(([q,r])=>`<details><summary>${q}</summary><p>${r}</p></details>`).join('')}</div>`)}</section></div>
+<div><section class="pte" id="co-fuentes"><h2 tabindex="-1">Fuentes</h2>${fijo('co-fu',()=>`<dl class="fu">${FUENTES().map(([t,x])=>`<div><dt>${t}</dt><dd>${lista(x)}.</dd></div>`).join('')}</dl>`)}<p class="lib">Revisado el 28 de diciembre de 2026.</p></section></div></div></div>`};
 // ───── Panel de un día o de un tema
 let ab=null; // qué está abierto: {d:fecha,ed:id del bloque en edición}, {t:tema}, {p:pregunta…}, {fin:notas}, {pe:pregunta en edición} o {en:plan de enero}
 const estadoTxt=()=>({cargando:'Cargando…',lectura:'Solo lectura',cortado:'Sin conexión',sin:'Sin conexión'})[modo]||(pend.size?'Guardando…':'Guardado');
@@ -2254,11 +2502,6 @@ dlg.addEventListener('click',e=>{if(e.target==dlg&&e.clientX<dlg.getBoundingClie
 
 // ───── Pasar lo guardado a otro aparato: se copia como texto y se pega en la misma parte, allá
 let pegado='';
-const alPortapapeles=async t=>{
-  try{await navigator.clipboard.writeText(t);return true}catch{}
-  const x=document.createElement('textarea');x.value=t;x.readOnly=true;x.style.cssText='position:fixed;top:0;opacity:0';document.body.append(x);x.select();
-  let k=false;try{k=document.execCommand('copy')}catch{}x.remove();return k;
-};
 const llevar=async()=>{yaMismo();decir(await alPortapapeles(GUARDADO.texto())?'Tus datos quedaron copiados. Mandátelos y pegalos en el otro aparato.':'Este navegador no dejó copiar. Probá abriendo la página en Chrome o en Safari.')};
 const cargarPegado=()=>{
   if(!pegado.trim())return decir('Primero pegá el texto que copiaste en el otro aparato.');
@@ -2299,6 +2542,9 @@ const HACE={
   ajustar:e=>{const i=temaDe(e);ajusta=ajusta==i?'':i;dibujar()},
   'saltar-a':e=>{const x=$('#'+(e.dataset.d=='pa-preg'&&!$('#pa-preg')?'pt-'+CSS.escape(temaDe(e)):e.dataset.d));x?.scrollIntoView();x?.querySelector('h2')?.focus({preventScroll:true})},
   otravez:e=>{pide[e.dataset.a]='';dibujar()},
+  anoc:e=>{anoC=+e.dataset.y;dibujar()},
+  oleer:leerOrden,oborrar:()=>aplicar([['orden-'+anoO,null]],`Se borró la lista de ${anoO}.`),
+  pedido:async()=>decir(await alPortapapeles(PEDIDO)?'El pedido quedó copiado.':'Este navegador no dejó copiar. Seleccioná el texto y copialo a mano.'),
   verarean:e=>{areaN=e.dataset.a;anotar('arean',areaN);dibujar()},
   verarea:e=>{areaV=e.dataset.a;anotar('area',areaV);dibujar()},
   iraarea:e=>{HACE.verarea(e);$('#areas')?.scrollIntoView()},
@@ -2357,7 +2603,9 @@ const ESCRIBE={
   plista:e=>guardarEn('preg-',ab.pe,{l:e.value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,12)}),
   tareat:e=>guardarEn('tarea-',e.dataset.t,{t:e.value.replace(/\n/g,' ')}),
   puntaje:e=>guardarNum('puntajes',[e.dataset.k,e.dataset.a],numero(e,80)),
-  nota:e=>guardarNum('notas',[e.dataset.k],numero(e,100))
+  nota:e=>guardarNum('notas',[e.dataset.k],numero(e,100)),
+  lista:e=>guardarNum('competencia',['r'],numero(e,ANOTADOS)),
+  opega:e=>{pegaO=e.value}
 };
 const ELIGE={
   listo:e=>{const f=e.dataset.d,b=dia(f).b.find(x=>x.i==e.dataset.b);if(b)marcar(f,b.i,e.checked?b.h:0)},
@@ -2376,14 +2624,15 @@ const ELIGE={
   'tarea-a':e=>guardarEn('tema-',temaDe(e),{a:e.value}),
   tveces:e=>guardarEn('tema-',temaDe(e),{y:{...tema(temaDe(e))?.y,[e.dataset.y]:+e.value}}),
   tareaf:e=>{if(!e.value||/^202[67]-/.test(e.value))guardarEn('tarea-',e.dataset.t,{f:e.value})},
-  puntaje:()=>pintar(),nota:()=>pintar()
+  puntaje:()=>pintar(),nota:()=>pintar(),lista:()=>pintar(),
+  oano:e=>{anoO=+e.value;dibujar()}
 };
 addEventListener('input',e=>{const x=e.target;ESCRIBE[x.dataset?.c]?.(x)});
 addEventListener('change',e=>{const x=e.target;ELIGE[x.dataset?.c]?.(x)});
 addEventListener('focusout',()=>pintar());
 
 // ───── Secciones y arranque
-const VISTAS={calendario,temas:temasV,practicar:practicarV,estudio,preparacion};
+const VISTAS={calendario,temas:temasV,practicar:practicarV,estudio,competencia,preparacion};
 const vista=()=>{const h=location.hash.slice(1),i=idTema();return i?'tema-'+i:h.startsWith('tema-')?'temas':es(VISTAS,h)?h:'calendario'};
 const dibujar=()=>{
   const v=vista();
