@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Organizador de dos ingresos</title>
-<meta name="description" content="Página personal, no oficial, para preparar a la vez los ingresos a Medicina 2027 de la UNS y de la UNICEN: calendario editable, 111 temas con resumen, láminas, tablas y preguntas, un ejemplo de examen resuelto en cada tema de la UNS y un estudio de la competencia por los 64 lugares de la UNS.">
+<meta name="description" content="Página personal, no oficial, para preparar a la vez los ingresos a Medicina 2027 de la UNS y de la UNICEN: calendario editable, 111 temas con resumen, láminas, tablas y preguntas, un ejemplo de examen resuelto en cada tema de la UNS, un simulador de preguntas y de exámenes y un estudio de la competencia por los 64 lugares de la UNS.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%231f48d1' d='M0 0h15v32H0z'/%3E%3Cpath fill='%23ffc01f' d='M17 0h15v32H17z'/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -29,7 +29,7 @@ button,input,select,textarea{font:inherit;color:inherit;border-radius:0;margin:0
 button{background:none;border:0;padding:0;text-align:left;cursor:pointer}
 button:disabled,input:disabled,select:disabled,textarea:disabled{cursor:default}
 :focus-visible{outline:3px solid var(--red);outline-offset:1px}
-.azul>:not(.hoja) :focus-visible{outline-color:#fff}
+.azul>:not(.hoja) :focus-visible{outline-color:#fff}.azul .hoja :focus-visible{outline-color:var(--red)}
 .en{font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .o{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
@@ -207,6 +207,23 @@ dialog #barra{position:sticky;padding-inline:16px}
 .mas{display:grid;gap:14px;max-width:560px;margin-top:18px}
 .ar .gs{margin-top:-2px}
 
+/* Simulador */
+.caso .tb,.ptc .tb{font-size:16px}.caso figure,.ptc figure{margin:4px 0}.caso .sg+.sg{margin-top:-2px}
+.nue{display:grid;gap:12px;margin:12px 0 16px}
+.ar>p+p,.ar>.vei+p{display:block}.vei{display:grid;grid-template-columns:repeat(20,1fr);gap:3px}.vei .s{aspect-ratio:1}a.lk{display:inline-flex;align-items:center}
+.sm .ar{gap:9px}.sm .ar>.bot{margin-top:2px}
+.ptc{display:grid;gap:10px;line-height:1.45}.ptc+.ptc{margin-top:10px}.ptc li>.l,.rsp>.l{margin:-11px 0;padding:11px 0}
+sup{font-size:.68em;line-height:0}
+.cima .hoja .s{--c:var(--uns);--k:var(--uns)}.cima .hoja .s.x{background:linear-gradient(to top right,#0000 calc(50% - var(--g,1px)),var(--k) calc(50% - var(--g,1px)) calc(50% + var(--g,1px)),#0000 calc(50% + var(--g,1px))),color-mix(in srgb,var(--c) 16%,var(--paper))}
+.exa .cima .gs{margin-top:12px}.exa .ar .gs{margin-top:-2px}.exa .cima .bot,.exa .cima .esp{margin-top:14px}.exa .g .s.x{color:var(--ink);--g:1.3px}
+.exa [aria-current] .s{outline:3px solid var(--red);outline-offset:1px}
+.exa .cima .lin{margin-top:12px}.exa .cima .nota+.lib{margin-top:8px}
+.exa .cuerpo{display:grid;gap:26px}
+.pila{display:grid;gap:26px;align-content:start}
+:is(.exa,.sm) .mio h2{font-size:28px}:is(.exa,.sm) .mio .lin{margin:0;border-color:#fff}:is(.exa,.sm) .mio .lin+h2{margin-top:10px}:is(.exa,.sm) .mio li{border-color:rgb(255 255 255/.34)}:is(.exa,.sm) .mio li a{white-space:nowrap}
+.pex{display:grid;gap:26px clamp(28px,4vw,60px);scroll-margin-top:0}.pex h2{outline:0}.pex .caso{align-content:start}.pex .cab{align-items:baseline}.pex h3{margin-top:8px}
+.rsp{display:grid;gap:16px;align-content:start}.rsp textarea{min-height:240px}.pex .nota{margin-top:10px}
+
 /* Preparación */
 .gr+.gr{margin-top:28px}
 .gr h2{font-size:23px}
@@ -329,8 +346,13 @@ main dl{margin-top:22px;max-width:60em}
 dt{font-weight:700}
 dd p+p{margin-top:8px}
 .fu{font-size:15px}
-@media(max-width:719px){#estado{display:none}nav{gap:clamp(6px,2.3vw,20px)}nav a{position:relative;font-size:clamp(13px,3.9vw,18px);font-stretch:62%}nav a::after{content:"";position:absolute;inset:0 -4px}}
+@media(max-width:959px){#estado{display:none}}
+@media(max-width:719px){nav a{position:relative;font-stretch:62%}nav a::after{content:"";position:absolute;inset:0 -4px}}
+@media(max-width:519px){html{scroll-padding-top:100px}nav{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:0}nav a{font-size:18px;padding:15px 0 7px;border-width:4px}body:has(.exa) nav{position:static}body:has(.exa){scroll-padding-top:12px}}
 @media(min-width:960px){
+.cel{display:none}
+.sm>.azul+.azul>*{justify-self:start}
+.pex{grid-template-columns:repeat(2,minmax(0,1fr))}.exa .par{gap:10px clamp(28px,4vw,60px)}.pex #co{align-self:start}.rsp{grid-template-rows:1fr auto}.rsp .f{grid-template-rows:auto 1fr}.sm .hoja{align-self:start}
 .cima>div{grid-template-columns:minmax(0,1fr) minmax(0,480px);align-items:start}
 .cima .hoja{grid-row:span 2;grid-column:2}
 .cima .txt,.cima .mio{grid-column:1}
@@ -362,7 +384,7 @@ dl>div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px}
 <body>
 
 <nav aria-label="Secciones">
-<a href="#calendario">Calendario</a><a href="#temas">Temas</a><a href="#practicar">Practicar</a><a href="#estudio">Estudio</a><a href="#competencia">Competencia</a><a href="#preparacion">Preparación</a>
+<a href="#calendario">Calendario</a><a href="#temas">Temas</a><a href="#practicar">Practicar</a><a href="#simulador">Simulador</a><a href="#estudio">Estudio</a><a href="#competencia">Competencia</a><a href="#preparacion">Preparación</a>
 <p id="estado"></p>
 </nav>
 <div id="app"></div>
@@ -374,7 +396,7 @@ dl>div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px}
 // Tiene la misma forma que la base de la versión de Claude, así el resto de la página es igual en las dos.
 (()=>{
 if(window.claude)return;
-const P='dos-ingresos-dato-',VALE=/^(dia-\d{4}-\d\d-\d\d|(tema|tarea|preg|prac)-[\w-]{1,60}|orden-20\d\d|puntajes|notas|competencia)$/,oyen=new Set();
+const P='dos-ingresos-dato-',VALE=/^(dia-\d{4}-\d\d-\d\d|(tema|tarea|preg|prac|gen|sim|simr)-[\w-]{1,60}|orden-20\d\d|puntajes|notas|competencia)$/,oyen=new Set();
 const lee=i=>{try{const v=JSON.parse(localStorage.getItem(P+i));return v&&typeof v=='object'&&!Array.isArray(v)?v:null}catch{return null}};
 const anota=(i,v)=>v?localStorage.setItem(P+i,JSON.stringify(v)):localStorage.removeItem(P+i);
 const todo=()=>{const o={};for(let k=0;k<localStorage.length;k++){const c=localStorage.key(k);if(!c.startsWith(P))continue;const i=c.slice(P.length),v=VALE.test(i)&&lee(i);if(v)o[i]=v}return o};
@@ -386,10 +408,15 @@ let anda=false;try{localStorage.setItem(P,'1');localStorage.removeItem(P);anda=t
 addEventListener('storage',e=>{if(e.key===null||e.key.startsWith(P))avisar()}); // otra pestaña de la misma página
 window.claude={use:async q=>q=='db'&&anda?base:null};
 // Todo lo guardado en un solo texto, y su vuelta. De cada cosa queda la versión más nueva
+// Va comprimido, para que un par de exámenes entre en un mensaje. Se prepara antes de tocar Copiar, porque algunos navegadores no dejan copiar si hay que esperar
+const enTexto64=b=>{let s='';for(let k=0;k<b.length;k+=8192)s+=String.fromCharCode(...b.subarray(k,k+8192));return'organizador:'+btoa(s)},enBytes=s=>new TextEncoder().encode(s);
+const porTubo=async(b,z)=>new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(z)).arrayBuffer());
+let corto={};
 window.GUARDADO={
-  texto(){let s='';for(const b of new TextEncoder().encode(JSON.stringify(todo())))s+=String.fromCharCode(b);return'organizador:'+btoa(s)},
-  sumar(t){
-    let o;try{const x=/organizador:([\w+/=\s]+)/.exec(t)[1].replace(/\s/g,'');o=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(x),c=>c.charCodeAt())))}catch{return null}
+  preparar(){if(!anda||!window.CompressionStream)return;const j=JSON.stringify(todo());if(j==corto.j)return;const yo=corto={j};porTubo(enBytes(j),new CompressionStream('gzip')).then(b=>{yo.t=enTexto64(b)}).catch(()=>{})},
+  texto(){const j=JSON.stringify(todo());return j==corto.j&&corto.t||enTexto64(enBytes(j))},
+  async sumar(t){
+    let o;try{const x=/organizador:([\w+/=\s]+)/.exec(t)[1].replace(/\s/g,'');let b=Uint8Array.from(atob(x),c=>c.charCodeAt());if(b[0]==31&&b[1]==139)b=await porTubo(b,new DecompressionStream('gzip'));o=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(b))}catch{return null}
     if(!o||typeof o!='object'||Array.isArray(o))return null;
     const antes=[];
     const volver=()=>{for(const[i,v]of antes)anota(i,v);avisar()};
@@ -1595,7 +1622,7 @@ const aplicar=(cambios,msg)=>{
   const antes=cambios.map(([i])=>[i,S.get(i)||null]);
   for(const[i,d]of cambios){
     const m=Date.now(),v=d&&Object.keys(d).some(k=>k!='m')?{...d,m}:null;
-    v?S.set(i,v):S.delete(i);pend.set(i,{v,m});clearTimeout(timers[i]);timers[i]=setTimeout(()=>enviar(i),500);
+    v?S.set(i,v):S.delete(i);pend.set(i,{v,m});clearTimeout(timers[i]);timers[i]=setTimeout(()=>enviar(i),i.startsWith('simr-')?6000:500); // las respuestas largas se mandan más espaciadas
   }
   memo={};guardarPend();
   if(msg){decir(msg,'Deshacer',()=>aplicar(antes));vuelve=cambios.map(c=>c[0])}
@@ -1701,7 +1728,7 @@ const preguntas=()=>una('preg',()=>{
   const T=new Map(temas().map(t=>[t.i,t]));
   return juntar('preg-',PB).map(p=>{const t=T.get(p.tm);return{...p,c:String(p.c||''),q:String(p.q||''),l:(Array.isArray(p.l)?p.l:[]).map(x=>String(x).trim()).filter(Boolean).slice(0,12),a:t?t.a:es(AREA,p.a)?p.a:'',tt:t?t.t:''}}).filter(p=>p.a);
 });
-const pregunta=i=>preguntas().find(p=>p.i==i),completa=p=>p&&p.q.trim()&&p.l.length;
+const pregunta=i=>preguntas().find(p=>p.i==i)||deSim(i),completa=p=>p&&p.q.trim()&&p.l.length;
 const esFecha=s=>/^\d{4}-\d\d-\d\d$/.test(s)?s:'';
 const prac=i=>{const v=S.get('prac-'+i)||{};return{n:lim(v.n,0,999),p:lim(v.p,0,20),u:esFecha(v.u),r:esFecha(v.r),k:lim(v.k,0,3),x:String(v.x||'')}};
 const BIEN=16,hecha=p=>{const v=prac(p.i);return v.n>0&&v.p>=BIEN&&v.r>HOY()},vuelven=()=>preguntas().filter(p=>{const v=prac(p.i);return v.n>0&&v.r<=HOY()&&completa(p)});
@@ -1829,6 +1856,7 @@ const cuandoVuelve=(p,pts,k)=>{ // nunca después del examen al que pertenece
   return z&&r>z&&z>HOY()?z:r;
 };
 const guardarNota=(p,pts,x)=>{
+  if(p.sim)return guardarSim(p,pts);
   const v=prac(p.i),k=pts>=BIEN?Math.min(v.k+1,3):0,r=cuandoVuelve(p,pts,k);
   aplicar([['prac-'+p.i,{n:v.n+1,p:pts,u:HOY(),r,k,x:x.slice(0,4000)}]]);return r;
 };
@@ -1844,8 +1872,9 @@ const cuatro=a=>{let ps=preguntas().filter(p=>p.a==a&&completa(p));const r=[];wh
 const practicar=(cola,n=0,res=[])=>{
   cola=cola.filter(i=>completa(pregunta(i)));if(!cola.length)return decir('No hay preguntas para practicar.');
   ctl?.abort();abrir({p:cola[n],cola,n,res,tk:[],x:borr[cola[n]]||'',t0:Date.now()});minutero();
+  if(ID_G.test(cola[n]))anotar('sim-abierta',abierta={cola,n,res});
 };
-const seguir=()=>{const{cola,n,res}=ab;n+1<cola.length?practicar(cola,n+1,res):res.length?abrir({fin:res}):cerrar()};
+const seguir=()=>{const{cola,n,res}=ab;if(n+1<cola.length)return practicar(cola,n+1,res);if(ID_G.test(cola[n]))anotar('sim-abierta',abierta=null);res.length?abrir({fin:res}):cerrar()};
 let mt=0;
 const minutero=()=>{clearTimeout(mt);if(ab?.p&&!ab.t1&&dlg.open){dibujar();mt=setTimeout(minutero,60020-(Date.now()-ab.t0)%6e4)}};
 
@@ -1934,7 +1963,7 @@ ${v.x?`<button class="lk" data-h="antes">${ab.an?'Ocultar':'Ver'} lo que escribi
 </div>`;
 };
 const panelFin=()=>{
-  const R=ab.fin.map(([i,s,r])=>({p:pregunta(i),s,r})).filter(x=>x.p);if(!R.length)return'';
+  const R=ab.fin.map(([i,s,r])=>({p:pregunta(i),s,r})).filter(x=>x.p);if(!R.length)return'';if(R[0].p.sim)return finSim(R);
   const m=Math.min(...R.map(x=>x.s)),u=AREA[R[0].p.a][0],f=R.filter(x=>x.s==m&&x.s<BIEN);
   return`<div class="cd"><h2 id="dt" tabindex="-1">Resultado</h2><span>${estadoTxt()}</span><button class="b" data-h="cerrar">Cerrar</button></div>
 <div class="cu" id="fin"><p class="nota"><output>${suma(R,'s')}</output> de ${R.length*20}</p>
@@ -1980,7 +2009,7 @@ ${F.length?`<ul class="lin">${F.slice(0,6).map(({p,v})=>`<li><b>${esc(p.tt)||ARE
 ${pidiendo?`<div class="t">${enCurso('Claude está escribiendo la pregunta.')}</div>`:`<div class="bot"><button class="b" data-h="pregnueva"${ro()}>Escribir una</button>${claude?`<button class="b" data-h="pedir"${ro()}>Pedírsela a Claude</button>`:''}</div>`}</div>
 ${traer('preg-','la pregunta borrada','preguntas borradas')}
 <h2>De dónde salen</h2>
-<p>Las ${PREG.length} que trae la página están inventadas para practicar, con el formato de los exámenes de 2021 a 2026. No están copiadas de ningún examen: los verdaderos están en tu carpeta, y <a href="#preparacion">Preparación</a> dice dónde. Se pueden cambiar o borrar.</p>
+<p>Las ${PREG.length} que trae la página están inventadas para practicar, con el formato de los exámenes de 2021 a 2026. No están copiadas de ningún examen: los verdaderos están en tu carpeta, y <a href="#preparacion">Preparación</a> dice dónde. Se pueden cambiar o borrar. Para que salgan nuevas cada vez, está el <a href="#simulador">Simulador</a>.</p>
 <p>De esas, ${EJ_ID.size} son los ejemplos de examen, uno por cada tema de la UNS. Traen diez puntos en la lista y una respuesta completa, que también está en la página del tema.</p>
 <p>El examen se corrige con el material del módulo. Si el material dice otra cosa que la lista, vale el material: cambiá la pregunta.</p>
 <p>Con ${BIEN} puntos o más, una pregunta vuelve a los 7 días, después a los 14 y después a los 30. Con 10 o más, a los 3 días. Con menos, al día siguiente.</p>
@@ -2149,6 +2178,8 @@ const reforzar=(ds,bs)=>{
   if(esta?.[1]||mx?.[1])R.push(['Ritmo',[esta?.[1]?`Esta semana tocan ${esta[1]} h y tachaste ${esta[2]}.`:'',mx?.[1]?`La más cargada de las que vienen es la del ${entre(mx[0])}, con ${mx[1]} h.`:''].filter(Boolean).join(' ')]);
   const PR=preguntas(),YA=PR.filter(p=>prac(p.i).n),FL=flojas();
   R.push(['Preguntas',YA.length?`Respondiste ${YA.length} de ${PR.length} y ${(k=>k==1?'una salió':k?k+' salieron':'ninguna salió')(YA.length-FL.length)} bien. ${FL.length?`Lo más flojo: ${FL.slice(0,3).map(x=>`${esc(x.p.tt)||AREA[x.p.a][1]} (${x.v.p} de 20)`).join('; ')}.`:''}`:'Todavía no respondiste ninguna en <a href="#practicar">Practicar</a>.']);
+  const IS=intentos(),FS=flojosSim(),GS=suma(TU.map(t=>({n:lim(S.get('gen-'+t.i)?.n,0,9999)})),'n');
+  R.push(['Simulador',IS.length||GS?[IS.length?`${IS.length>1?`Hiciste ${IS.length} exámenes. En el último sacaste`:'En el examen que hiciste sacaste'} ${IS[0].p} de ${IS[0].e.n*20}. ${IS[0].f}`:'',GS?`Respondiste ${GS==1?'una pregunta suelta':GS+' preguntas sueltas'}.`:'',FS.length?`Lo más flojo: ${FS.slice(0,3).map(x=>`${esc(nomT(x.t.i))} (${x.v.p} de 20)`).join('; ')}.`:''].filter(Boolean).join(' '):'Todavía no lo usaste. Tiene preguntas que cambian y exámenes enteros, en <a href="#simulador">Simulador</a>.']);
   const P=S.get('puntajes')||{},con=SIMU.map(([k,y])=>[y,DE_U.filter(a=>P[k]?.[a]!=null).map(a=>[AREA[a][1],lim(P[k][a],0,80)])]).filter(x=>x[1].length);
   if(!con.length)R.push(['Simulacros','Cuando cargues los puntajes de abajo, acá sale el área más floja.']);
   else{
@@ -2219,7 +2250,7 @@ const preparacion=()=>{const cu=cuenta('uns','UNS','El examen'),cn=cuenta('fin',
 </div>
 <main>
 <h2>Exámenes para practicar</h2>
-<p>Están en tu carpeta MEDICINA. Acá va el nombre de cada archivo y dónde buscarlo.</p>
+<p>Están en tu carpeta MEDICINA. Acá va el nombre de cada archivo y dónde buscarlo. Para hacer uno nuevo está el <a href="#simulador">Simulador</a>.</p>
 <ul class="lin">${ARCHIVOS.map(([t,f,c,x])=>`<li><b>${t}</b><br>«${esc(f)}», en la carpeta ${c}.<br>${x}</li>`).join('')}</ul>
 <h2>Más casos en Studocu</h2>
 <p>Muestra solo una parte de cada documento. Para verlos completos pide subir un apunte o pagar.</p>
@@ -2526,6 +2557,218 @@ ${cargarV()}
 </div>
 <div class="ma cuerpo"><div class="fin2"><div><section class="pte" id="co-cuentas"><h2 tabindex="-1">Cómo están hechas las cuentas</h2>${fijo('co-cu',()=>`<div class="pr">${CUENTAS().map(([q,r])=>`<details><summary>${q}</summary><p>${r}</p></details>`).join('')}</div>`)}</section></div>
 <div><section class="pte" id="co-fuentes"><h2 tabindex="-1">Fuentes</h2>${fijo('co-fu',()=>`<dl class="fu">${FUENTES().map(([t,x])=>`<div><dt>${t}</dt><dd>${lista(x)}.</dd></div>`).join('')}</dl>`)}<p class="lib">Revisado el 28 de diciembre de 2026.</p></section></div></div></div>`};
+// ───── Simulador: preguntas que se arman en el momento y exámenes enteros con reloj. Es de la UNS, porque de la UNICEN no se sabe cómo es el final
+// temas/gen1.js arma una pregunta a partir de su tema y de una semilla: la misma semilla da siempre la misma. temas/sim1.js a sim3.js son los exámenes escritos
+const GV=1,LET='abcdef',MIN12=72e4;window.SIM=window.SIM||{};window.GEN=window.GEN||{};
+const ESCRITOS=[
+'equipo nucleo transporte modelos economia prevencion tasas familia cadena antropologia trabajo variables bioetica herencia jerarquia evidencia metodos innata entrevista genero',
+'grupos sociologia resumen vacunas ampliada costos senales determinantes comunicacion derechos riesgo farmacos ambiente estres aps parasitos legal sistema nucleo its',
+'psicologia adn evidencia familia anticoncepcion adaptativa tasas economia atencion edades nucleo mental homeostasis error equipo variables antropologia chagas intercultural toxico'].map(x=>x.split(' '));
+const TU=TB.filter(t=>AREA[t.a][0]=='u'),temaU=i=>TU.find(t=>t.i==i),nomT=i=>tema(i)?.t||temaU(i)?.t||'';
+// Los textos traen X^D^ para los superíndices y **negrita**
+const sup=h=>h.replace(/\^([^\s^<]{1,3})\^/g,'<sup>$1</sup>'),rico=s=>sup(texto(s)).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const enTexto=h=>{ // las tablas y los dibujos, escritos, para que Claude pueda corregir
+  if(!h)return'';const t=document.createElement('template');t.innerHTML=h;
+  return[...t.content.querySelectorAll('table,svg,p')].map(x=>x.matches('table')?[...x.querySelectorAll('caption,tr')].map(r=>r.matches('tr')?[...r.cells].map(c=>c.textContent).join(' | '):r.textContent).join('\n'):x.matches('svg')?x.getAttribute('aria-label'):x.textContent).join('\n').replace(/\^/g,'');
+};
+const vestir=(i,t,x)=>({i,tm:t,a:temaU(t).a,tt:nomT(t),sim:x,c:[x.c,enTexto(x.x)].filter(Boolean).join('\n'),q:x.p.map((y,j)=>`${LET[j]}) ${y.q}`).join('\n').replace(/\^/g,''),l:x.p.flatMap(y=>y.l)});
+const armadas={},ID_G=/^g(\d+)\.([\w-]+)\.(\w+)$/;
+const deSim=i=>{
+  if(armadas[i])return armadas[i];const m=ID_G.exec(i);if(!m||!temaU(m[2]))return null;
+  const g=GEN[m[1]];if(!g){traerTx('gen'+m[1]);return null}
+  return g.temas.includes(m[2])?armadas[i]=vestir(i,m[2],g.hacer(m[2],m[3])):null;
+};
+
+// ───── Exámenes: sim-<id> guarda el reloj y las preguntas; simr-<id>-<n>, cada respuesta con su corrección
+const deEx=(i,j)=>'simr-'+i+'-'+j;
+const examen=i=>una('ex-'+i,()=>{
+  const g=S.get('sim-'+i)||{},w=/^[1-9]$/.test(i)?ESCRITOS[i-1]:null,qs=w?null:(Array.isArray(g.qs)?g.qs:[]).map(String).filter(q=>ID_G.test(q)&&temaU(ID_G.exec(q)[2]));if(!w&&!(g.nuevo&&qs.length))return null;
+  const ts=w||qs.map(q=>ID_G.exec(q)[2]),n=ts.length,R=ts.map((t,j)=>{
+    const x=S.get(deEx(i,j))||{},tk=Array.from({length:10},(_,k)=>!!x.t?.[k]),r={x:String(x.x||''),pa:!!x.p,tk,por:Array.isArray(x.por)?x.por:null,cons:String(x.c||''),p:2*tk.filter(Boolean).length};
+    r.si=!!(r.x.trim()||r.pa);r.ok=!!x.v||!r.si;return r}); // en blanco vale cero y no hace falta corregirla
+  return{i:String(i),k:w?+i:lim(g.k,1,999),nom:'Examen '+(w?i:lim(g.k,1,999)),nuevo:+g.nuevo||0,qs,ts,n,tope:n*MIN12,a:Math.max(0,+g.a||0),i0:+g.i||0,d:+g.d||0,e:+g.e||0,h:(Array.isArray(g.h)?g.h:[]).filter(Array.isArray),R};
+});
+const examenes=()=>una('exs',()=>[...ESCRITOS.map((_,k)=>examen(k+1)),...[...S].filter(([k,d])=>k.startsWith('sim-')&&d.nuevo).map(([k])=>examen(k.slice(4))).filter(Boolean).sort((a,b)=>a.nuevo-b.nuevo)]);
+const pregEx=(e,j)=>{const w=SIM[e.i]?.[j];return e.qs?deSim(e.qs[j]):w?armadas[e.i+'-'+j]??=vestir(e.i+'-'+j,w.t,w):null};
+const traerEx=e=>{const a=e.qs?'gen'+ID_G.exec(e.qs[0])[1]:'sim'+e.i;traerTx(a);return a};
+const pasEx=e=>e.e?e.a:Math.min(Math.max(e.a+(e.i0?Date.now()-e.i0:0),0),e.tope);
+const dur=ms=>{const m=Math.max(1,Math.round(ms/6e4)),h=Math.floor(m/60);return m%60?`${h?h+' h ':''}${m%60} min`:h>1?h+' horas':'una hora'};
+const quedan=e=>{const m=Math.ceil((e.tope-pasEx(e))/6e4);return m<1?'Se terminó el tiempo':m<2?'Queda un minuto':m==60?'Queda una hora':'Quedan '+dur(m*6e4)};
+const dadas=e=>e.R.filter(r=>r.si).length,sinCorregir=e=>e.R.filter(r=>!r.ok).length;
+const porArea=e=>DE_U.map(a=>{const x=e.ts.map((t,j)=>({t,j,r:e.R[j]})).filter(y=>temaU(y.t).a==a);return{a,x,p:x.reduce((s,y)=>s+y.r.p,0),de:x.length*20,ok:x.every(y=>y.r.ok)}});
+const flojaDe=A=>{const m=Math.min(...A.map(x=>x.p));return Math.max(...A.map(x=>x.p))>m?`Lo más bajo fue ${lista(A.filter(x=>x.p==m).map(x=>AREA[x.a][1]))}, con ${m} de ${A[0].de}.`:''};
+const diaDe=ms=>{const f=iso(new Date(ms));return f==HOY()?'hoy':`el ${fechaCorta(f)}`};
+const guardarEx=(e,c,msg)=>{const{m,...g}=S.get('sim-'+e.i)||{};aplicar([['sim-'+e.i,{...g,...c}]],msg)};
+const guardarR=(e,j,c)=>{const{m,...g}=S.get(deEx(e.i,j))||{},v={...g,...c};for(const k in v)if(!v[k]||Array.isArray(v[k])&&!v[k].some(Boolean))delete v[k];aplicar([[deEx(e.i,j),v]])};
+
+// La última nota de cada tema: de una pregunta suelta o de un examen corregido, la más nueva
+const notaSim=t=>una('ns',()=>{
+  const o={},pon=(t,p,u)=>{if(!o[t]||u>=o[t].u)o[t]={p,u,n:(o[t]?.n||0)+1};else o[t].n++};
+  for(const x of TU){const g=S.get('gen-'+x.i);if(g?.n){pon(x.i,lim(g.p,0,20),+g.u||0);o[x.i].n=lim(g.n,1,9999)}}
+  for(const e of examenes()){
+    for(const x of e.h)if(Array.isArray(x[3]))e.ts.forEach((t,j)=>{if(x[3][j]>=0)pon(t,lim(x[3][j],0,20),+x[0]||0)});
+    if(e.e)e.ts.forEach((t,j)=>{const r=e.R[j];if(r.si&&r.ok)pon(t,r.p,e.e)});
+  }
+  return o;
+})[t];
+const guardarSim=(p,pts)=>{const g=S.get('gen-'+p.tm)||{};aplicar([['gen-'+p.tm,{n:lim(g.n,0,9998)+1,p:pts,u:Date.now()}]]);return''};
+
+// Qué tema toca: los que más tomaron y los que te salieron mal salen más seguido
+let ultimo='',delTema=false,simDe=leer('sim-de')||'',abierta=leer('sim-abierta');
+const pesoT=t=>{const v=notaSim(t.i);return(veces(t)+1)*(!v?1:v.p<10?3:v.p<BIEN?2:.4)*(t.i==ultimo?.05:1)};
+const sorteo=(ts,k,peso=pesoT)=>{const r=[];ts=[...ts];while(ts.length&&r.length<k){let z=Math.random()*ts.reduce((s,t)=>s+peso(t),0),i=0;while(i<ts.length-1&&(z-=peso(ts[i]))>0)i++;r.push(...ts.splice(i,1))}return r.map(t=>t.i)};
+const deArea=a=>TU.filter(t=>t.a==a),nuevaG=t=>`g${GV}.${t}.${nuevoId()}`;
+const simular=ts=>{if(!GEN[GV]||!ts.length)return;ultimo=ts.at(-1);for(const k in borr)if(ID_G.test(k))delete borr[k];anotar('borradores',borr);practicar(ts.map(nuevaG))};
+const otraSim=()=>{delTema=false;simular(simDe.startsWith('a:')&&es(AREA,simDe.slice(2))?sorteo(deArea(simDe.slice(2)),1):temaU(simDe)?[simDe]:sorteo(TU,1))};
+const armarEx=n=>{ // n preguntas por área, de temas distintos y con las áreas mezcladas. Lo que salió en los dos últimos sale menos
+  const ya=examenes().filter(e=>e.nuevo).slice(-2).flatMap(e=>e.ts),mz=v=>v.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+  const g=Object.fromEntries(DE_U.map(a=>[a,mz(sorteo(deArea(a),n,t=>(veces(t)+1)*(ya.includes(t.i)?.15:1)))])),ts=[];let u='';
+  for(let k=0;k<n;k++){let v;do v=mz(DE_U);while(v[0]==u);u=v.at(-1);for(const a of v)ts.push(g[a][k])}
+  const i=nuevoId();aplicar([['sim-'+i,{nuevo:Date.now(),k:Math.max(ESCRITOS.length,...examenes().map(e=>e.k))+1,qs:ts.map(nuevaG)}]]);location.hash='examen-'+i;
+};
+
+// ───── Cómo se ve una pregunta y su lista de cotejo, por partes: a), b), c)…
+const casoV=x=>`<p>${rico(x.c)}</p>${sup(x.x||'')}${x.p.map((y,j)=>`<p class="sg"><b>${LET[j]})</b> <b>${rico(y.q)}</b></p>`).join('')}`;
+const cotejoV=(x,tk,por,c)=>{let n=0;return x.p.map((y,j)=>`<div class="ptc"><p class="sg"><b>${LET[j]})</b> <b>${rico(y.q)}</b></p><ul class="lin">${y.l.map(z=>{const k=n++;return`<li><label class="l ku"><input type="checkbox" class="s" data-c="${c}" data-n="${k}"${tk[k]?' checked':''}${c=='expunto'?ro():''}><span>${rico(z)}${por?.[k]?`<small>${esc(por[k])}</small>`:''}</span></label></li>`}).join('')}</ul>${sup(y.x||'')}</div>`).join('')};
+const deTema=p=>`${AREA[p.a][1]}: ${esc(p.tt)}. <button class="en" data-h="tema" data-t="${p.tm}">Abrir el tema</button>`;
+const AYUDA_C=por=>por?'Así la corrigió Claude. Puede equivocarse: cambiá lo que no te parezca.':'Marcá solo lo que escribiste. Si una idea quedó a medias, no la marques.';
+const panelSim=()=>{
+  const p=pregunta(ab.p),g='gen'+ID_G.exec(ab.p)[1];
+  if(!p)return`<div class="cd"><h2 id="dt" tabindex="-1">Simulador</h2><span></span><button class="b" data-h="cerrar">Cerrar</button></div><div class="cu">${pide[g]=='no'?`<p>No se pudo traer la pregunta. Fijate si hay conexión.</p><div class="bot"><button class="b" data-h="otravez" data-a="${g}">Probar otra vez</button></div>`:'<p>Abriendo la pregunta…</p>'}</div>`;
+  const n=ab.cola.length,h=ab.tk.filter(Boolean).length,m=Math.max(0,Math.floor(((ab.t1||Date.now())-ab.t0)/6e4));
+  return`<div class="cd"><h2 id="dt" tabindex="-1">Simulador</h2><span>${n>1?`${ab.n+1} de ${n}`:''}</span><button class="b" data-h="cerrar">Cerrar</button></div>
+<div class="cu" id="pr-${esc(p.i)}">
+<div class="caso">${casoV(p.sim)}</div>
+${ab.ver?'':`<div class="min"><div class="qs" aria-hidden="true">${cuad('u',12,Math.min(m,12))}</div><p>${m>11?'Pasaron los 12 minutos que da el examen.':m?`Van ${m} de los 12 minutos que da el examen.`:'En el examen hay 12 minutos para cada pregunta.'}</p></div>`}
+<label class="f" id="re">Tu respuesta<textarea rows="8" maxlength="8000" data-c="resp">${esc(ab.x)}</textarea></label>
+${ab.cl?`<div id="esp" class="t">${enCurso('Claude está leyendo tu respuesta.')}</div>`:!ab.ver?`<div class="bot" id="bv"><button class="b ll" data-h="ver">Ver la lista de cotejo</button>${claude&&ab.x.trim()?'<button class="b" data-h="corregir">Corregir con Claude</button>':''}${n>1?'<button class="lk" data-h="saltar">Saltar</button>':`<button class="lk" ${delTema?`data-h="simtema" data-t="${p.tm}"`:'data-h="simotra"'}>Cambiarla por otra</button>`}</div>
+<p class="lib" id="ay">${claude?'Escribila acá o en papel, y recién después mirá la lista. Si la escribís acá, la puede corregir Claude: usa tu cuenta y la primera vez te pide permiso.':'Escribila acá o en papel, y recién después mirá la lista.'}</p>`
+:`<section id="co"><h3>Lista de cotejo</h3><p>${deTema(p)}</p><p class="lib">${AYUDA_C(ab.por)}</p>
+${cotejoV(p.sim,ab.tk,ab.por,'punto')}
+${ab.cons?`<p class="cons"><b>Para mejorar:</b> ${esc(ab.cons)}</p>`:''}
+<p class="nota"><output>${puntos(h,p.l.length)}</output> de 20</p>
+<div class="bot"><button class="b ll" data-h="nota"${ro()}>${ab.n+1<n?'Guardar y seguir':'Guardar la nota'}</button>${claude&&ab.x.trim()&&!ab.por?'<button class="b" data-h="corregir">Corregir con Claude</button>':''}</div></section>`}
+</div>`;
+};
+const finSim=R=>`<div class="cd"><h2 id="dt" tabindex="-1">Resultado</h2><span>${estadoTxt()}</span><button class="b" data-h="cerrar">Cerrar</button></div>
+<div class="cu" id="fin"><p class="nota"><output>${suma(R,'s')}</output> de ${R.length*20}</p>
+<ul class="lin">${R.map(x=>`<li><b>${esc(x.p.tt)}, ${x.s} de 20.</b> ${AREA[x.p.a][1]}. <button class="en" data-h="tema" data-t="${x.p.tm}">Abrir el tema</button></li>`).join('')}</ul>
+<div class="bot"><button class="b ll" data-h="simotra">Otra pregunta</button>${R.length==1?`<button class="b" data-h="simtema" data-t="${R[0].p.tm}">Otra de este tema</button>`:''}</div></div>`;
+
+// ───── La sección
+const cuadT=t=>{const v=notaSim(t.i),x=v?.p>=BIEN;return`<button class="g" data-h="simtema" data-t="${t.i}" title="${esc(nomT(t.i))}" aria-label="${esc(nomT(t.i))}${v?`, última nota ${v.p} de 20`:', sin responder'}"${GEN[GV]?'':' disabled'}><i class="s ku${x?' x':''}">${v&&!x?v.p:''}</i></button>`};
+const areaSim=a=>{const ts=deArea(a),k=ts.filter(t=>notaSim(t.i)).length;return`<section class="ar"><div><p><b>${AREA[a][1]}</b><span>${k?`${k} de ${ts.length}`:ts.length}</span></p><button class="lk" data-h="simcuatro" data-a="${a}" aria-label="Cuatro seguidas de ${AREA[a][1]}"${GEN[GV]?'':' disabled'}>Cuatro seguidas</button></div><div class="gs">${ts.map(cuadT).join('')}</div></section>`};
+const opSim=()=>`<option value="">Cualquier tema</option>${DE_U.map(a=>`<optgroup label="${AREA[a][2]}"><option value="a:${a}"${simDe=='a:'+a?' selected':''}>Cualquiera de ${AREA[a][1]}</option>${deArea(a).map(t=>`<option value="${t.i}"${simDe==t.i?' selected':''}>${esc(nomT(t.i))}</option>`).join('')}</optgroup>`).join('')}`;
+const comoVa=e=>{const k=dadas(e),f=e.e?sinCorregir(e):0;return e.e?f?['Corregir',`Lo entregaste ${diaDe(e.e)}. ${f>1?`Falta corregir ${f} preguntas`:'Falta corregir una pregunta'}.`]:['Ver',`${suma(e.R,'p')} de ${e.n*20}, ${diaDe(e.e)}.`]:e.d?['Seguir',`${k?`Respondiste ${k} de ${e.n}`:'Todavía no respondiste ninguna'}. ${e.i0?quedan(e):`En pausa. ${quedan(e)}`}.`]:['Abrir',`${e.n==20?'20 preguntas':e.n+' preguntas'}, ${dur(e.tope)}.${e.h.length?` La última vez sacaste ${lim(e.h.at(-1)[1],0,400)} de ${e.n*20}.`:''}`]};
+const filaEx=e=>{const[b,t]=comoVa(e),k=e.e?e.n-sinCorregir(e):dadas(e);return`<section class="ar" id="ex-${esc(e.i)}"><div><p><b>${e.nom}</b></p><a class="lk" href="#examen-${esc(e.i)}" aria-label="${b}, ${e.nom}">${b}</a></div><div class="vei" aria-hidden="true">${cuad('u',e.n,k)}</div><p>${t}</p></section>`};
+const intentos=()=>examenes().flatMap(e=>[...e.h.map(x=>({e,u:+x[0]||0,p:lim(x[1],0,400),t:+x[2]||0,f:''})),...(e.e&&!sinCorregir(e)?[{e,u:e.e,p:suma(e.R,'p'),t:e.a,f:flojaDe(porArea(e)),va:1}]:[])]).sort((a,b)=>b.u-a.u);
+const flojosSim=()=>TU.map(t=>({t,v:notaSim(t.i)})).filter(x=>x.v&&x.v.p<BIEN).sort((a,b)=>a.v.p-b.v.p||b.v.u-a.v.u);
+const simuladorV=()=>{
+  const g=GEN[GV],no=!g&&pide['gen'+GV]=='no',I=intentos(),F=flojosSim(),k=TU.filter(t=>notaSim(t.i)).length;if(!g)traerTx('gen'+GV);
+  return`
+<div class="dos sm">
+<section class="azul"><div class="txt"><h1>Simulador de preguntas</h1><p>Cada vez sale una pregunta nueva, con otro caso y otros datos. Tiene la forma del examen de la UNS: 20 puntos, 12 minutos y lista de cotejo.</p><p class="cel">También hay <button class="en" data-h="saltar-a" data-d="sim-ex">exámenes enteros</button>.</p></div>
+<div class="pila"><div class="hoja"><div class="cab"><h2>Por tema</h2><p class="tot"><span class="ku">${k} de ${TU.length} temas</span></p></div>
+${no?`<p class="pie">No se pudieron traer las preguntas. Fijate si hay conexión.</p><div class="bot"><button class="b" data-h="otravez" data-a="gen${GV}">Probar otra vez</button></div>`
+:`<div class="nue"><label class="f">Tema<select data-c="simde">${opSim()}</select></label><div class="bot"><button class="b ll" data-h="simotra"${g?'':' disabled'}>${g?'Pregunta nueva':'Abriendo…'}</button>${abierta&&g?'<button class="b" data-h="simvolver">Volver a la que dejaste</button>':''}</div></div>`}
+${DE_U.map(areaSim).join('')}
+<p class="pie">Cada cuadrado es un tema: tocalo y te hace una pregunta. El número es tu última nota. Se tacha con ${BIEN} o más de 20.</p></div>
+${k?`<div class="mio"><h2>Los temas más flojos</h2>${F.length?`<ul class="lin">${F.slice(0,5).map(({t,v})=>`<li><b>${esc(nomT(t.i))}, ${v.p} de 20.</b> ${AREA[t.a][1]}. <button class="en" data-h="simtema" data-t="${t.i}"${g?'':' disabled'}>Otra de este tema</button></li>`).join('')}</ul>`:`<p>Respondiste ${k==1?'un tema':k+' temas'}, y por ahora no quedó ninguno flojo.</p>`}</div>`:''}</div></section>
+<section class="azul" id="sim-ex"><div class="txt"><h2 class="h1" tabindex="-1">Simulador de exámenes</h2><p>Un examen entero, con reloj: 20 preguntas mezcladas, cuatro por área, en 4 horas. Vale 400 puntos y se corrige al final.</p></div>
+<div class="pila"><div class="hoja"><h2>Exámenes</h2>${examenes().map(filaEx).join('')}
+<section class="ar"><p><b>Armar otro</b></p><p>Con preguntas que no viste, de temas distintos en cada área.</p><div class="bot">${[[4,'20 preguntas, 4 horas'],[2,'10 preguntas, 2 horas'],[1,'5 preguntas, 1 hora']].map(([n,t])=>`<button class="b" data-h="exnuevo" data-n="${n}"${ro()}>${t}</button>`).join('')}</div></section></div>
+<div class="mio"><h2>Cómo te fue</h2>
+${I.length?`<ul class="lin">${I.slice(0,6).map(x=>`<li><b>${x.e.nom}, ${x.p} de ${x.e.n*20}.</b> ${mayus(diaDe(x.u))}${x.t?`, en ${dur(x.t)}`:''}. ${x.f}${x.va?` <a href="#examen-${esc(x.e.i)}">Verlo</a>`:''}</li>`).join('')}</ul>`:'<p>Todavía no hiciste ninguno. Para ver cómo son, probá antes una pregunta suelta: lleva 12 minutos.</p>'}</div></div></section>
+</div>
+<main>
+<h2>De dónde salen las preguntas</h2>
+<p>Están inventadas para esta página, con los temas del material de 2018 a 2026 y la forma de los exámenes que se conocen. No son copias de ningún examen ni adelantan lo que van a tomar.</p>
+<p>En <a href="#practicar">Practicar</a> las preguntas son siempre las mismas y vuelven a los días, para fijar. Acá cambian las personas, el lugar, los datos y lo que se pide, para que no alcance con acordarse de la respuesta.</p>
+<p>Los exámenes 1, 2 y 3 están escritos enteros, con casos que no están en otra parte de la página. Los que armás vos usan las preguntas que cambian. En los dos, lo que más tomaron sale más seguido.</p>
+<p>El examen se corrige con el material del módulo. Si el material dice otra cosa que la lista, vale el material. Es solo de la UNS: de la UNICEN todavía no se sabe cómo es el final.</p>
+</main>`};
+
+// ───── La página de un examen: antes de empezar, mientras se hace y la corrección
+const enEx=leer('sim-en')||{},irEx=(i,j)=>{enEx[i]=j;anotar('sim-en',enEx)};
+const idEx=()=>{const h=location.hash.slice(1),i=h.startsWith('examen-')?h.slice(7):'';return i&&examen(i)?i:''};
+const deQue=e=>lim(enEx[e.i],0,e.n-1);
+const numEx=(e,j,c)=>{const r=e.R[j];return`<button class="g" data-h="exir" data-n="${j}"${j==deQue(e)&&c?' aria-current="true"':''} aria-label="Pregunta ${j+1}${e.e?`, ${esc(nomT(e.ts[j]))}, ${r.ok?r.p+' de 20':'sin corregir'}`:r.si?', respondida':', sin responder'}"><i class="s ku${e.e?r.ok&&r.p>=BIEN?' x':'':r.si?' x':''}">${e.e?r.ok&&r.p<BIEN?r.p:'':j+1}</i></button>`};
+const moverEx=(e,j)=>`<div class="par ot">${[j-1,j+1].map((k,q)=>k>=0&&k<e.n?`<button class="b" data-h="exir" data-n="${k}"><span><small>${q?'Sigue':'Antes'}</small>Pregunta ${k+1}</span></button>`:q&&!e.e?`<button class="b ll" data-h="exentregar"${ro()}><span><small>Es la última</small>Entregar</span></button>`:'<span></span>').join('')}</div>`;
+let corr=null; // lo que está corrigiendo Claude: {i examen, j pregunta, k de n, c corte}
+const examenV=()=>{
+  const e=examen(idEx()),j=deQue(e),a=traerEx(e),p=pregEx(e,j),r=e.R[j],k=dadas(e),f=sinCorregir(e),yo=corr?.i==e.i?corr:null,va=e.d&&!e.e;
+  const carga=pide[a]=='no'?`<p>No se pudo traer el examen. Fijate si hay conexión.</p><div class="bot"><button class="b" data-h="otravez" data-a="${a}">Probar otra vez</button></div>`:'<p>Abriendo el examen…</p>';
+  const A=e.e?porArea(e):[],T=e.e?suma(e.R,'p'):0,con=e.R.some(x=>x.x.trim()&&!x.ok&&!x.p),fl=e.e&&!f?e.ts.map((t,q)=>({t,q,r:e.R[q]})).filter(x=>x.r.p<BIEN).sort((x,y)=>x.r.p-y.r.p).slice(0,6):[];
+  const cab=!e.d&&!e.e?[`<p>${e.n} preguntas de las cinco áreas, mezcladas y con ${e.n/5>1?e.n/5+' por área':'una por área'}. Tenés ${dur(e.tope)} y vale ${e.n*20} puntos.</p>${e.nuevo?`<p>Lo armaste ${diaDe(e.nuevo)}.</p>`:''}`,
+`<h2>Antes de empezar</h2><ul class="lin"><li>El examen verdadero se escribe a mano. Si podés, respondé en papel y marcá acá cuáles hiciste.</li><li>Podés saltear una pregunta y volver. No dice de qué tema es hasta que lo entregás.</li><li>El reloj sigue aunque cierres la página. Si tenés que parar, tocá Pausar.</li></ul><div class="bot"><button class="b ll" data-h="exempezar"${ro()}>Empezar</button></div>`]
+:va?[`<p>${pasEx(e)>=e.tope?'Terminá lo que falte, si querés, y entregalo. También se puede entregar así como está.':'Respondé en el orden que quieras. Lo que escribís se guarda solo.'}</p>`,
+`<div class="cab"><h2>${e.i0?quedan(e):'En pausa'}</h2><p class="tot"><span class="ku">${k} de ${e.n}</span></p></div>
+<div class="gs" role="group" aria-label="Preguntas">${e.R.map((_,q)=>numEx(e,q,e.i0)).join('')}</div>
+<div class="bot"><button class="b${e.i0?'':' ll'}" data-h="expausa"${ro()}>${e.i0?'Pausar':'Seguir'}</button><button class="b" data-h="exentregar"${ro()}>Entregar</button></div>
+<p class="pie">${e.i0?pasEx(e)<e.tope?`Se tacha lo que ya respondiste. A 12 minutos cada una, el reloj va por la ${Math.min(e.n,Math.floor(pasEx(e)/MIN12)+1)}.`:'Se tacha lo que ya respondiste.':`${quedan(e)}.`}</p>`]
+:[`<p>Lo entregaste ${diaDe(e.e)}, en ${dur(e.a)}.${k<e.n?` ${k?`Quedaron ${e.n-k} en blanco`:'Quedó en blanco'}.`:''}</p>${f?'<p>Falta corregirlo. En cada pregunta, marcá en la lista lo que escribiste.</p>':`<p>${flojaDe(A)}${e.h.length?` La vez anterior sacaste ${lim(e.h.at(-1)[1],0,400)}.`:''}</p>`}`,
+`<p class="nota"><output>${T}</output> de ${e.n*20}</p>${f?`<p class="lib">${f==e.n?'Todavía no corregiste ninguna.':`Llevás ${e.n-f} de ${e.n} corregidas.`}</p>`:''}
+${yo?`<div class="t esp"><p>Claude está corrigiendo la ${yo.k} de ${yo.n}. Puede tardar unos minutos.</p><div class="bot"><button class="b" data-h="exparar">Cancelar</button></div></div>`:claude&&con?'<div class="bot"><button class="b ll" data-h="excorregir">Corregir todo con Claude</button></div>':''}
+${A.map(x=>`<section class="ar"><p><b>${AREA[x.a][1]}</b><span>${x.ok?`${x.p} de ${x.de}`:'sin terminar'}</span></p><div class="gs">${x.x.map(y=>numEx(e,y.j,1)).join('')}</div></section>`).join('')}
+<p class="pie">Cada cuadrado es una pregunta, con su nota. Se tacha con ${BIEN} o más de 20.</p>`];
+  const cuerpo=!e.d&&!e.e?'':!p?carga:va&&!e.i0?'<p>Mientras está en pausa no se ve la pregunta. Tocá Seguir para volver.</p>'
+:va?`<section class="pex" id="px-${esc(e.i)}-${j}"><div class="caso"><div class="cab"><h2 tabindex="-1">Pregunta ${j+1}</h2><b class="cel">${quedan(e)}</b></div>${casoV(p.sim)}</div>
+<div class="rsp"><label class="f">Tu respuesta<textarea rows="12" maxlength="8000" data-c="exresp"${ro()}>${esc(r.x)}</textarea></label>
+<label class="l ku"><input type="checkbox" class="s" data-c="expapel"${r.pa?' checked':''}${ro()}><span>La respondí en papel</span></label></div></section>${moverEx(e,j)}`
+:`<section class="pex" id="pc-${esc(e.i)}-${j}"><div class="caso"><h2 tabindex="-1">Pregunta ${j+1}</h2><p class="lib">${deTema(p)}</p>${casoV(p.sim)}<h3>Tu respuesta</h3>${r.x.trim()?`<p class="viejo">${esc(r.x)}</p>`:`<p>${r.pa?'La respondiste en papel.':'Quedó en blanco: vale cero, salvo que marques algo.'}</p>`}</div>
+<div id="co"><h3>Lista de cotejo</h3><p class="lib">${AYUDA_C(r.por)}</p>${cotejoV(p.sim,r.tk,r.por,'expunto')}
+${r.cons?`<p class="cons"><b>Para mejorar:</b> ${esc(r.cons)}</p>`:''}<p class="nota"><output>${r.p}</output> de 20</p>
+<div class="bot">${r.ok&&!f?'':`<button class="b ll" data-h="exseguir"${ro()}>${f-(r.ok?0:1)>0?'Guardar y seguir':'Guardar la nota'}</button>`}${claude&&r.x.trim()&&!r.por&&!yo?'<button class="b" data-h="excorregir" data-n="1">Corregir con Claude</button>':''}</div></div></section>${moverEx(e,j)}`;
+  const rep=fl.length?`<h2>Qué repasar</h2><ul class="lin">${fl.map(x=>`<li><b>${esc(nomT(x.t))}, ${x.r.p} de 20.</b> ${AREA[temaU(x.t).a][1]}. <a href="#tema-${x.t}">Abrir el tema</a></li>`).join('')}</ul>`:'';
+  const otras=e.h.length&&!va?`<h2>Veces anteriores</h2><ul class="lin">${[...e.h].reverse().map(x=>`<li><b>${lim(x[1],0,400)} de ${e.n*20}.</b> ${mayus(diaDe(+x[0]||0))}${+x[2]?`, en ${dur(+x[2])}`:''}.</li>`).join('')}</ul>`:'';
+  const pie=[e.e&&!f?`<button class="b" data-h="exotravez"${ro()}>Hacerlo otra vez</button>`:'',e.nuevo&&!va?`<button class="b" data-h="exborrar"${ro()}>Borrar este examen</button>`:''].join('');
+  return`<article class="exa">
+<header class="cima azul"><div><div class="txt"><p><a href="#simulador">Simulador</a></p><h1 tabindex="-1">${e.nom}</h1>${cab[0]}</div><div class="hoja">${cab[1]}</div>${rep||otras?`<div class="mio">${rep}${otras}</div>`:''}</div></header>
+${cuerpo||pie?`<div class="ma cuerpo">${cuerpo}${pie?`<div class="bot">${pie}</div>`:''}</div>`:''}
+</article>`;
+};
+const verPregEx=()=>{dibujar();const x=$('.pex');x?.scrollIntoView();x?.querySelector('h2')?.focus({preventScroll:true})};
+const guardaCorr=(e,j,r)=>{ // lo que contestó Claude, si vino completo y el examen sigue siendo el mismo
+  const v=r?.puntos;if(!Array.isArray(v)||v.length!=10)return false;
+  if(examen(e.i)?.e==e.e)guardarR(e,j,{t:v.map(y=>y?.cumple===true?1:0),por:v.map(y=>String(y?.por||'').slice(0,400)),c:String(r.consejo||'').slice(0,600),v:1});return true;
+};
+const corregirEx=async solo=>{
+  const e=examen(idEx());if(!claude||corr||!e?.e)return;
+  const cola=solo?[deQue(e)]:e.R.map((r,j)=>r.x.trim()&&!r.ok&&!r.p?j:-1).filter(j=>j>=0);let mal=0;
+  for(const[k,j]of cola.entries()){
+    const p=pregEx(e,j),c=new AbortController();if(!p||examen(e.i)?.e!=e.e)break;
+    corr={i:e.i,j,k:k+1,n:cola.length,c};dibujar();const r=await preguntarle(pideCorregir(p,e.R[j].x),c);
+    if(!r){mal=-1;break}if(!guardaCorr(e,j,r))mal++;
+  }
+  corr=null;if(mal>0)decir(cola.length>1?`Claude no pudo con ${mal==1?'una pregunta':mal+' preguntas'}. Probá otra vez o corregila con la lista.`:FALLO.invalid_json);
+  dibujar();if(solo&&!mal&&idEx()==e.i)$('#co')?.scrollIntoView({block:'start'});
+};
+// El reloj de los exámenes se ve por minutos: se redibuja justo cuando cambia
+let tx=0;
+const tictac=()=>{
+  clearTimeout(tx);const v=examenes().filter(e=>e.i0&&!e.e).map(e=>e.tope-pasEx(e)).filter(q=>q>0);if(!v.length)return;
+  tx=setTimeout(()=>{/^(simulador|examen-)/.test(vista())&&!document.hidden?dibujar():tictac()},Math.min(...v.map(q=>q%6e4||6e4))+30);
+};
+const HACE_SIM={
+  simotra:otraSim,simtema:e=>{delTema=true;simular([e.dataset.t])},simcuatro:e=>simular(sorteo(deArea(e.dataset.a),4)),
+  simvolver:()=>{const x=abierta;if(x)practicar(x.cola,x.n,x.res)},
+  exnuevo:e=>armarEx(+e.dataset.n),
+  exempezar:()=>{const e=examen(idEx());irEx(e.i,0);guardarEx(e,{d:Date.now(),i:Date.now(),a:0});verPregEx()},
+  expausa:()=>{const e=examen(idEx());guardarEx(e,e.i0?{a:pasEx(e),i:0}:{i:Date.now()});dibujar()},
+  exentregar:()=>{const e=examen(idEx()),b=e.n-dadas(e);irEx(e.i,Math.max(0,e.R.findIndex(r=>r.si)));guardarEx(e,{a:pasEx(e),i:0,e:Date.now()},`Entregaste el ${min(e.nom)}${b==e.n?' en blanco':b?`, con ${b} en blanco`:''}.`);dibujar();scrollTo(0,0)},
+  exir:e=>{const x=examen(idEx()),j=deQue(x),r=x.R[j];if(x.e&&!r.ok&&r.p)guardarR(x,j,{v:1});irEx(x.i,+e.dataset.n);verPregEx()}, // si ya marcaste algo, queda corregida
+  exseguir:()=>{const e=examen(idEx()),j=deQue(e);guardarR(e,j,{v:1});const n=examen(e.i),q=n.R.map((_,k)=>(j+1+k)%n.n).find(k=>!n.R[k].ok);if(q==null){dibujar();scrollTo(0,0)}else{irEx(e.i,q);verPregEx()}},
+  excorregir:e=>corregirEx(!!e.dataset.n),exparar:()=>corr?.c.abort(),
+  exotravez:()=>{const e=examen(idEx()),{nuevo,k,qs}=S.get('sim-'+e.i)||{};corr?.c.abort();aplicar([['sim-'+e.i,{...(nuevo?{nuevo,k,qs}:{}),h:[...e.h,[e.e,suma(e.R,'p'),e.a,e.R.map(r=>r.si?r.p:-1)]].slice(-20)}],...respuestasDe(e)],`Se borraron las respuestas del ${min(e.nom)}. La nota queda guardada.`);dibujar();scrollTo(0,0)},
+  exborrar:()=>{const e=examen(idEx());corr?.c.abort();location.hash='simulador';aplicar([['sim-'+e.i,null],...respuestasDe(e)],`Se borró el ${min(e.nom)}.`)}
+};
+const min=s=>s[0].toLowerCase()+s.slice(1),respuestasDe=e=>e.ts.map((_,j)=>[deEx(e.i,j),null]).filter(x=>S.has(x[0]));
+const ESCRIBE_SIM={exresp:e=>{const x=examen(idEx());if(x)guardarR(x,deQue(x),{x:e.value.slice(0,8000)})}};
+const ELIGE_SIM={
+  simde:e=>{simDe=e.value;anotar('sim-de',simDe);dibujar()},
+  expapel:e=>{const x=examen(idEx());guardarR(x,deQue(x),{p:e.checked?1:0});dibujar()},
+  expunto:e=>{const x=examen(idEx()),j=deQue(x),t=[...x.R[j].tk];t[+e.dataset.n]=e.checked;guardarR(x,j,{t:t.map(y=>y?1:0)});dibujar()}
+};
 // ───── Panel de un día o de un tema
 let ab=null; // qué está abierto: {d:fecha,ed:id del bloque en edición}, {t:tema}, {p:pregunta…}, {fin:notas}, {pe:pregunta en edición} o {en:plan de enero}
 const estadoTxt=()=>({cargando:'Cargando…',lectura:'Solo lectura',cortado:'Sin conexión',sin:'Sin conexión'})[modo]||(pend.size?'Guardando…':'Guardado');
@@ -2583,7 +2826,7 @@ ${pidiendo==t.i?`<div class="t pi">${enCurso('Claude está escribiendo la pregun
 ${ajustes(t)}
 </div>`;
 };
-const panel=()=>ab.d?panelDia():ab.t?panelTema():ab.p?panelPreg():ab.pe?panelEdP():ab.en?panelEnero():panelFin();
+const panel=()=>ab.d?panelDia():ab.t?panelTema():ab.p?(ID_G.test(ab.p)?panelSim():panelPreg()):ab.pe?panelEdP():ab.en?panelEnero():panelFin();
 const abrir=x=>{
   ab=x;const h=panel();if(!h)return dlg.open?cerrar():void(ab=null);poner(dc,h);
   const ya=dlg.open;if(!ya){dlg.append(barra);dlg.showModal()}
@@ -2601,29 +2844,29 @@ dlg.addEventListener('click',e=>{if(e.target==dlg&&e.clientX<dlg.getBoundingClie
 
 // ───── Pasar lo guardado a otro aparato: se copia como texto y se pega en la misma parte, allá
 let pegado='';
-const llevar=async()=>{yaMismo();decir(await alPortapapeles(GUARDADO.texto())?'Tus datos quedaron copiados. Mandátelos y pegalos en el otro aparato.':'Este navegador no dejó copiar. Probá abriendo la página en Chrome o en Safari.')};
-const cargarPegado=()=>{
+const llevar=async()=>{yaMismo();const t=GUARDADO.texto();decir(await alPortapapeles(t)?`Tus datos quedaron copiados. ${t.length>6e4?'Son muchos para un mensaje: mandátelos por correo':'Mandátelos'} y pegalos en el otro aparato.`:'Este navegador no dejó copiar. Probá abriendo la página en Chrome o en Safari.')};
+const cargarPegado=async()=>{
   if(!pegado.trim())return decir('Primero pegá el texto que copiaste en el otro aparato.');
-  yaMismo();const r=GUARDADO.sumar(pegado);
+  yaMismo();const r=await GUARDADO.sumar(pegado);
   if(!r)return decir('Ese texto no sirve o está cortado. Copialo de nuevo en el otro aparato y pegalo entero.');
   pegado='';dibujar();
   if(!r.n)return decir('Ya tenías todo eso acá.');
   decir(r.n>1?`Se cargaron ${r.n} cambios.`:'Se cargó un cambio.','Deshacer',r.volver);
 };
-const pasarV=()=>`
+const pasarV=()=>(GUARDADO.preparar(),`
 <h2 id="pasar">Pasar tus datos a otro aparato</h2>
 <div class="pasa"><div><p>Lo que tachás, cambiás o anotás queda guardado solo en este navegador. Para seguir en otro, copiá tus datos, mandátelos por mensaje y pegalos en esta misma parte de la página, allá. Si algo cambió en los dos, queda lo más nuevo.</p>
 <p>Guardate ese texto cada tanto: si se borran los datos del navegador, con él recuperás todo.</p>
 <div class="bot"><button class="b ll" data-h="llevar"${ro()}>Copiar mis datos</button></div></div>
 <div><label class="f">Datos de otro aparato<textarea rows="4" data-c="pegado" autocomplete="off" spellcheck="false"${ro()}>${esc(pegado)}</textarea></label>
-<div class="bot"><button class="b" data-h="cargarpegado"${ro()}>Cargarlos acá</button></div></div></div>`;
+<div class="bot"><button class="b" data-h="cargarpegado"${ro()}>Cargarlos acá</button></div></div></div>`);
 
 // ───── Toques
 // Puede faltar si se tocó algo que se acaba de borrar: entonces no se hace nada
 const bloqueDe=e=>e.closest('[data-b]')?.dataset.b,bl=(e,f=ab.d)=>{const i=bloqueDe(e);return dia(f).b.find(x=>x.i==i)};
 // El tema que se toca: el de la página abierta o el del panel. Los que tienen desarrollo se abren como página
 const temaDe=e=>e.closest('[data-tema]')?.dataset.tema||ab?.t,irATema=i=>{if(!es(TB_ID,i))return abrir({t:i});if(dlg.open)cerrar();location.hash='tema-'+i};
-const HACE={
+const HACE={...HACE_SIM,
   dia:e=>abrir({d:e.dataset.d}),
   cerrar,
   hora:e=>{const f=e.closest('[data-f]')?.dataset.f||ab.d,b=bl(e,f),k=+e.dataset.n;if(b)marcar(f,b.i,b.o==k?k-1:k)},
@@ -2692,7 +2935,7 @@ addEventListener('click',e=>{
 const numero=(e,z)=>{const s=e.value.replace(/\D/g,'');return s===''?null:Math.min(z,+s)};
 const guardarNum=(doc,ruta,v)=>{const{m,...g}=S.get(doc)||{},[k,a]=ruta;
   if(a){g[k]={...g[k]};if(v==null)delete g[k][a];else g[k][a]=v;if(!Object.keys(g[k]).length)delete g[k]}else if(v==null)delete g[k];else g[k]=v;aplicar([[doc,g]])};
-const ESCRIBE={
+const ESCRIBE={...ESCRIBE_SIM,
   texto:e=>cambiar(ab.d,bloqueDe(e),{t:e.value}),
   aviso:e=>aplicar([docDia(ab.d,{v:e.value})]),
   tnombre:e=>guardarEn('tema-',temaDe(e),{t:e.value.replace(/\n/g,' ')}),
@@ -2708,7 +2951,7 @@ const ESCRIBE={
   lista:e=>guardarNum('competencia',['r'],numero(e,ANOTADOS)),
   opega:e=>{pegaO=e.value}
 };
-const ELIGE={
+const ELIGE={...ELIGE_SIM,
   listo:e=>{const f=e.dataset.d,b=dia(f).b.find(x=>x.i==e.dataset.b);if(b)marcar(f,b.i,e.checked?b.h:0)},
   tarea:e=>guardarEn('tarea-',e.dataset.t,{ok:e.checked?1:0}),
   area:e=>{const b=bl(e),m=tema(b?.tm);if(b)cambiar(ab.d,b.i,{a:e.value,...(m&&!SIN[e.value]&&m.a!=e.value?{tm:''}:{})})},
@@ -2733,14 +2976,15 @@ addEventListener('change',e=>{const x=e.target;ELIGE[x.dataset?.c]?.(x)});
 addEventListener('focusout',()=>pintar());
 
 // ───── Secciones y arranque
-const VISTAS={calendario,temas:temasV,practicar:practicarV,estudio,competencia,preparacion};
-const vista=()=>{const h=location.hash.slice(1),i=idTema();return i?'tema-'+i:h.startsWith('tema-')?'temas':es(VISTAS,h)?h:'calendario'};
+const VISTAS={calendario,temas:temasV,practicar:practicarV,simulador:simuladorV,estudio,competencia,preparacion};
+const vista=()=>{const h=location.hash.slice(1),i=idTema(),x=idEx();return i?'tema-'+i:x?'examen-'+x:h.startsWith('tema-')?'temas':h.startsWith('examen-')?'simulador':es(VISTAS,h)?h:'calendario'};
 const dibujar=()=>{
   const v=vista();
   if(app.dataset.v!=v){app.replaceChildren();app.dataset.v=v}
-  poner(app,(es(VISTAS,v)?VISTAS[v]:temaV)());
-  for(const a of document.querySelectorAll('nav a'))a.hash=='#'+v.replace(/^tema-.*/,'temas')?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+  poner(app,(es(VISTAS,v)?VISTAS[v]:v.startsWith('examen-')?examenV:temaV)());
+  for(const a of document.querySelectorAll('nav a'))a.hash=='#'+v.replace(/^tema-.*/,'temas').replace(/^examen-.*/,'simulador')?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
   $('#estado').textContent=estadoTxt();
+  tictac();
   if(ab&&dlg.open){
     const h=panel();if(!h)return cerrar();
     poner(dc,h);if(!dlg.contains(document.activeElement))$('#dt')?.focus({preventScroll:true});
@@ -2759,7 +3003,7 @@ const altura={};addEventListener('scroll',()=>{altura[app.dataset.v]=scrollY},{p
 addEventListener('hashchange',()=>{
   const antes=app.dataset.v,y=altura[vista()]||0;if(dlg.open)cerrar();ajusta=respA='';dibujar();
   const m=irADia(),v=app.dataset.v;
-  if(m)m.scrollIntoView();else if(antes!=v)scrollTo(0,antes?.startsWith('tema-')&&es(VISTAS,v)?y:0);
+  if(m)m.scrollIntoView();else if(antes!=v)scrollTo(0,/^(tema|examen)-/.test(antes)&&es(VISTAS,v)||/^tema-/.test(antes)&&/^examen-/.test(v)?y:0);
 });
 // El reloj se redibuja justo cuando cambia el segundo que muestra
 let tic=0;
