@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Organizador de dos ingresos</title>
-<meta name="description" content="Página personal, no oficial, para preparar a la vez los ingresos a Medicina 2027 de la UNS y de la UNICEN: calendario editable, 111 temas con resumen, láminas, tablas y preguntas, un ejemplo de examen resuelto en cada tema de la UNS, un simulador de preguntas y de exámenes y un estudio de la competencia por los 64 lugares de la UNS.">
+<meta name="description" content="Página personal, no oficial, para preparar a la vez los ingresos a Medicina 2027 de la UNS y de la UNICEN: calendario editable, 111 temas con resumen, láminas, tablas y preguntas, un ejemplo de examen resuelto en cada tema de la UNS, ejercicios cortos de 35 temas, un simulador de preguntas y de exámenes y un estudio de la competencia por los 64 lugares de la UNS.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%231f48d1' d='M0 0h15v32H0z'/%3E%3Cpath fill='%23ffc01f' d='M17 0h15v32H17z'/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -88,7 +88,8 @@ main>*+h2{margin-top:clamp(48px,6vw,76px)}
 .enero{display:grid;gap:20px}
 main>.enero{margin-top:clamp(48px,6vw,76px)}
 .enero .cal{margin-top:0}
-.sem{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:40px clamp(28px,4vw,60px);margin-top:34px}
+.sem,.sem>div{display:grid;gap:40px}.sem{margin-top:34px}
+@media(min-width:960px){.sem{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(28px,4vw,60px);align-items:start}}
 .sem .cab{border-bottom:3px solid var(--ink);padding-bottom:8px}
 h3{font-size:23px}
 .lista li{display:grid;grid-template-columns:58px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
@@ -159,21 +160,32 @@ dialog #barra{position:sticky;padding-inline:16px}
 /* Temas */
 .tt{width:100%;border-collapse:collapse;margin-top:8px}
 .tt th,.tt td{border-top:1px solid var(--line);padding:0;text-align:left;font-weight:400}
-.tt thead th{border:0;font-size:14px;font-stretch:75%;font-weight:600;color:var(--soft);padding-bottom:4px;vertical-align:bottom}
-/* Tira de años: lleno si lo tomaron, con borde si lo dieron */
-.nt .ti,.ti{display:flex;gap:2px;margin-top:6px}
-.ti i{flex:none;width:21px;height:21px;display:grid;place-items:center;font-size:13px;font-style:normal;font-weight:600;font-stretch:75%;line-height:1;color:var(--soft)}
-.ti .da{box-shadow:inset 0 0 0 1.5px var(--ink);color:var(--ink)}
-.ti .si{background:var(--ink);color:var(--paper)}
-.ti.mu{display:inline-flex;width:auto;height:auto;margin:0;vertical-align:baseline}
-.tt .vu{width:78px;text-align:right}
-.nt{display:block;width:100%;min-height:44px;padding:9px 8px 9px 0;font-weight:600;line-height:1.25}
+.tt thead{display:none}
+.tt thead th{border:0;font-size:15px;font-weight:600;color:var(--soft)}
+.tt .vu{width:84px;text-align:right}
+.nt{display:block;width:100%;min-height:44px;padding:11px 8px 12px 0;font-weight:700;font-size:17px;line-height:1.25}
 .nt:hover{text-decoration:underline;text-underline-offset:3px}
-.nt span{display:block;margin-top:2px;font-size:14px;font-weight:400;color:var(--soft)}
-.vb{display:flex;justify-content:flex-end;gap:4px;width:100%;min-height:44px;align-items:center}
+.nt>span,.nt .eu{display:block}
+.nt .eu{margin-top:3px;font-size:16px;font-weight:400;line-height:1.35}
+.nt .cy{margin-top:5px;font-size:15px;font-weight:400;line-height:1.35;color:var(--soft)}
+.nt .cy b{font-weight:600;color:var(--ink)}
+.vb{display:grid;justify-items:end;gap:4px;width:100%;min-height:44px;padding:14px 0;font-size:14px;line-height:1.2;align-self:start}
+.vb span{display:flex;gap:4px}
 .vb .s{width:19px;height:19px;--g:1.3px}
+.tt td.vu{vertical-align:top}
+.dq{margin-top:6px;font-size:17px;line-height:1.4}
+/* Una facultad por franja: a la izquierda las áreas, que quedan a la vista al bajar */
+.lar{padding:clamp(28px,4vw,56px) max(16px,4vw)}
+.lar>div{max-width:calc(1240px - 2*max(16px,4vw));margin:auto;display:grid;gap:22px}
+.lar .txt .b{border-color:currentColor}.lar .txt .b:hover{background:rgb(255 255 255/.16)}
+.lar.azul .txt .b:is([aria-pressed=true],.ll){background:#fff;border-color:#fff;color:var(--azul)}.lar.ama .txt .b[aria-pressed=true]{background:var(--amatxt);border-color:var(--amatxt);color:var(--ama)}
+.lar .txt h2{outline:0}
+.hoja>.lk{margin-top:8px}
+.mc ul{display:grid;gap:2px 28px}.mc .en{min-height:32px}
+.ana{margin-top:26px;border-top:3px solid var(--ink);padding-top:14px}
 .tt+.bot{margin-top:12px}
-.tt .ga th{font-weight:800;font-stretch:85%;font-size:19px;padding:16px 0 6px;border:0}
+.tt .ga th{font-weight:800;font-stretch:85%;font-size:22px;line-height:1.1;padding:26px 0 8px;border:0;border-bottom:3px solid var(--ink)}
+.tt .ga+tr>*{border-top:0}
 
 /* Ficha de un tema */
 .fi{display:grid;gap:8px}.nomb{font-size:30px}.fi .lin{margin-top:2px}.fi dl{gap:12px}
@@ -206,6 +218,20 @@ dialog #barra{position:sticky;padding-inline:16px}
 .viejo{padding-left:14px;border-left:3px solid var(--line)}
 .mas{display:grid;gap:14px;max-width:560px;margin-top:18px}
 .ar .gs{margin-top:-2px}
+
+/* Ejercicios cortos */
+.cdc{display:grid;gap:26px clamp(24px,3vw,44px);margin-top:20px}.cdc>div{display:grid;gap:26px;align-content:start}
+.cta>div{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;border-bottom:3px solid var(--ink)}
+.fc{display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:11px;width:100%;min-height:44px;padding:11px 0;line-height:1.3;border-bottom:1px solid var(--line)}
+.fc .s{width:16px;height:16px;margin-top:3px}.fc span{font-weight:600}.fc small{font-size:15px;line-height:1.4;color:var(--soft)}
+@media(hover:hover){.fc:hover span{text-decoration:underline;text-underline-offset:3px}}
+.qs.filac{gap:5px}.filac .s{width:20px;height:20px}.s.mal{--c:var(--red);--k:var(--red)}
+.caso:focus{outline:0}
+.ops{display:grid;gap:9px}.ops .b{width:100%;padding:9px 13px;font-weight:600;line-height:1.3}
+.ops .b:disabled:is(.si,.no){opacity:1}.ops .si{background:var(--uns);border-color:var(--uns);color:var(--paper)}.ops .no{border-color:var(--red);color:var(--red);text-decoration:line-through}
+.num{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.num input{width:118px;height:52px;padding:0 6px;border:1px solid var(--soft);background:none;text-align:center;font-size:26px;font-weight:800;font-stretch:80%}.num input:disabled{opacity:1}.num .b{min-height:52px}
+.res{display:grid;gap:14px;font-size:17px;line-height:1.45}
+#co-fin .tb{margin-bottom:10px}#co-fin .nota+div .lin{margin-top:10px}
 
 /* Simulador */
 .caso .tb,.ptc .tb{font-size:16px}.caso figure,.ptc figure{margin:4px 0}.caso .sg+.sg{margin-top:-2px}
@@ -258,10 +284,11 @@ figcaption{font-size:15px;line-height:1.4;color:var(--soft);max-width:34em;margi
 .cuerpo{padding-top:clamp(22px,3vw,36px)}
 .mio{display:grid;gap:14px;align-content:start;line-height:1.45}
 .vt{display:flex;align-items:center;gap:12px}.vt .gs{flex:none}
-.mio .ti{margin:0 0 7px}.mio .en{min-height:30px}
+.mio .en{min-height:30px}
+.ind{display:grid;gap:8px}.ind ol{display:grid;counter-reset:t}.ind li{display:grid;grid-template-columns:1.5em minmax(0,1fr);align-items:baseline}.ind li::before{counter-increment:t;content:counter(t) ".";font-weight:700}.ind li .en{padding:5px 0}.ind p+ol{margin-top:-4px}
+.cima .mio .b{border-color:#fff}.ama .mio .b{border-color:var(--amatxt)}
 .cima .s{--c:#fff;--k:#fff}.ama .mio .s{--c:var(--amatxt);--k:var(--amatxt)}
 .cima .s.x{background:linear-gradient(to top right,#0000 calc(50% - 1.2px),var(--k) calc(50% - 1.2px) calc(50% + 1.2px),#0000 calc(50% + 1.2px))}
-.cima .ti i{color:#fff}.cima .ti .da{box-shadow:inset 0 0 0 1.5px #fff}.cima .ti .si{background:#fff;color:var(--azul)}
 .sec{display:grid;gap:18px clamp(28px,4vw,60px);margin-top:clamp(28px,3.4vw,44px);padding-top:18px;border-top:3px solid var(--ink)}
 .ma .sec h2,.ma .pte h2{font-size:clamp(25px,2.8vw,32px);outline:0}
 .des{display:grid;gap:12px;align-content:start;font-size:17px;line-height:1.5;max-width:41em}
@@ -351,6 +378,9 @@ dd p+p{margin-top:8px}
 @media(max-width:519px){html{scroll-padding-top:100px}nav{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:0}nav a{font-size:18px;padding:15px 0 7px;border-width:4px}body:has(.exa) nav{position:static}body:has(.exa){scroll-padding-top:12px}}
 @media(min-width:960px){
 .cel{display:none}
+.lar>div{grid-template-columns:300px minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}
+.lar .txt{position:sticky;top:86px}.lar .txt p{font-size:17px}.lar .txt .bot{margin:4px 0}
+.mc ul{grid-template-columns:repeat(2,minmax(0,1fr))}
 .sm>.azul+.azul>*{justify-self:start}
 .pex{grid-template-columns:repeat(2,minmax(0,1fr))}.exa .par{gap:10px clamp(28px,4vw,60px)}.pex #co{align-self:start}.rsp{grid-template-rows:1fr auto}.rsp .f{grid-template-rows:auto 1fr}.sm .hoja{align-self:start}
 .cima>div{grid-template-columns:minmax(0,1fr) minmax(0,480px);align-items:start}
@@ -375,6 +405,12 @@ dl>div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px}
 .dos+.dos>section{padding-top:0}
 .sw{grid-template-columns:200px minmax(0,1fr) 170px;align-items:center;gap:20px}.sw .cab{display:contents}.sw .tot{order:1;flex-direction:column;align-items:flex-end}
 }
+@media(min-width:1140px){
+.cdc{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tt thead{display:table-header-group}
+.tt thead th:first-child{padding-right:8px}
+.nt,.tt thead th:first-child{display:grid;grid-template-columns:minmax(0,1fr) 236px;gap:0 28px}.nt .cy{margin-top:1px}.nt .cy span{display:block}.nt .cy span+span{margin-top:2px}
+}
 @media(min-width:960px) and (max-width:1139px){.cima .mio dl>div{grid-template-columns:minmax(0,1fr);gap:1px}}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .foto img{filter:brightness(.9)}}
 :root[data-theme=dark] .foto img{filter:brightness(.9)}
@@ -396,7 +432,7 @@ dl>div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px}
 // Tiene la misma forma que la base de la versión de Claude, así el resto de la página es igual en las dos.
 (()=>{
 if(window.claude)return;
-const P='dos-ingresos-dato-',VALE=/^(dia-\d{4}-\d\d-\d\d|(tema|tarea|preg|prac|gen|sim|simr)-[\w-]{1,60}|orden-20\d\d|puntajes|notas|competencia)$/,oyen=new Set();
+const P='dos-ingresos-dato-',VALE=/^(dia-\d{4}-\d\d-\d\d|(tema|tarea|preg|prac|corto|gen|sim|simr)-[\w-]{1,60}|orden-20\d\d|puntajes|notas|competencia)$/,oyen=new Set();
 const lee=i=>{try{const v=JSON.parse(localStorage.getItem(P+i));return v&&typeof v=='object'&&!Array.isArray(v)?v:null}catch{return null}};
 const anota=(i,v)=>v?localStorage.setItem(P+i,JSON.stringify(v)):localStorage.removeItem(P+i);
 const todo=()=>{const o={};for(let k=0;k<localStorage.length;k++){const c=localStorage.key(k);if(!c.startsWith(P))continue;const i=c.slice(P.length),v=VALE.test(i)&&lee(i);if(v)o[i]=v}return o};
@@ -431,45 +467,46 @@ window.GUARDADO={
 // ───── Plan original. Lo que se cambia en la página se guarda aparte, así siempre se puede volver a esto.
 // Cada bloque: i id, q de quién es (u UNS, n UNICEN, t TP de la UNICEN), a área, h horas, t qué hacer, k links.
 const u=(a,h,t,...k)=>({i:'u',q:'u',a,h,t,k}),n=(a,h,t)=>({i:'n',q:'n',a,h,t}),tp=(h,t)=>({i:'t',q:'t',h,t});
-// Lo mismo, con su tema: B es Biológica en enero y U, cualquier área de la UNS
-const no={e:'no'},B=(tm,h,t,i='u')=>({i,q:'u',a:'bio',h,t,k:[],...(tm?{tm}:{})}),U=(a,tm,h,t)=>({...u(a,h,t),tm});
+// Lo mismo, con su tema: B es Biológica en enero, E es Epidemiología en enero y U, cualquier área de la UNS. P es la hora de práctica: pr son los temas que entran
+const no={e:'no'},B=(tm,h,t,i='u',a='bio')=>({i,q:'u',a,h,t,k:[],...(tm?{tm}:{})}),E=(tm,h,t)=>B(tm,h,t,'e','aeds'),U=(a,tm,h,t)=>({...u(a,h,t),tm});
+const P=(pr,t)=>({i:'p',q:'u',a:'rep',h:1,t,k:[],pr:pr.split(' ')});
 // Cada día: b bloques en orden, v aviso, e tipo de día (fer feriado, no sin estudio, uns examen, fin final, rec recuperatorio).
 const BASE={
 '2027-01-01':{e:'fer',b:[B('transporte',2,'qué es la membrana. «Introducción a la Biología Humana», páginas 1 a 4.')]},
-'2027-01-02':{b:[B('transporte',2,'difusión y ósmosis, lo que pasa sin gastar energía. «Introducción a la Biología Humana», páginas 4 a 7. Dibujá el glóbulo rojo en los tres medios.')]},
-'2027-01-03':{b:[B('transporte',2,'transporte activo y en vesículas. «Introducción a la Biología Humana», páginas 8 a 11. Al terminar, armá el cuadro de todos los transportes sin mirar.')]},
-'2027-01-04':{b:[B('senales',2,'receptores e insulina. «Introducción a la Biología Humana», páginas 11 a 15. Contá la cascada en orden, desde la insulina hasta el GLUT4.')]},
-'2027-01-05':{b:[B('adn',3,'ADN, ARN, genes y cómo se regulan. «Introducción a la Biología Humana», páginas 17 a 24.')]},
-'2027-01-06':{b:[B('herencia',3,'mutaciones, Mendel y los cuatro patrones. «Introducción a la Biología Humana», páginas 24 a 31. Dibujá un árbol familiar de cada patrón.')]},
+'2027-01-02':no,
+'2027-01-03':{b:[B('transporte',3,'difusión y ósmosis, lo que pasa sin gastar energía. «Introducción a la Biología Humana», páginas 4 a 7. Dibujá el glóbulo rojo en los tres medios y explicalo en voz alta.'),P('transporte','Practicar difusión y ósmosis.')]},
+'2027-01-04':{b:[B('transporte',2,'transporte activo y en vesículas. «Introducción a la Biología Humana», páginas 8 a 11. Al terminar, armá el cuadro de todos los transportes sin mirar.','u2'),B('senales',2,'receptores e insulina. «Introducción a la Biología Humana», páginas 11 a 15.'),P('transporte senales','Practicar todos los transportes y los pasos de la insulina.')]},
+'2027-01-05':{b:[B('senales',1,'contá la cascada de la insulina sin mirar y en orden, desde la insulina hasta el GLUT4.','u2'),B('adn',3,'ADN, ARN, genes y cómo se regulan. «Introducción a la Biología Humana», páginas 17 a 24.'),P('adn senales','Practicar la insulina y del ADN a la proteína.')]},
+'2027-01-06':{b:[B('herencia',3,'mutaciones, Mendel y los cuatro patrones. «Introducción a la Biología Humana», páginas 24 a 31. Dibujá un árbol familiar de cada patrón.'),B('',1,'explicar sin mirar los transportes, la insulina y el ADN, así llegás a la pausa con todo repasado.','u2'),P('herencia','Practicar los cruces y los cuatro patrones.')]},
 '2027-01-07':no,'2027-01-08':no,'2027-01-09':no,'2027-01-10':no,'2027-01-11':no,'2027-01-12':no,'2027-01-13':no,'2027-01-14':no,'2027-01-15':no,'2027-01-16':no,
-'2027-01-17':{b:[B('',2,'volver a lo del 1 al 6 sin mirar: membrana, insulina, ADN y herencia. Después, sus preguntas en Practicar.')]},
-'2027-01-18':{b:[B('microbios',2,'bacterias, hongos y virus. «Noxas biológicas y enfermedades», páginas 2 a 7.')]},
-'2027-01-19':{b:[B('cadena',2,'los seis eslabones. «Noxas biológicas y enfermedades», páginas 7 a 11. Armá la cadena de la gripe y la del dengue.')]},
-'2027-01-20':{b:[B('control',2,'esterilización, antibióticos y resistencia. «Noxas biológicas y enfermedades», páginas 12 a 14.')]},
-'2027-01-21':{b:[B('innata',2,'inmunidad innata e inflamación. «Noxas biológicas y enfermedades», páginas 15 a 20. Explicá cada signo con su causa.')]},
-'2027-01-22':{b:[B('adaptativa',2,'inmunidad adaptativa. «Noxas biológicas y enfermedades», páginas 21 a 23, y las 6 del apunte de anticuerpos de 2020.')]},
-'2027-01-23':{b:[B('',2,'cuatro preguntas de Practicar con reloj, 48 minutos. Con lo que queda, corregirlas y repasar lo más flojo de la semana.')]},
+'2027-01-17':{b:[B('',2,'volver a lo del 1 al 6 sin mirar: membrana, insulina, ADN y herencia. Lo que no salga, se lee de nuevo.'),P('transporte senales adn herencia','Practicar los cuatro temas mezclados.')]},
+'2027-01-18':{b:[B('microbios',2,'bacterias, hongos y virus. «Noxas biológicas y enfermedades», páginas 2 a 7.'),E('nucleo',2,'el núcleo y la tríada. «Introducción al análisis epidemiológico», páginas 3 a 6 y 16 a 17. Buscá persona, lugar y tiempo en una noticia de salud.'),P('microbios nucleo','Practicar microbios y el núcleo de la epidemiología.')]},
+'2027-01-19':{b:[B('cadena',2,'los seis eslabones. «Noxas biológicas y enfermedades», páginas 7 a 11. Armá la cadena de la gripe y la del dengue.'),E('determinantes',2,'determinantes sociales. «Introducción al análisis epidemiológico», páginas 7 a 14. Separá los estructurales de los intermedios.'),P('cadena determinantes','Practicar la cadena y los determinantes.')]},
+'2027-01-20':{b:[B('control',2,'esterilización, antibióticos y resistencia. «Noxas biológicas y enfermedades», páginas 12 a 14.'),E('variables',2,'qué es una variable y las cuatro escalas. «Introducción a la bioestadística», páginas 3 a 8.'),P('control variables','Practicar antibióticos y tipos de variables.')]},
+'2027-01-21':{b:[B('innata',2,'inmunidad innata e inflamación. «Noxas biológicas y enfermedades», páginas 15 a 20. Explicá cada signo con su causa.'),E('variables',2,'tablas y gráficos. «Introducción a la bioestadística», páginas 9 a 14. Dibujá a mano un gráfico de barras agrupadas con título, ejes y referencias.'),P('innata variables','Practicar la inflamación y los gráficos.')]},
+'2027-01-22':{b:[B('adaptativa',2,'inmunidad adaptativa. «Noxas biológicas y enfermedades», páginas 21 a 23, y las 6 del apunte de anticuerpos de 2020.'),E('resumen',2,'media, mediana, moda y cuartiles. «Introducción a la bioestadística», páginas 14 a 17. Hacé las cuentas a mano, con los datos ordenados.'),P('adaptativa resumen','Practicar anticuerpos y medidas de resumen.')]},
+'2027-01-23':{b:[E('variables',2,'las seis páginas de «Ejercicios Bioest 2026pdf»: tablas, gráficos, mediana y cuartiles. Con lápiz y calculadora, sin mirar el apunte.'),B('',2,'cuatro preguntas de Practicar con reloj, 48 minutos. Con lo que queda, corregirlas y repasar lo más flojo de la semana.')]},
 '2027-01-24':{v:'Si algo quedó sin terminar, es el día para ponerte al día.'},
-'2027-01-25':{b:[B('grupos',2,'grupos sanguíneos. «Herencia genética 2025», páginas 6 a 10. Los últimos 20 minutos, explicar la membrana sin mirar.')]},
-'2027-01-26':{b:[B('parasitos',2,'parásitos. Son 7 páginas del apunte de 2025. Los últimos 20 minutos, explicar la insulina sin mirar.')]},
-'2027-01-27':{b:[B('chagas',2,'Chagas. Cuadernillo de 2019, páginas 3 a 10. Los últimos 20 minutos, explicar del ADN a la proteína sin mirar.')]},
-'2027-01-28':{b:[B('farmacos',2,'fármacos. «Farmacologia» de 2020, páginas 1 a 4, y farmacocinética de 2023. Los últimos 20 minutos, explicar la cadena epidemiológica sin mirar.')]},
-'2027-01-29':{b:[B('homeostasis',2,'temperatura. «Termorregulación» de 2020, páginas 1 a 16. Los últimos 20 minutos, explicar la inflamación sin mirar.')]},
-'2027-01-30':{b:[B('ciclo',1,'ciclo celular. Son 7 páginas del apunte de 2019.'),B('eta',1,'alimentos seguros. Páginas 10 a 13 del apunte de 2019. Al final, explicar los anticuerpos sin mirar.','u2')]},
-'2027-01-31':{b:[B('',2,'las cuatro preguntas de Biológica del examen 2021, a mano y en 48 minutos. Corregilas con las fichas de Temas y anotá las dudas para febrero.')]},
-'2027-02-01':{b:[U('aeds','nucleo',6,'núcleo de la epidemiología, tríada y determinantes sociales.')]},
+'2027-01-25':{b:[B('grupos',2,'grupos sanguíneos. «Herencia genética 2025», páginas 6 a 10. Los últimos 20 minutos, explicar la membrana sin mirar.'),E('tasas',2,'incidencia, prevalencia, mortalidad y letalidad. «Medidas Frecuencia» de 2023, páginas 4 a 15.'),P('grupos tasas','Practicar grupos sanguíneos y tasas.')]},
+'2027-01-26':{b:[B('parasitos',2,'parásitos. Son 7 páginas del apunte de 2025. Los últimos 20 minutos, explicar la insulina sin mirar.'),E('riesgo',2,'riesgo relativo y riesgo atribuible. «Concepto de riesgo y medidas de asociacion» de 2025, páginas 3 a 11. Armá la tabla de 2 por 2 antes de cada cuenta.'),P('parasitos riesgo','Practicar parásitos y riesgo.')]},
+'2027-01-27':{b:[B('chagas',2,'Chagas. Cuadernillo de 2019, páginas 3 a 10. Los últimos 20 minutos, explicar del ADN a la proteína sin mirar.'),E('evidencia',2,'las tres patas de la evidencia y los tipos de estudio. «Medicina informada en la evidencia», páginas 5 a 9.'),P('chagas evidencia','Practicar Chagas y tipos de estudio.')]},
+'2027-01-28':{b:[B('farmacos',2,'fármacos. «Farmacologia» de 2020, páginas 1 a 4, y farmacocinética de 2023. Los últimos 20 minutos, explicar la cadena epidemiológica sin mirar.'),E('evidencia',2,'la pregunta PICO y dónde buscar. «Medicina informada en la evidencia», páginas 10 a 16. Armá tres preguntas PICO con casos inventados.'),P('farmacos evidencia','Practicar fármacos y la pregunta PICO.')]},
+'2027-01-29':{b:[B('homeostasis',2,'temperatura. «Termorregulación» de 2020, páginas 1 a 16. Los últimos 20 minutos, explicar la inflamación sin mirar.'),E('',2,'volver a los siete temas sin mirar. Escribí la definición de epidemiología, las cuatro escalas y las fórmulas de las tasas y del riesgo.'),P('homeostasis nucleo determinantes variables resumen tasas riesgo evidencia','Practicar temperatura y toda Epidemiología.')]},
+'2027-01-30':{b:[B('ciclo',1,'ciclo celular. Son 7 páginas del apunte de 2019.'),B('eta',1,'alimentos seguros. Páginas 10 a 13 del apunte de 2019. Al final, explicar los anticuerpos sin mirar.','u2'),E('',2,'cuatro preguntas de Practicar con reloj, 48 minutos. Con lo que queda, corregirlas y rehacer las cuentas que no salieron.')]},
+'2027-01-31':{b:[B('',2,'las cuatro preguntas de Biológica del examen 2021, a mano y en 48 minutos. Corregilas con las fichas de Temas y anotá las dudas para febrero.'),E('',2,'las cuatro de Epidemiología del mismo examen: mortalidad por H1N1, evidencia, definición de epidemiología y frecuencias. También a mano y en 48 minutos.')]},
+'2027-02-01':{b:[U('aeds','nucleo',6,'núcleo de la epidemiología, tríada y determinantes sociales. Ya lo viste en enero: leé el texto de 2027 y marcá lo que cambió. Si te sobra tiempo, usalo en el área más floja.')]},
 '2027-02-02':{b:[U('cli','modelos',6,'los cuatro modelos de relación médico-paciente.')]},
 '2027-02-03':{b:[U('cc','economia',6,'eficiencia, equidad y acceso a los servicios de salud.')]},
 '2027-02-04':{b:[U('bio','transporte',6,'membrana, transporte y señales. Ya lo viste en enero: leé el texto de 2027 y marcá lo que cambió. Si te sobra tiempo, usalo en el área más floja.')]},
 '2027-02-05':{b:[U('sic','jerarquia',6,'cómo acercarse a un barrio y ordenar sus problemas. Mandá tus dudas al foro: el de cada tema cierra a la semana.')]},
-'2027-02-06':{b:[u('sim',4,'Examen 2021, las 16 preguntas que no son de Biológica. Sin reloj, a mano y con los apuntes al lado: es para ver cómo preguntan.')]},
-'2027-02-08':{e:'fer',b:[U('aeds','variables',6,'variables, gráficos, mediana y cuartiles. Es feriado de Carnaval, pero conviene usarlo: es la última semana sin la UNICEN.')]},
+'2027-02-06':{b:[u('sim',4,'Examen 2021, las 12 preguntas que faltan: Clínica, Comportamiento y SIC. Sin reloj, a mano y con los apuntes al lado: es para ver cómo preguntan.')]},
+'2027-02-08':{e:'fer',b:[U('aeds','variables',6,'variables, gráficos, mediana y cuartiles. Compará el texto de 2027 con lo de enero y hacé sus ejercicios. Es feriado de Carnaval, pero conviene usarlo: es la última semana sin la UNICEN.')]},
 '2027-02-09':{e:'fer',b:[U('cli','comunicacion',6,'comunicación verbal y no verbal en la consulta.')]},
 '2027-02-10':{b:[U('cc','economia',6,'barreras de acceso y sistema de salud argentino.')],v:'Si te falta la inscripción presencial en la UNICEN, es del 10 al 12. Si viajás, recuperá ese día el domingo 14.'},
 '2027-02-11':{b:[U('bio','adn',6,'ADN, mutaciones y herencia. Compará el texto de 2027 con lo de enero y rehacé los árboles familiares.')]},
 '2027-02-12':{b:[U('sic','equipo',6,'organización y trabajo en equipo. Dudas al foro.')]},
 '2027-02-13':{b:[u('sim',5,'Simulacro con el examen 2022: 4 h con reloj y 1 h para corregirlo con las fichas de Temas.')]},
-'2027-02-15':{b:[U('aeds','evidencia',6,'evidencia para decidir: las tres patas y la pregunta PICO.'),n('gen',1,'A las 18, bienvenida por Meet. Matriculate en el aula virtual y anotá todas las fechas de entrega.')]},
+'2027-02-15':{b:[U('aeds','evidencia',6,'evidencia para decidir: las tres patas y la pregunta PICO. Compará el texto de 2027 con lo de enero.'),n('gen',1,'A las 18, bienvenida por Meet. Matriculate en el aula virtual y anotá todas las fechas de entrega.')]},
 '2027-02-16':{b:[n('ins',4,'clase de 8 a 12. Se publica el primer caso.'),U('cli','entrevista',4,'las cuatro fases de la entrevista clínica.')]},
 '2027-02-17':{b:[tp(3,'Leer el primer caso con su bibliografía y empezar a resolverlo.'),U('cc','sociologia',4,'sociología y proceso de salud y enfermedad.')]},
 '2027-02-18':{b:[n('med',4,'clase de 8 a 12.'),U('bio','cadena',4,'microbios, cadena epidemiológica y antibióticos. Compará el texto de 2027 con lo de enero.')]},
@@ -507,7 +544,7 @@ const DESDE='2026-12-28',DIAS_N=84,INICIO='2027-02-01';
 // Áreas: a quién pertenece, nombre corto, nombre completo
 const AREA={
 aeds:['u','Epidemiología','Epidemiología (AEDS)'],cli:['u','Clínica','Clínica'],cc:['u','Comportamiento','Ciencias del Comportamiento (CC)'],bio:['u','Biológica','Biológica'],sic:['u','SIC','Salud Individual y Colectiva (SIC)'],
-sim:['u','Simulacros y casos'],rep:['u','Repaso'],
+sim:['u','Simulacros y casos'],rep:['u','Repaso y práctica'],
 ins:['n','Institucional','Institucional'],med:['n','Biomédicas','Biomédicas'],soc:['n','Sociomédicas','Sociomédicas'],gen:['n','General y repaso']};
 const SIN={sim:1,rep:1,gen:1}; // áreas que no se escriben delante del texto
 const DE_U=['aeds','cli','cc','bio','sic'],DE_N=['ins','med','soc'];
@@ -664,13 +701,165 @@ const TAREAS=[
 const SIMU=[['e21','2021'],['e22','2022'],['e25','2025'],['e26','2026']];
 // ───── Los exámenes que hay en la carpeta: qué es, nombre del archivo, dónde está y qué conviene saber
 const ARCHIVOS=[
-['Examen 2021','Examen ingreso 2021.pdf','EXAMENES DE INGRESO','Las 20 preguntas, sin respuestas. En el plan, Biológica va el 31 de enero y el resto, el 6 de febrero.'],
+['Examen 2021','Examen ingreso 2021.pdf','EXAMENES DE INGRESO','Las 20 preguntas, sin respuestas. En el plan, Biológica y Epidemiología van el 31 de enero y el resto, el 6 de febrero.'],
 ['Examen 2022','[studocu.com] - Casos para Practicar Ingreso Medicina - Problemas y Análisis (2023).pdf','EXAMENES DE INGRESO','El nombre dice 2023, pero por las fechas de los casos es el de 2022. Son 20 preguntas, sin respuestas. En el plan va el 13 de febrero.'],
 ['Examen 2025','Ex de ingreso con lista de cotejo 2025.docx','EXAMENES DE INGRESO','Trae la lista de cotejo abajo de cada caso: tapala hasta terminar. En el plan va el 20 de febrero.'],
 ['Examen 2026','Examen con lista de cotejo 2026.pdf','EXAMENES DE INGRESO','También con lista de cotejo, y es el más parecido al que viene. Guardalo para el último simulacro, el 27 de febrero.'],
 ['Preguntas de 2014, 2015 y 2018','NUS - COMPILADO DE INFO Y EXAMENES INGRESO MED 2021.pdf','MATERIAL 2021','Sirven para practicar cuando se te acaben los otros. Al final están los temas que tomaron en 2019 y 2020.'],
 ['Ejercicios de bioestadística','Ejercicios Bioest 2026pdf.pdf','que lleva el nombre de una persona','Seis páginas de tablas, gráficos, mediana y cuartiles.']];
 const NOTAS=[['c1','Caso 1',50],['c2','Caso 2',50],['c3','Caso 3',50],['c4','Caso 4',50],['ins','Final, Institucional',60],['med','Final, Biomédicas',60],['soc','Final, Sociomédicas',60]];
+// ───── Guía de temas: las partes de cada área, de lo más simple a lo que se apoya en eso, y de qué trata cada tema en una línea
+const DE_QUE={
+aeds:'Cómo se enferma un grupo de personas, y no una sola.',
+cli:'Cómo se atiende a una persona: la charla, la prevención y los problemas más comunes.',
+cc:'Qué hay detrás de lo que la gente hace con su salud: la sociedad, la cultura, la plata y las leyes.',
+bio:'Qué pasa adentro del cuerpo: células, genes, microbios y defensas.',
+sic:'Cómo se cuida la salud entre varios: la familia, el barrio, el equipo y el sistema.',
+ins:'Cómo es la facultad, cómo se estudia y cómo se enseña medicina.',
+med:'De qué está hecho el cuerpo y cómo trabaja por dentro.',
+soc:'Qué decide la salud de la gente, quién la cuida y cómo se trata a un paciente.'};
+// Las de la UNICEN son los nueve contenidos que anunció: salen de TEMAS
+const PARTES={
+aeds:[
+['Mirar a una población','nucleo determinantes'],
+['Ordenar los datos','variables resumen'],
+['Medir cuánto se enferma','tasas riesgo'],
+['Decidir con estudios','evidencia']],
+cli:[
+['Hablar con el paciente','modelos comunicacion entrevista edades'],
+['Prevenir','prevencion vacunas cancer'],
+['El ambiente y el trabajo','ambiente trabajo toxico'],
+['Sexualidad y embarazo','anticoncepcion its prenatal maternidad lactancia'],
+['Otros problemas de la consulta','diabetes error']],
+cc:[
+['La sociedad y la cultura','sociologia antropologia metodos'],
+['La plata','economia costos'],
+['La mente','estres psicologia mental'],
+['Lo que está bien y lo que dice la ley','bioetica legal']],
+bio:[
+['La célula','transporte senales ciclo lesion'],
+['Los genes','adn herencia grupos'],
+['Microbios y contagio','microbios cadena control parasitos chagas eta'],
+['Las defensas','innata adaptativa'],
+['El cuerpo entero','homeostasis farmacos corporal placenta']],
+sic:[
+['El barrio y el equipo','jerarquia equipo'],
+['Atender a una persona entera','atencion ampliada cuidado familia'],
+['Derechos y diferencias','genero derechos intercultural'],
+['El sistema de salud','sistema publica aps']]};
+for(const a in PARTES)PARTES[a]=PARTES[a].map(([n,t])=>[n,t.split(' ')]);
+const EN_UNA={
+nucleo:'A quiénes les pasa, dónde, cuándo, por qué y qué hacer.',
+determinantes:'Por qué la casa, el trabajo y la plata enferman o protegen.',
+variables:'Qué se mide, en qué tabla va y con qué gráfico se muestra.',
+resumen:'Contar un grupo entero con un solo número.',
+tasas:'Cuántos enferman y cuántos mueren, según cuánta gente hay.',
+riesgo:'Cuánto más enferma el que fuma que el que no.',
+evidencia:'Cómo usar lo que muestran los estudios para decidir con un paciente.',
+modelos:'Cuatro maneras de ser médico, según quién decide.',
+comunicacion:'Cómo escuchar y qué decir, con palabras y con gestos.',
+entrevista:'Los pasos de una consulta y qué preguntar en cada uno.',
+edades:'Cómo cambia la consulta con un chico, un adolescente o un adulto mayor.',
+prevencion:'Qué se hace antes, durante y después de una enfermedad.',
+vacunas:'Cómo defienden, cuándo van y qué contestar a quien duda.',
+cancer:'Qué casos se pueden evitar y qué controles sirven.',
+ambiente:'El aire, el agua y la casa que enferman, y a quiénes más.',
+trabajo:'Cuándo una enfermedad viene del trabajo.',
+toxico:'Qué hacer ante una intoxicación, como la de una estufa que anda mal.',
+anticoncepcion:'Qué métodos hay y qué derechos tiene un adolescente.',
+its:'La sífilis y otras: cómo se buscan y cómo se tratan.',
+prenatal:'Los controles antes y durante el embarazo.',
+maternidad:'Un parto cuidado y respetado, con la familia adentro.',
+lactancia:'Por qué conviene y qué la ayuda o la frena.',
+diabetes:'Por qué sube el azúcar en sangre y quién tiene más riesgo.',
+error:'Por qué pasan los errores con los remedios y cómo evitarlos.',
+sociologia:'Cómo la sociedad en que vivís influye en tu salud.',
+antropologia:'Cómo cada cultura entiende la enfermedad y la cura.',
+metodos:'Cuándo conviene contar y cuándo entrevistar.',
+economia:'Cómo repartir recursos que no alcanzan, y por qué algunos no llegan.',
+costos:'Todo lo que se paga por una enfermedad, además de los remedios.',
+estres:'Qué le hace al cuerpo un cambio, y cuándo enferma.',
+psicologia:'Por qué alguien hace lo que hace.',
+mental:'Los trastornos más comunes y cómo hablar de ellos.',
+bioetica:'Qué se debe hacer cuando la medicina puede más de lo que conviene.',
+legal:'Cuándo un error médico es mala práctica.',
+transporte:'Qué entra a la célula, qué sale y cuánta energía gasta.',
+senales:'Cómo la insulina le avisa a la célula que tome azúcar.',
+ciclo:'Cómo se divide una célula y qué la frena.',
+lesion:'Cómo se daña una célula y cuándo muere.',
+adn:'Del ADN a la proteína, y qué pasa si hay un error.',
+herencia:'Cómo pasa una enfermedad de padres a hijos.',
+grupos:'Quién puede darle sangre a quién.',
+microbios:'En qué se diferencian y cómo está hecho cada uno.',
+cadena:'Los seis pasos de un contagio y dónde cortarlo.',
+control:'Cómo se matan los microbios afuera y adentro del cuerpo.',
+parasitos:'Quiénes son, en quién viven y cómo dañan.',
+chagas:'Cómo se contagia, qué fases tiene y cómo se trata.',
+eta:'Cómo evitar enfermarse por lo que se come.',
+innata:'La primera defensa: por qué algo se hincha, duele y se pone rojo.',
+adaptativa:'La defensa que aprende y recuerda, como con una vacuna.',
+homeostasis:'Cómo el cuerpo mantiene la temperatura.',
+farmacos:'Cómo se prueba un remedio y qué recorrido hace en el cuerpo.',
+corporal:'Cuánto del cuerpo es grasa y cómo se mide.',
+placenta:'Cómo se alimenta y respira un bebé antes de nacer.',
+jerarquia:'Cómo llegar a un barrio y decidir con la gente qué va primero.',
+equipo:'Quién hace cada cosa en una salita o un hospital.',
+atencion:'Mirar solo la enfermedad, o también la vida de la persona.',
+ampliada:'Un plan de tratamiento armado con la persona.',
+cuidado:'Acompañar para que cada uno pueda cuidarse.',
+familia:'Cómo se dibuja una familia y qué crisis atraviesa.',
+genero:'Sexo, género, identidad y orientación no son lo mismo.',
+derechos:'Qué derecho tiene el paciente y qué ley lo protege.',
+intercultural:'Cuando quien atiende y quien consulta ven la salud distinto.',
+sistema:'Hospital público, obra social y prepaga: cómo se armó todo.',
+publica:'Dos maneras de cuidar a una población.',
+aps:'La salud cerca de donde la gente vive.',
+'n-vida':'Qué es la UNICEN, quién decide y a dónde ir por cada cosa.',
+'n-plan':'Qué se cursa, con qué reglas y cuándo.',
+'n-oficio':'Cómo leer, resumir y estudiar para acordarse.',
+'n-tiempo':'Cómo repartir las semanas y usar el aula virtual.',
+'n-educacion':'Los documentos que cambiaron cómo se enseña medicina.',
+'n-historia':'Cómo se explicó la enfermedad en cada época y cómo se enseñaba.',
+'n-abp':'Primero un caso, después la teoría: así se cursa.',
+'n-spices':'Seis letras para comparar cómo enseña una facultad.',
+'n-comunidad':'Por qué la carrera empieza en el barrio.',
+'n-cuerpo':'Cómo decir dónde está cada cosa en el cuerpo.',
+'n-niveles':'Del átomo a la persona, paso por paso.',
+'n-cavidades':'Dónde están los órganos y cómo nombrar cada zona de la panza.',
+'n-sistemas':'Qué hace cada sistema y cómo trabajan juntos.',
+'n-homeostasis':'Cómo el cuerpo mide, compara y corrige.',
+'n-bioquimica':'Las piezas y las uniones con que se arma todo.',
+'n-agua':'Por qué el agua disuelve y cómo se mide una concentración.',
+'n-ph':'Qué es el pH y cómo la sangre lo mantiene.',
+'n-liquidos':'Dónde está el agua del cuerpo y qué lleva disuelto.',
+'n-biomoleculas':'Azúcares y grasas: cómo son y para qué sirven.',
+'n-proteinas':'Cómo se arman y cómo aceleran las reacciones.',
+'n-energia':'Cómo la célula saca energía de la comida.',
+'n-biologia':'Qué tiene que tener algo para estar vivo.',
+'n-organelas':'Qué trabajo hace cada parte de la célula.',
+'n-membrana':'Qué cruza la membrana sola y qué necesita ayuda.',
+'n-nucleo':'Cómo se guarda el ADN y cuántos cromosomas hay.',
+'n-division':'Dos maneras de dividirse: para crecer y para reproducirse.',
+'n-genes':'Cómo se lee un gen para fabricar una proteína.',
+'n-fecundacion':'De dos células a un bebé, semana por semana.',
+'n-publica':'Varias definiciones de salud y cómo defender una.',
+'n-lalonde':'Los cuatro campos que deciden la salud, según Lalonde.',
+'n-modelos':'Cómo se explicó la enfermedad: aire, microbios, modo de vida.',
+'n-historia-natural':'Qué haría una enfermedad sola y dónde se la puede cortar.',
+'n-riesgo':'Qué hace más probable enfermarse y cuánto hay en la Argentina.',
+'n-tabaco':'Cuánto daña, por qué engancha y cómo se deja.',
+'n-aps':'La salud cerca de donde la gente vive.',
+'n-ottawa':'Cómo darle a la gente medios para mejorar su salud.',
+'n-sistema':'Lo público, las obras sociales y lo privado.',
+'n-derecho':'Qué puede reclamar una persona y qué leyes la cubren.',
+'n-mortalidad':'Cuántos bebés y cuántas madres mueren, y por qué se mide.',
+'n-familia':'Cómo la familia enferma, cuida y cura.',
+'n-mental':'Del encierro a la atención en el barrio.',
+'n-ley-mental':'Qué derechos hay y cuándo se puede internar.',
+'n-humanismo':'Cuatro maneras de tratar al paciente, según quién manda.',
+'n-percepcion':'Por qué una persona consulta y otra espera.',
+'n-bioetica':'Cuatro principios para decidir, y la muerte digna.',
+'n-genero':'Qué espera la sociedad de cada uno y cómo afecta la salud.'};
 // ───── Lo que hay en la carpeta MEDICINA, ordenado: textos, fichas por tema y análisis de cada área
 const FICHA={};
 // Textos: clave, nombre del archivo, carpeta del año y, en los videos, cuánto duran
@@ -1647,7 +1836,7 @@ const conectar=async()=>{
     pintar();
   },()=>{clearTimeout(reloj);cortar()});
 };
-const yaMismo=()=>{for(const i of pend.keys())enviar(i)};
+const yaMismo=()=>{guardarC(ab);for(const i of pend.keys())enviar(i)};
 addEventListener('pagehide',yaMismo);
 document.addEventListener('visibilitychange',()=>document.hidden?yaMismo():(latir(),pintar()));
 
@@ -1695,9 +1884,9 @@ const copiar=(f,i,g)=>{
   aplicar([docDia(g,{b:z})],`Se copió al ${largo(g)}, que queda con ${suma(z,'h')} h.`);
 };
 const tipo=(f,e)=>{ // hay un solo examen de cada uno: si se cambia de día, se borra del anterior
-  const otro=esEx(e)&&DIAS.find(x=>x!=f&&dia(x).e==e),cs=[docDia(f,{e})];
+  const otro=esEx(e)&&DIAS.find(x=>x!=f&&dia(x).e==e),cs=[docDia(f,{e})],h=e=='no'?dia(f).b.reduce((s,b)=>s+b.h-b.o,0):0;
   if(otro)cs.push(docDia(otro,{e:''}));
-  aplicar(cs,otro?`${TIPO[e]}: pasó del ${largo(otro)} al ${largo(f)}.`:`El ${largo(f)} ahora es: ${TIPO[e][0].toLowerCase()+TIPO[e].slice(1)}.`);
+  aplicar(cs,otro?`${TIPO[e]}: pasó del ${largo(otro)} al ${largo(f)}.`:h?`El ${largo(f)} queda sin estudio, pero todavía tiene ${h>1?h+' h':'una hora'}. Más abajo ${h>1?'las':'la'} podés pasar a otro día.`:`El ${largo(f)} ahora es: ${TIPO[e][0].toLowerCase()+TIPO[e].slice(1)}.`);
 };
 const fechaDe=e=>DIAS.find(f=>dia(f).e==e);
 
@@ -1761,7 +1950,7 @@ const cuad=(k,h,o)=>`<i class="s k${k} x"></i>`.repeat(o)+`<i class="s k${k}"></
 const deHs=(h,o)=>o&&o<h?`${o} de ${h} h`:o?`${h} h, hechas`:`${h} h`;
 const tot=ds=>{const r={u:[0,0],n:[0,0]};for(const d of ds)for(const b of d.b){const x=r[b.q=='u'?'u':'n'];x[0]+=b.h;x[1]+=b.o}
   return[['UNS','u'],['UNICEN','n']].filter(x=>r[x[1]][0]).map(([t,k])=>`<span class="k${k}">${t} ${r[k][1]?r[k][1]+' de ':''}${r[k][0]} h</span>`).join('')};
-const horas=d=>d.b.map(b=>`${QUIEN[b.q]} ${b.h} h`).join(' y ')||(d.e&&d.e!='fer'?TIPO[d.e][0].toLowerCase()+TIPO[d.e].slice(1):'libre');
+const horas=d=>lista([...new Set(d.b.map(b=>b.q))].map(q=>`${QUIEN[q]} ${suma(d.b.filter(b=>b.q==q),'h')} h`))||(d.e&&d.e!='fer'?TIPO[d.e][0].toLowerCase()+TIPO[d.e].slice(1):'libre');
 const enlace=k=>`<a href="${LINK[k][1]}" target="_blank" rel="noopener">${LINK[k][0]}</a>`;
 const que=(b,abre)=>{ // abre: con el botón que lleva al tema
   const a=b.a&&!SIN[b.a]?AREA[b.a][1]:'',m=b.tm&&tema(b.tm),t=texto(b.t||(m?minus(m.t)+'.':'')),k=(Array.isArray(b.k)?b.k:[]).filter(x=>es(LINK,x));
@@ -1800,7 +1989,7 @@ const yaHechas=()=>{
   aplicar(fs.map(f=>docDia(f,{o:Object.fromEntries(dia(f).b.map(b=>[b.i,b.h]))})),`Se tacharon ${x.reduce((s,{b})=>s+b.h-b.o,0)} h de los días anteriores.`);
 };
 
-// ───── Enero trae Biológica. Esto suma temas de las otras áreas: primero el programa 2026, uno de cada área por vuelta, con un repaso a la semana
+// ───── Enero trae Biológica y Epidemiología. Esto suma temas de las otras áreas: primero el programa 2026, uno de cada área por vuelta, con un repaso a la semana
 const delPlan=b=>b.p&&!b.o; // cargado por el plan y sin empezar
 const ENERO=DIAS.filter(f=>f<INICIO);
 const armar=o=>{
@@ -1844,7 +2033,7 @@ const panelEnero=()=>{
 ${o.de<='2027-01-01'?`<label class="l" id="enf"><input type="checkbox" class="s ku" data-c="enf"${o.fe?' checked':''}><span>Dejar libre el feriado del 1 de enero</span></label>`:''}
 ${fs.length?`<p><b>Son ${horas} h en ${fs.length>1?fs.length+' días':'un día'}</b>, del ${largo(fs[0])} al ${largo(fs.at(-1))}. Entran ${rep?`${rep>1?rep+' temas':'un tema'} del programa 2026`:''}${rep&&otros?` y ${otros} más`:otros?`${otros>1?otros+' temas':'un tema'}`:''}. ${falta==usados.size?'Cada tema lleva 2&nbsp;h. El repaso queda para febrero.':'Cada tema lleva 2&nbsp;h y, una semana después, 1&nbsp;h de repaso.'}${falta&&falta<usados.size?` ${falta>1?`A los últimos ${falta} les queda`:'Al último le queda'} el repaso para febrero.`:''}</p>
 <div class="bot"><button class="b ll" data-h="enya"${ro()}>Cargar en el calendario</button></div>
-<p class="lib">${hay?'Reemplaza lo que el plan había cargado y todavía no empezaste. ':''}No toca lo de Biológica ni lo que cargaste a mano. Los textos son los de tu carpeta: cada tema dice cuál leer.</p>
+<p class="lib">${hay?'Reemplaza lo que el plan había cargado y todavía no empezaste. ':''}No toca lo que ya está en enero ni lo que cargaste a mano. Los textos son los de tu carpeta: cada tema dice cuál leer.</p>
 <ul class="lin">${sems.map(([s,t])=>`<li><b>${entre(s)}</b><br>${t.map(i=>esc(tema(i).t)).join('; ')}</li>`).join('')}</ul>`:'<p>Con estas opciones no entra nada: los días elegidos ya están completos. Poné más horas o más días.</p>'}
 </div>`;
 };
@@ -1993,8 +2182,9 @@ const practicarV=()=>{
   const hoja=(u,as)=>{const x=de(u),b=x.filter(hecha).length;return`<div class="hoja"><div class="cab"><h2>Por área</h2><p class="tot"><span class="k${u}">${b} de ${x.length} bien</span></p></div>
 <div class="bot"><button class="b ll" data-h="cada" data-u="${u}">Practicar una de cada área</button></div>${as.map(areaP).join('')}`};
   return`
+${cortosV()}
 <div class="dos prs">
-<section class="azul"><div class="txt"><h1>Preguntas de la UNS</h1><p>Un caso, una consigna y 20 puntos, como en el examen. Se responde escribiendo y se corrige con una lista de cotejo.</p></div>
+<section class="azul"><div class="txt"><h2 class="h1">Preguntas de la UNS</h2><p>Un caso, una consigna y 20 puntos, como en el examen. Se responde escribiendo y se corrige con una lista de cotejo.</p></div>
 ${hoja('u',DE_U)}<p class="pie">Cada cuadrado es una pregunta. El número es tu última nota. Se tacha con ${BIEN} o más de 20 y se vuelve a llenar cuando toca repasarla.</p></div></section>
 <section class="ama"><div class="txt"><h2 class="h1">Preguntas de la UNICEN</h2><p>No se sabe cómo es el final. Estas sirven para explicar por escrito los nueve contenidos del Módulo 0.</p></div>
 ${hoja('n',DE_N)}</div></section>
@@ -2011,6 +2201,7 @@ ${traer('preg-','la pregunta borrada','preguntas borradas')}
 <h2>De dónde salen</h2>
 <p>Las ${PREG.length} que trae la página están inventadas para practicar, con el formato de los exámenes de 2021 a 2026. No están copiadas de ningún examen: los verdaderos están en tu carpeta, y <a href="#preparacion">Preparación</a> dice dónde. Se pueden cambiar o borrar. Para que salgan nuevas cada vez, está el <a href="#simulador">Simulador</a>.</p>
 <p>De esas, ${EJ_ID.size} son los ejemplos de examen, uno por cada tema de la UNS. Traen diez puntos en la lista y una respuesta completa, que también está en la página del tema.</p>
+<p>Los ejercicios cortos salen de los mismos temas de la página. También están inventados, igual que los números de las cuentas.</p>
 <p>El examen se corrige con el material del módulo. Si el material dice otra cosa que la lista, vale el material: cambiá la pregunta.</p>
 <p>Con ${BIEN} puntos o más, una pregunta vuelve a los 7 días, después a los 14 y después a los 30. Con 10 o más, a los 3 días. Con menos, al día siguiente.</p>
 </main>`};
@@ -2046,13 +2237,19 @@ const semana=(ds,ver,abierta)=>{
   const a=ds[0],x=ds.flatMap(f=>dia(f).b),c=q=>{const y=x.filter(b=>b.q==q);return cuad(q,suma(y,'h'),suma(y,'o'))};
   return`<section id="s-${a}"><div class="cab"><h3>${entre(ds)}</h3><p class="tot">${tot(ds.map(dia))}</p></div>${abierta?`<ol class="lista">${ver.map(fila).join('')}</ol>`:x.length?`<div class="qs tira" aria-hidden="true">${c('u')}${c('n')}${c('t')}</div>`:''}<button class="lk${abierta&&semAb[a]==null?' oc':''}" data-h="semana" data-s="${a}" aria-expanded="${abierta}" aria-label="${abierta?'Ocultar':'Ver'} los días del ${entre(ds)}">${abierta?'Ocultar los días':'Ver los días'}</button></section>`;
 };
+// En la computadora son dos columnas y cada semana va debajo de la más corta. El alto se calcula por el texto y no cambia al abrir o cerrar una
+const altoSem=(ds,abierta)=>abierta?ds.reduce((s,f)=>{const d=dia(f),r=(n,a)=>n?a+20*Math.ceil(n/60):0;return s+20+Math.max(44,d.b.reduce((x,b)=>x+r(que(b).length+14,10),0)+vencen(f).reduce((x,t)=>x+r(t.t.length+14,10),0)+r(d.v.length,10))},85):150;
 const semanas=()=>{
   const V=SEMANAS.map(s=>[s,conAlgo(s)]).filter(x=>x[1].length),px=V.filter(x=>x[0].at(-1)>=HOY()).map(x=>x[0][0]).slice(0,ancha.matches?99:2);
-  return V.map(([s,v])=>semana(s,v,semAb[s[0]]??px.includes(s[0]))).join('');
+  const H=V.map(([s,v])=>[semana(s,v,semAb[s[0]]??px.includes(s[0])),altoSem(v,px.includes(s[0]))]);
+  if(!ancha.matches)return H.map(x=>x[0]).join('');
+  const C=['',''],A=[0,0];for(const[h,a]of H){const k=A[1]<A[0]?1:0;C[k]+=h;A[k]+=a}
+  return C.map(c=>`<div>${c}</div>`).join('');
 };
 const delMes=m=>DIAS.filter(f=>mes(f)==m);
+const deLaP=b=>(Array.isArray(b.pr)?b.pr:[]).filter(i=>tema(i)&&conCortos(i)); // los temas de una hora de práctica
 const horasB=b=>`<div class="gs" role="group" aria-label="Horas hechas de ${QUIEN[b.q]}">${Array.from({length:b.h},(_,j)=>`<button class="g" data-h="hora" data-n="${j+1}" aria-pressed="${j<b.o}" aria-label="Hora ${j+1} de ${b.h}"${ro()}><i class="s k${b.q}${j<b.o?' x':''}"></i></button>`).join('')}</div>
-<p><b>${QUIEN[b.q]}, ${deHs(b.h,b.o)}.</b> ${que(b,1)}</p>`;
+<p><b>${QUIEN[b.q]}, ${deHs(b.h,b.o)}.</b> ${que(b,1)}</p>${(p=>p.length?`<div class="bot"><button class="b" data-h="corto" data-t="${esc(p.join(' '))}">Empezar la práctica</button></div>`:'')(deLaP(b))}`;
 const tildeT=(t,x)=>`<div class="l k${/^(d|p)?u/.test(t.g)?'u':'n'}"><input type="checkbox" class="s" data-c="tarea" data-t="${esc(t.i)}"${t.ok?' checked':''}${ro()} aria-label="Hecho: ${esc(t.t)}"><p>${x}</p></div>`;
 const hoyV=()=>{
   const f=HOY(),d=dia(f),den=DIAS.includes(f),x=esEx(d.e),no=d.e=='no',v=vencen(f),nada=!d.b.length&&!x,rep=vuelven().length,ex=['uns','fin'].map(fechaDe).filter(Boolean),ya=ex.length&&ex.every(e=>e<f),at=den&&!ya?atrasadas().reduce((s,{b})=>s+b.h-b.o,0):0;
@@ -2078,8 +2275,8 @@ const vieneV=()=>{
 // Días seguidos: «del 7 al 16», «el 20»
 const rangos=fs=>{const r=[];for(const f of fs)r.length&&mas(r.at(-1)[1],1)==f?r.at(-1)[1]=f:r.push([f,f]);return lista(r.map(([a,z])=>a==z?`el ${num(a)}`:`del ${num(a)} al ${num(z)}`))};
 const eneroV=()=>{
-  const ds=ENERO.map(dia),no=ENERO.filter(f=>dia(f).e=='no'),t=tot(ds),mas_=ds.reduce((s,d)=>s+d.b.filter(delPlan).reduce((a,b)=>a+b.h,0),0),plan=mas_>0,k=faltan(INICIO);
-  return`<div class="enero"><div><h2>${k>0?'Enero, con Biológica':'Enero'}</h2>${t?`<p class="tot">${t}</p>`:''}${k>0?`<p>${k>1?`Faltan ${k} días`:'Falta un día'} para que abra el módulo de la UNS. Hasta entonces va ${plan?'':'solo '}Biológica: primero lo que dio el curso en 2026 y, desde el 25, lo que tomaron otros años.${plan?` Además, sumaste ${mas_} h de otras áreas.`:''}</p>${no.length?`<p>${mayus(rangos(no))}, en gris, no hay nada cargado. Se cambia tocando el día.</p>`:''}<p>Cada día dice qué páginas leer, y con «Abrir el tema» ves qué hay que saber y qué pidieron.</p><div class="bot"><button class="b" data-h="enero"${ro()}>${plan?'Cambiar lo sumado':'Sumar otras áreas'}</button>${plan?`<button class="b" data-h="sacar"${ro()}>Sacar lo sumado</button>`:''}</div>`:''}</div>
+  const ds=ENERO.map(dia),no=ENERO.filter(f=>dia(f).e=='no'&&!dia(f).b.length),t=tot(ds),mas_=ds.reduce((s,d)=>s+d.b.filter(delPlan).reduce((a,b)=>a+b.h,0),0),plan=mas_>0,k=faltan(INICIO);
+  return`<div class="enero"><div><h2>${k>0?'Enero, con Biológica y Epidemiología':'Enero'}</h2>${t?`<p class="tot">${t}</p>`:''}${k>0?`<p>${k>1?`Faltan ${k} días`:'Falta un día'} para que abra el módulo de la UNS. Del 1 al 6 va Biológica. Desde el 18 se suma Epidemiología, con sus siete temas, y casi todos los días terminan con una hora para practicar.${plan?` Además, sumaste ${mas_} h de otras áreas.`:''}</p>${no.length?`<p>${mayus(rangos(no))}, en gris, no hay nada cargado. Se cambia tocando el día.</p>`:''}<p>Cada día dice qué páginas leer, y con «Abrir el tema» ves qué hay que saber y qué pidieron.</p><div class="bot"><button class="b" data-h="enero"${ro()}>${plan?'Cambiar lo sumado':'Sumar otras áreas'}</button>${plan?`<button class="b" data-h="sacar"${ro()}>Sacar lo sumado</button>`:''}</div>`:''}</div>
 <div>${mesTabla(ENERO,1)}</div></div>`;
 };
 const rendis=()=>{const a=fechaDe('uns'),b=fechaDe('fin');return a&&b?`El ${largo(a)} rendís en la UNS y el ${largo(b)} en la UNICEN.`:''};
@@ -2101,7 +2298,8 @@ ${antes?`<section class="ma">${ene}</section>`:''}
 <h2>Qué hacer cada día</h2>
 <p>Cuando termines algo, tachá su cuadrado. Para cambiar horas o textos, agregar algo o pasarlo a otro día, tocá el día. Se guarda solo, en este navegador. Si vas a usar otro aparato, <button class="en" data-h="irpasar">pasá tus datos</button>.</p>
 <button class="lk" data-h="como" aria-expanded="${como}">${como?'Ocultar cómo está armado':'Cómo está armado el plan'}</button>
-${como?`<div class="expl"><p>En enero el plan trae solo Biológica, para llegar a febrero con esa área vista. Los domingos 17 y 31 y el sábado 23 son para repasar y probarte.</p>
+${como?`<div class="expl"><p>En enero van Biológica y, desde el 18, Epidemiología, para llegar a febrero con esas dos áreas vistas. Desde el 4 son 5 h de lunes a viernes, una de ellas de práctica. Los sábados 23 y 30 y los domingos 17 y 31 son para repasar y probarte.</p>
+<p>Primero va lo que dio el curso en 2026 y, desde el 25, lo de otros años que puede volver. Los tres textos de Epidemiología fueron los mismos en 2025 y en 2026.</p>
 <p>La UNS da cada semana un tema de cada una de sus cinco áreas, así que va un área por día. SIC es Salud Individual y Colectiva. Desde el 15, lo parecido va junto: el jueves, Biomédicas en la UNICEN y Biológica en la UNS; el viernes, Sociomédicas y SIC.</p>
 <p>Los temas de la UNS son los de 2026: los de 2027 aparecen en Moodle al empezar cada semana y pueden cambiar. El examen sale del material de lectura. Si un día no llegás, leé primero y dejá el video para después.</p>
 <p>Los sábados de febrero son para los exámenes que tenés en la carpeta: 2021, 2022, 2025 y 2026, del más viejo al más nuevo.</p>
@@ -2112,53 +2310,58 @@ ${antes?'':ene}
 
 // ───── Temas
 const traer=(pre,uno,mas)=>{const k=borrados(pre).length;return k?`<button class="lk" data-h="traer" data-pre="${pre}"${ro()}>Recuperar ${k>1?`${k} ${mas}`:`${uno}`}</button>`:''};
-const vueltas=(t,pre)=>`<button class="vb" data-h="vuelta" data-t="${esc(t.i)}"${ro()} aria-label="${esc(t.t)}: ${t.v} de 3 vueltas. Tocá para tachar la siguiente">${cuad(AREA[t.a][0],3,t.v)}</button>`;
-// La tira de años: lleno si lo tomaron, con borde si lo dieron, gris si no estuvo
+// Los tres pasos de un tema: leerlo, repasarlo y explicarlo sin mirar
+const PASOS=['Sin leer','Leído','Repasado','Lo sé'],PASO_L=['Falta leerlo.','Ya lo leíste. Falta repasarlo.','Ya lo repasaste. Falta explicarlo sin mirar.','Ya lo sabés: lo explicás sin mirar.'];
+const vueltas=t=>`<button class="vb" data-h="vuelta" data-t="${esc(t.i)}"${ro()} aria-label="${PASOS[t.v]}: ${esc(t.t)||'sin nombre'}. Tocá para pasar a «${PASOS[(t.v+1)%4]}»"><span>${cuad(AREA[t.a][0],3,t.v)}</span>${PASOS[t.v]}</button>`;
+// Cuántas veces cayó y cuándo toca, en palabras
 const enAnos=a=>lista(a.map(y=>'20'+y)),tomaron=t=>EX.filter(y=>+t.y[y]),dieron=t=>ANOS.filter(y=>t.d?.includes(y)||+t.y[y]);
-const dichoAnos=t=>{
-  const d=dieron(t),y=tomaron(t),de=EX.filter(a=>+t.y[a]>1),z=de.length?` En ${enAnos(de)} fueron ${['','','dos','tres','cuatro'][lim(t.y[de[0]],2,4)]} preguntas.`:'';
-  return!y.length?`${d.length?`Lo dieron en ${enAnos(d)}. `:''}No está en ningún examen de la carpeta.`:d.join()==y.join()?`Lo dieron y lo tomaron en ${enAnos(y)}.${z}`:`Lo dieron en ${enAnos(d)}. Lo tomaron en ${enAnos(y)}.${z}`;
+const cayo=t=>{
+  if(AREA[t.a][0]!='u')return'';
+  const y=tomaron(t),n=y.length,u='20'+y.at(-1),d=dieron(t);
+  return(n==EX.length?'<b>Cayó en los 7 exámenes.</b>':n>1?`${n>3?'<b>':''}Cayó en ${n} de 7 exámenes${n>3?'</b>':''}, el último en ${u}.`:n?`Cayó una sola vez, en ${u}.`:d.includes(26)?'Lo dieron en 2026 y todavía no cayó.':d.length?'No cayó en los 7 exámenes.':'')+(t.p==4?' Dejalo para el final.':'');
 };
-const tira=t=>{const d=dieron(t);return d.length?`<span class="ti" aria-hidden="true">${ANOS.map(y=>{const c=+t.y[y]?'si':d.includes(y)?'da':'';return`<i${c?` class="${c}"`:''} title="20${y}: ${c=='si'?'lo tomaron':c?'lo dieron':'no estuvo'}">${y}</i>`}).join('')}</span><span class="o">${dichoAnos(t)}</span>`:''};
+const cuandoToca=i=>{const f=una('toca-'+HOY(),()=>{const m=Object.create(null);for(const f of DIAS)if(f>=HOY())for(const b of dia(f).b)if(b.tm&&b.o<b.h)m[b.tm]??=f;return m})[i];return f?f==HOY()?'Toca hoy.':`Toca el ${fechaCorta(f)}.`:''};
 const corta=(s,n)=>s.length>n?s.slice(0,n-2)+'…':s;
-const filaTema=(t,pre,sub)=>`<tr id="${pre}-${esc(t.i)}"><th scope="row"><button class="nt" data-h="tema" data-t="${esc(t.i)}">${esc(t.t)||'Sin nombre'}${sub?`<span>${sub}</span>`:''}${AREA[t.a][0]=='u'?tira(t):''}</button></th><td class="vu">${vueltas(t)}</td></tr>`;
-const cabTema='<thead><tr><th scope="col">Tema</th><th scope="col" class="vu">Vueltas</th></tr></thead>';
-const notaTema=t=>t.nota?esc(corta(t.nota,90)):'';
-const definir=xs=>`<dl>${xs.map(([t,ps])=>`<div><dt>${t}</dt><dd>${ps.map(p=>`<p>${p}</p>`).join('')}</dd></div>`).join('')}</dl>`;
-let areaV=DE_U.includes(leer('area'))?leer('area'):'bio',masT=false; // el área abierta y si se ven todos los más tomados
-const GRUPOS=[[t=>!t.p,'Los que agregaste'],[t=>t.p==1||t.p==2,'Primero, el programa 2026'],[t=>t.p==3,'Después, lo que tomaron otros años'],[t=>t.p==4,'Para el final']];
-const areaT=a=>{
-  const x=temas().filter(t=>t.a==a);
-  return`<div class="sem" id="ar-${a}">
-<section><div class="cab"><h3>${AREA[a][2]}: análisis</h3></div>${definir(ANALISIS[a])}</section>
-<section><div class="cab"><h3>Sus temas, en orden</h3><p class="tot"><span class="ku">${suma(x,'v')} de ${x.length*3} vueltas</span></p></div>
-<table class="tt">${GRUPOS.map(([es,h])=>{const y=x.filter(es);return y.length?`<tbody><tr class="ga"><th colspan="2" scope="rowgroup">${h}</th></tr>${y.map(t=>filaTema(t,'t',notaTema(t))).join('')}</tbody>`:''}).join('')}</table>
-<p class="pie">Los de 2027 salen en Moodle al empezar cada semana. Cuando aparezca uno que no esté, agregalo.</p>
-<button class="lk" data-h="temanuevo" data-a="${a}"${ro()}>Agregar tema</button></section></div>`;
+// Los temas de un área, por partes y en el orden para estudiarlos. Lo que no está en ninguna es lo que se agregó
+const partesDe=a=>una('partes-'+a,()=>{
+  const x=temas().filter(t=>t.a==a),ya=new Set(),P=(PARTES[a]||[...new Set(x.map(t=>t.c).filter(Boolean))].map(c=>[c,x.filter(t=>t.c==c).map(t=>t.i)])).map(([n,is])=>[n,is.map(i=>x.find(t=>t.i==i)).filter(t=>t&&ya.add(t.i))]).filter(p=>p[1].length),o=x.filter(t=>!ya.has(t.i));
+  return{P,o};
+});
+const filaTema=t=>{
+  const j=(t.j||[]).map(j=>tema(j)).filter(Boolean),x=[cayo(t),j.length?`Se parece a ${lista(j.map(x=>`«${esc(x.t)}»`))}, de la UNS.`:'',cuandoToca(t.i).replace(/ /g,'\u00a0'),t.nota?`Tu nota: ${esc(corta(t.nota,90))}`:''].filter(Boolean);
+  return`<tr id="t-${esc(t.i)}"><th scope="row"><button class="nt" data-h="tema" data-t="${esc(t.i)}"><span>${esc(t.t)||'Sin nombre'}${es(EN_UNA,t.i)?`<span class="eu">${EN_UNA[t.i]}</span>`:''}</span>${x.length?`<span class="cy">${x.map(y=>`<span>${y}</span>`).join(' ')}</span>`:''}</button></th><td class="vu">${vueltas(t)}</td></tr>`;
 };
-let areaN=DE_N.includes(leer('arean'))?leer('arean'):'ins';
+const definir=xs=>`<dl>${xs.map(([t,ps])=>`<div><dt>${t}</dt><dd>${ps.map(p=>`<p>${p}</p>`).join('')}</dd></div>`).join('')}</dl>`;
+let areaV=DE_U.includes(leer('area'))?leer('area'):'bio',areaN=DE_N.includes(leer('arean'))?leer('arean'):'ins'; // el área abierta de cada facultad
+const botAreas=(as,a,h,que)=>`<div class="bot" role="group" aria-label="${que}">${as.map(x=>`<button class="b" data-h="${h}" data-a="${x}" aria-pressed="${x==a}">${AREA[x][1]}</button>`).join('')}</div>`;
+const hojaTemas=a=>{
+  const{P,o}=partesDe(a),u=AREA[a][0]=='u',x=[...o,...P.flatMap(p=>p[1])],l=x.filter(t=>t.v).length,g=(h,ts)=>`<tbody><tr class="ga"><th colspan="2" scope="rowgroup">${h}</th></tr>${ts.map(filaTema).join('')}</tbody>`;
+  return`<div class="hoja" id="ho-${a}"><div class="cab"><h2>${AREA[a][2]}</h2><p class="tot"><b>${l?`${l} de ${x.length} leídos`:x.length+' temas'}</b></p></div>
+<p class="dq">${DE_QUE[a]}</p>
+<table class="tt"><thead><tr><th scope="col"><span>Tema</span><span>${u?'Cuándo cayó y cuándo toca':'En la UNS'}</span></th><th scope="col" class="vu">Tus pasos</th></tr></thead>${o.length?g('Los que agregaste',o):''}${P.map(([n,ts],j)=>g(`${j+1}. ${esc(n)}`,ts)).join('')}</table>
+<button class="lk" data-h="temanuevo" data-a="${a}"${ro()}>Agregar un tema a ${AREA[a][1]}</button></div>`;
+};
+const NUM_L=['','una','dos','tres','cuatro','cinco','seis','siete'];
 const temasV=()=>{
-  const T=temas(),temaN=T.filter(t=>t.a==areaN),F=fuertes(),top=F.filter(t=>veces(t)>4),ver=masT||!top.length?F:top;
+  const T=temas(),F=fuertes();
   return`
-<div class="dos">
-<section class="azul"><div class="txt"><h1>Temas de la UNS</h1><p>Son los ${T.filter(t=>t.p).length} temas que dieron de 2018 a 2026, con lo que tomaron en los siete exámenes que se conocen. Más abajo está el análisis de cada área: ${lista(DE_U.map(a=>`<button class="en" data-h="iraarea" data-a="${a}">${AREA[a][1]}</button>`))}.</p></div>
-<div class="hoja"><div class="cab"><h2>Los que más tomaron</h2><p class="tot"><b>${ver.length} temas</b></p></div>
-<table class="tt">${cabTema}<tbody>${ver.map(t=>filaTema(t,'r',AREA[t.a][1])).join('')}</tbody></table>
-${top.length&&F.length>top.length?`<button class="lk" data-h="mastemas" aria-expanded="${masT}">${masT?'Ver solo los primeros':`Ver los ${F.length-top.length} que cayeron en cuatro exámenes`}</button>`:''}
-<p class="pie">Cada número es un año: <span class="ti mu"><i class="si">22</i></span> si lo tomaron, <span class="ti mu"><i class="da">25</i></span> si solo lo dieron y <span class="ti mu"><i>19</i></span> si no estuvo. De 2023 y 2024 no hay examen.</p>
-<p class="pie">Los cuadrados azules son tus tres vueltas: leerlo, repasarlo y explicarlo sin mirar. Tocalos para tachar una. Tocá el nombre para abrir el tema desarrollado, con láminas, tablas y preguntas.</p></div></section>
-<section class="ama"><div class="txt"><h2 class="h1">Temas de la UNICEN</h2><p>Son los nueve contenidos que anunció, divididos en ${T.filter(t=>DE_N.includes(t.a)).length} temas con el material de 2020 y de 2025. El final pide 60 % en cada área, así que ninguna se puede dejar.</p></div>
-<div class="hoja"><div class="cab"><h2>Módulo 0</h2><p class="tot"><b>${temaN.length} temas</b></p></div>
-<div class="bot sie3" role="group" aria-label="Área de la UNICEN">${DE_N.map(a=>`<button class="b" data-h="verarean" data-a="${a}" aria-pressed="${a==areaN}">${AREA[a][1]}</button>`).join('')}</div>
-<table class="tt">${[...new Set(temaN.map(t=>t.c||'Los que agregaste'))].map(c=>`<tbody><tr class="ga"><th colspan="2" scope="rowgroup">${esc(c)}</th></tr>${temaN.filter(t=>(t.c||'Los que agregaste')==c).map(t=>filaTema(t,'t',[t.j?.length?'En la UNS: '+t.j.map(j=>T.find(x=>x.i==j)?.t).filter(Boolean).map(esc).join('; '):'',notaTema(t)].filter(Boolean).join('. '))).join('')}</tbody>`).join('')}</table>
-<div class="bot"><button class="b" data-h="temanuevo" data-a="${areaN}"${ro()}>Agregar tema</button></div>
-<p class="pie">Los que dicen «En la UNS» se parecen: si ya estudiaste uno, el otro es un repaso. En febrero, cuando manden los de 2027, se comparan con estos.</p></div></section>
-</div>
+<section class="lar azul"><div><div class="txt"><h1>Temas de la UNS</h1><p>Son ${T.filter(t=>AREA[t.a][0]=='u').length} temas en cinco áreas, y en el examen todas valen lo mismo. Elegí un área y seguí sus partes en orden: cada una prepara la que viene.</p>
+${botAreas(DE_U,areaV,'verarea','Área de la UNS')}
+<p>Cada tema tiene tres pasos: leerlo, repasarlo y explicarlo sin mirar. Cuando termines uno, tocá sus cuadrados.</p>
+<p>Abajo están los <button class="en" data-h="saltar-a" data-d="temas-n">temas de la UNICEN</button>.</p></div>
+${hojaTemas(areaV)}</div></section>
+<section class="lar ama"><div><div class="txt"><h2 class="h1" id="temas-n" tabindex="-1">Temas de la UNICEN</h2><p>Son los nueve contenidos que anunció, divididos en ${T.filter(t=>DE_N.includes(t.a)).length} temas con el material de 2020 y de 2025. El final pide 60 % en cada área, así que ninguna se puede dejar.</p>
+${botAreas(DE_N,areaN,'verarean','Área de la UNICEN')}
+<p>Si un tema se parece a uno de la UNS, estudiá uno y el otro queda como repaso. En febrero, cuando manden los de 2027, se comparan con estos.</p></div>
+${hojaTemas(areaN)}</div></section>
 <main>
-<h2 id="areas">Las cinco áreas</h2>
-<p>Valen lo mismo: cuatro preguntas de 20 puntos cada una. Elegí una para ver cómo pregunta, qué da puntos y sus temas en el orden para estudiarlos.</p>
-<div class="bot" role="group" aria-label="Área">${DE_U.map(a=>`<button class="b" data-h="verarea" data-a="${a}" aria-pressed="${a==areaV}">${AREA[a][1]}</button>`).join('')}</div>
-${areaT(areaV)}
+<h2>Los que más cayeron</h2>
+<p>Son ${F.length}, y todos cayeron en cuatro exámenes o más. Si te falta tiempo, empezá por estos. Los exámenes que hay son siete: de 2018 a 2022, 2025 y 2026.</p>
+<dl class="mc">${[7,6,5,4].map(n=>[n,F.filter(t=>veces(t)==n)]).filter(x=>x[1].length).map(([n,ts])=>`<div><dt>En ${NUM_L[n]} exámenes</dt><dd><ul>${ts.map(t=>`<li><button class="en" data-h="tema" data-t="${esc(t.i)}">${esc(t.t)}</button>, de ${AREA[t.a][1]}</li>`).join('')}</ul></dd></div>`).join('')}</dl>
+<h2 id="analisis">Cómo pregunta cada área</h2>
+<p>Qué dieron, qué tomaron, qué da puntos y dónde se pierden. Los temas de 2027 salen en Moodle al empezar cada semana: si aparece uno que no está en la lista, agregalo.</p>
+${botAreas(DE_U,areaV,'verarea','Área para ver cómo pregunta')}
+<section id="ar-${areaV}" class="ana"><h3>${AREA[areaV][2]}</h3>${definir(ANALISIS[areaV])}</section>
 ${traer('tema-','el tema borrado','temas borrados')}
 <h2>Cómo es el examen</h2>
 ${definir(EXAMEN)}
@@ -2176,6 +2379,8 @@ const reforzar=(ds,bs)=>{
   }
   const W=SEMANAS.map(s=>[s,suma(bs.filter(b=>s.includes(b.f)),'h'),suma(bs.filter(b=>s.includes(b.f)),'o')]),esta=W.find(w=>w[0].includes(h)),faltanW=W.filter(w=>w[0][0]>h),mx=faltanW.sort((a,b)=>b[1]-a[1])[0];
   if(esta?.[1]||mx?.[1])R.push(['Ritmo',[esta?.[1]?`Esta semana tocan ${esta[1]} h y tachaste ${esta[2]}.`:'',mx?.[1]?`La más cargada de las que vienen es la del ${entre(mx[0])}, con ${mx[1]} h.`:''].filter(Boolean).join(' ')]);
+  const NC=conC().map(corto),HC=suma(NC,'n'),FC=conC().filter(i=>corto(i).z&&!corto(i).ok).sort((a,b)=>corto(a).s/corto(a).z.length-corto(b).s/corto(b).z.length);
+  R.push(['Ejercicios cortos',HC?`Hiciste ${HC} y ${(k=>k==1?'uno salió':k?k+' salieron':'ninguno salió')(suma(NC,'b'))} bien. ${FC.length?`Lo más flojo: ${FC.slice(0,3).map(i=>`${esc(nomT(i))} (${estadoC(i)})`).join('; ')}.`:''}`:'Todavía no hiciste ninguno. Son 35 temas, en <a href="#practicar">Practicar</a>.']);
   const PR=preguntas(),YA=PR.filter(p=>prac(p.i).n),FL=flojas();
   R.push(['Preguntas',YA.length?`Respondiste ${YA.length} de ${PR.length} y ${(k=>k==1?'una salió':k?k+' salieron':'ninguna salió')(YA.length-FL.length)} bien. ${FL.length?`Lo más flojo: ${FL.slice(0,3).map(x=>`${esc(x.p.tt)||AREA[x.p.a][1]} (${x.v.p} de 20)`).join('; ')}.`:''}`:'Todavía no respondiste ninguna en <a href="#practicar">Practicar</a>.']);
   const IS=intentos(),FS=flojosSim(),GS=suma(TU.map(t=>({n:lim(S.get('gen-'+t.i)?.n,0,9999)})),'n');
@@ -2288,7 +2493,7 @@ const idTema=()=>{const h=location.hash.slice(1);return h.startsWith('tema-')&&e
 const TB_ID=Object.fromEntries(TB.map(t=>[t.i,1]));
 const parte=(id,t,n,h)=>h?`<section class="pte" style="order:${n}" id="${id}"><h2 tabindex="-1">${t}</h2>${h}</section>`:'';
 const fijo=(id,h)=>`<div id="${id}" data-fijo>${document.getElementById(id)?.firstChild?'':h()}</div>`;
-const orden=t=>temas().filter(x=>x.a==t.a&&es(TB_ID,x.i));
+const orden=t=>partesDe(t.a).P.flatMap(p=>p[1]).filter(x=>es(TB_ID,x.i)); // el de la guía: parte por parte
 // El ejemplo de examen de cada tema de la UNS: caso y consigna son una pregunta más de las de practicar; la respuesta viene con el tema
 const ejDe=i=>preguntas().find(p=>p.i==i+'-ex'&&p.tm==i);
 let respA=''; // el tema con la respuesta a la vista
@@ -2305,21 +2510,23 @@ ${ve?`<div class="des rta" id="rta"><h3>Una respuesta completa</h3>${S.has('preg
 <div class="pun"><h3>Qué da puntos</h3><p>${n==10?'Cada renglón vale 2 puntos.':'Todos los renglones valen lo mismo.'}</p><ul>${p.l.map(x=>`<li><i class="s ku" aria-hidden="true"></i><span>${texto(x)}</span></li>`).join('')}</ul></div>`:''}
 </section>`};
 const temaV=()=>{
-  const i=idTema(),t=tema(i),k=AREA[t.a][0],F=es(FICHA,i)?FICHA[i]:null,X=es(TX,i)?TX[i]:null,a=areaTx(i),o=orden(t),n=o.findIndex(x=>x.i==i);
+  const i=idTema(),t=tema(i),k=AREA[t.a][0],F=es(FICHA,i)?FICHA[i]:null,X=es(TX,i)?TX[i]:null,a=areaTx(i),o=orden(t),n=o.findIndex(x=>x.i==i),pt=partesDe(t.a).P.find(p=>p[1].some(x=>x.i==i));
   if(!X)traerTx(a);
   const saber=F?F.s.map(termino):X?.v||[],pide1=F?F.p.map(([y,x])=>['20'+y,esc(x)]):X?.p||[],leer1=F?F.l.map(donde):(X?.l||[]).map(([u,x])=>u?`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(x)}</a></li>`:`<li>${esc(x)}</li>`),conf=F?.e?esc(F.e):X?.x||'';
   const ej=k=='u'&&X?.e?ejDe(i):null,ps=preguntas().filter(p=>p.tm==i&&p!=ej);
   return`<article data-tema="${esc(i)}">
 <header class="cima ${k=='u'?'azul':'ama'}"><div>
-<div class="txt"><p><a href="#temas">Temas</a>, ${AREA[t.a][2]}</p><h1 tabindex="-1">${esc(t.t)}</h1>${X?fijo('re-'+i,()=>`<p>${X.r}</p>`):pide[a]=='no'?`<p>No se pudo traer el tema. Fijate si hay conexión.</p><div class="bot"><button class="b" data-h="otravez" data-a="${a}">Probar otra vez</button></div>`:'<p>Abriendo el tema…</p>'}</div>
+<div class="txt"><p><a href="#temas" data-h="${k=='u'?'verarea':'verarean'}" data-a="${t.a}">Temas</a>, ${AREA[t.a][2]}${pt?`: ${esc(pt[0])}`:''}</p><h1 tabindex="-1">${esc(t.t)}</h1>${X?fijo('re-'+i,()=>`<p>${X.r}</p>`):pide[a]=='no'?`<p>No se pudo traer el tema. Fijate si hay conexión.</p><div class="bot"><button class="b" data-h="otravez" data-a="${a}">Probar otra vez</button></div>`:'<p>Abriendo el tema…</p>'}</div>
 ${X?.f?`<div class="hoja">${fijo('la-'+i,()=>X.f)}</div>`:''}
-<div class="mio"><div class="vt" id="vu-${esc(i)}"><div class="gs" role="group" aria-label="Vueltas">${['Leerlo','Repasarlo','Explicarlo sin mirar'].map((x,j)=>`<button class="g" data-h="nivel" data-n="${j+1}" aria-pressed="${j<t.v}" aria-label="${x}"${ro()}><i class="s k${k}${j<t.v?' x':''}"></i></button>`).join('')}</div>
-<p>${['Falta leerlo.','Ya lo leíste. Falta repasarlo.','Ya lo repasaste. Falta explicarlo sin mirar.','Cerrado: lo explicás sin mirar.'][t.v]}</p></div>
-<div>${k=='u'?tira(t)+`<p>${dichoAnos(t)}${t.d.length&&t.d.every(y=>y==23||y==24)?' De 2023 y 2024 falta el examen.':''}</p>`:`<p>${t.c?`Es parte de ${esc(t.c)}, en el Módulo 0. `:''}${t.j?.length?`Se parece a lo de la UNS: ${lista(t.j.filter(j=>tema(j)).map(j=>`<a href="#tema-${j}">${esc(tema(j).t)}</a>`))}.`:'En la UNS no hay un tema parecido.'}</p>`}</div>
-${X?`<p>Ir a ${lista([...(ej?[['pa-ej','ejemplo de examen']]:[]),['pa-saber','para repasar'],...(pide1.length?[['pa-pidio','qué pidieron']]:[]),['pa-preg','preguntas'],['pa-leer','dónde leerlo'],['pa-nota','tus notas']].map(([d,x])=>`<button class="en" data-h="saltar-a" data-d="${d}">${x}</button>`))}.</p>`:''}</div>
+<div class="mio"><div class="vt" id="vu-${esc(i)}"><div class="gs" role="group" aria-label="Los tres pasos">${['Leerlo','Repasarlo','Explicarlo sin mirar'].map((x,j)=>`<button class="g" data-h="nivel" data-n="${j+1}" aria-pressed="${j<t.v}" aria-label="${x}"${ro()}><i class="s k${k}${j<t.v?' x':''}"></i></button>`).join('')}</div>
+<p>${PASO_L[t.v]}</p></div>
+<p>${[k=='u'?cayo(t):'',k=='u'&&dieron(t).length>1?`Estuvo en los apuntes de ${enAnos(dieron(t))}.`:'',k=='u'?'':`${t.j?.length?`Se parece a lo de la UNS: ${lista(t.j.filter(j=>tema(j)).map(j=>`<a href="#tema-${j}">${esc(tema(j).t)}</a>`))}.`:'En la UNS no hay un tema parecido.'}`,cuandoToca(i)].filter(Boolean).join(' ')}</p>
+${X?`<div class="ind"><p><b>En este tema</b></p><ol>${X.s.map(([h],j)=>`<li><button class="en" data-h="saltar-a" data-d="se-${j}">${h}</button></li>`).join('')}</ol>
+<p>Y al final: ${lista([...(ej?[['pa-ej','ejemplo de examen']]:[]),['pa-saber','para repasar'],...(pide1.length?[['pa-pidio','qué pidieron']]:[]),['pa-preg','preguntas'],['pa-leer','dónde leerlo'],['pa-nota','tus notas']].map(([d,x])=>`<button class="en" data-h="saltar-a" data-d="${d}">${x}</button>`))}.</p></div>`:''}
+${k=='u'?`<div class="bot">${conCortos(i)?`<button class="b" data-h="corto" data-t="${esc(i)}">Ejercicios cortos</button>`:''}<button class="b" data-h="simtema" data-t="${esc(i)}">Pregunta de examen</button></div>`:''}</div>
 </div></header>
 <div class="ma cuerpo">
-${X?fijo('de-'+i,()=>X.s.map(([h,tx,fg,tb])=>`<section class="sec${fg?'':' sf'}"><h2>${h}</h2>${tx?`<div class="des">${tx}</div>`:''}${fg?`<div class="lad">${fg}</div>`:''}${tb}</section>`).join('')):''}
+${X?fijo('de-'+i,()=>X.s.map(([h,tx,fg,tb],j)=>`<section class="sec${fg?'':' sf'}" id="se-${j}"><h2 tabindex="-1">${j+1}. ${h}</h2>${tx?`<div class="des">${tx}</div>`:''}${fg?`<div class="lad">${fg}</div>`:''}${tb}</section>`).join('')):''}
 ${ej?ejemploV(i,X,ej):''}
 <div class="fin2"><div>
 ${parte('pa-saber','Para repasar',1,saber.length?`<ul class="lin">${saber.map(x=>`<li>${x}</li>`).join('')}</ul>`:'')}
@@ -2618,7 +2825,11 @@ let ultimo='',delTema=false,simDe=leer('sim-de')||'',abierta=leer('sim-abierta')
 const pesoT=t=>{const v=notaSim(t.i);return(veces(t)+1)*(!v?1:v.p<10?3:v.p<BIEN?2:.4)*(t.i==ultimo?.05:1)};
 const sorteo=(ts,k,peso=pesoT)=>{const r=[];ts=[...ts];while(ts.length&&r.length<k){let z=Math.random()*ts.reduce((s,t)=>s+peso(t),0),i=0;while(i<ts.length-1&&(z-=peso(ts[i]))>0)i++;r.push(...ts.splice(i,1))}return r.map(t=>t.i)};
 const deArea=a=>TU.filter(t=>t.a==a),nuevaG=t=>`g${GV}.${t}.${nuevoId()}`;
-const simular=ts=>{if(!GEN[GV]||!ts.length)return;ultimo=ts.at(-1);for(const k in borr)if(ID_G.test(k))delete borr[k];anotar('borradores',borr);practicar(ts.map(nuevaG))};
+const simular=ts=>{
+  if(!ts.length)return;ultimo=ts.at(-1);for(const k in borr)if(ID_G.test(k))delete borr[k];anotar('borradores',borr);
+  const c=ts.map(nuevaG);if(GEN[GV])return practicar(c);
+  abrir({p:c[0],cola:c,n:0,res:[],tk:[],x:'',t0:Date.now()});minutero(); // el panel pide el generador y muestra la pregunta cuando llega
+};
 const otraSim=()=>{delTema=false;simular(simDe.startsWith('a:')&&es(AREA,simDe.slice(2))?sorteo(deArea(simDe.slice(2)),1):temaU(simDe)?[simDe]:sorteo(TU,1))};
 const armarEx=n=>{ // n preguntas por área, de temas distintos y con las áreas mezcladas. Lo que salió en los dos últimos sale menos
   const ya=examenes().filter(e=>e.nuevo).slice(-2).flatMap(e=>e.ts),mz=v=>v.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
@@ -2769,8 +2980,87 @@ const ELIGE_SIM={
   expapel:e=>{const x=examen(idEx());guardarR(x,deQue(x),{p:e.checked?1:0});dibujar()},
   expunto:e=>{const x=examen(idEx()),j=deQue(x),t=[...x.R[j].tk];t[+e.dataset.n]=e.checked;guardarR(x,j,{t:t.map(y=>y?1:0)});dibujar()}
 };
+// ───── Ejercicios cortos: se toca una opción o se escribe un número, y se corrige en el momento. temas/cortos.js los trae y arma cada ronda
+const CON_C='nucleo determinantes variables resumen tasas riesgo evidencia modelos prevencion vacunas economia sociologia costos antropologia bioetica transporte senales adn herencia microbios cadena control innata adaptativa grupos parasitos chagas farmacos homeostasis ciclo eta equipo familia ampliada genero'.split(' '),conCortos=i=>CON_C.includes(i),RONDA=10,MAT27='2027-02-01'; // MAT27: cuándo llega el material
+// corto-<tema> guarda n hechos, b bien, u cuándo, z los últimos veinte (1 bien, 0 mal), f los que fallaste e y los que ya salieron
+const corto=i=>una('corto-'+i,()=>{
+  const g=S.get('corto-'+i)||{},cl=v=>(Array.isArray(v)?v:[]).filter(x=>/^\d+\.(\d+|x)$/.test(x)),z=String(g.z??'').replace(/[^01]/g,'').slice(-20),s=z.replaceAll('0','').length;
+  return{n:lim(g.n,0,1e5),b:lim(g.b,0,1e5),z,s,f:cl(g.f),y:cl(g.y),ok:z.length>=RONDA&&s>=z.length*.8};
+});
+const estadoC=i=>(c=>c.z?`${c.s} de ${c.z.length} bien`:'Sin hacer')(corto(i));
+const conC=()=>CON_C.filter(i=>tema(i)),flojosC=()=>conC().filter(i=>corto(i).f.length).sort((a,b)=>corto(b).f.length-corto(a).f.length);
+const pesoC=t=>{const c=corto(t.i);return(veces(t)+1)*(!c.z?1.5:c.f.length?2:c.ok?.4:1)}; // lo que falta y lo que falló sale más seguido
+const empezarC=ts=>{ts=ts.filter(conCortos);if(ts.length)abrir({co:ts,q:null,j:0,r:[],g:0,x:'',e:null})};
+const guardarC=x=>{ // lo respondido que todavía no se guardó: al terminar la ronda, al cerrar y al irse de la página
+  if(!x?.q||!listo||x.r.length<=x.g)return;const T={};
+  for(;x.g<x.r.length;x.g++){const q=x.q[x.g];(T[q.t]??=[]).push([q.k,x.r[x.g]])}
+  aplicar(Object.entries(T).map(([t,v])=>{
+    const c=corto(t);let{f,y}=c;
+    for(const[k,ok]of v){f=f.filter(a=>a!=k);if(!ok)f=[...f,k];if(!k.endsWith('.x'))y=[...y.filter(a=>a!=k),k]}
+    return['corto-'+t,{n:c.n+v.length,b:c.b+v.filter(a=>a[1]).length,u:Date.now(),z:(c.z+v.map(a=>a[1]).join('')).slice(-20),f:f.slice(-12),y:y.slice(-60)}];
+  }));
+};
+
+// ───── La ronda, en el panel
+const cabC=(t,r)=>`<div class="cd"><h2 id="dt" tabindex="-1">${t}</h2><span>${r}</span><button class="b" data-h="cerrar">Cerrar</button></div>`;
+const filaC=()=>`<div class="qs filac" id="fi-c" aria-hidden="true">${ab.q.map((_,k)=>`<i class="s ku${k<ab.r.length?ab.r[k]?' x':' mal':''}"></i>`).join('')}</div>`;
+const numC=q=>String(q.n).replace('.',',')+(q.u=='%'?' %':q.u?' '+q.u:''),buenaC=q=>q.o?`«${esc(q.o[q.r])}»`:numC(q);
+const panelCorto=()=>{
+  if(!ab.q){
+    if(!window.CORTOS){traerTx('cortos');return cabC('Ejercicios cortos','')+`<div class="cu">${pide.cortos=='no'?'<p>No se pudieron traer los ejercicios. Fijate si hay conexión.</p><div class="bot"><button class="b" data-h="otravez" data-a="cortos">Probar otra vez</button></div>':'<p>Abriendo los ejercicios…</p>'}</div>`}
+    const ts=ab.co.length>RONDA?sorteo(TU.filter(t=>ab.co.includes(t.i)),RONDA,pesoC):ab.co;
+    ab.q=CORTOS.ronda(ts.map(t=>({t,f:corto(t).f,y:corto(t).y})),RONDA);
+  }
+  const n=ab.q.length,j=ab.j,q=ab.q[j],e=ab.e;if(j>=n)return finC();
+  return`${cabC('Ejercicios cortos',`${j+1} de ${n}`)}
+<div class="cu" id="co-${j}">${filaC()}
+<div class="caso" id="coq" tabindex="-1"><p class="lib">${esc(nomT(q.t))}</p>${q.x||''}${q.c?`<p>${esc(q.c)}</p>`:''}<p><b>${esc(q.p)}</b></p></div>
+${q.o?`<div class="ops" role="group" aria-label="Opciones">${q.o.map((o,k)=>`<button class="b${e?k==q.r?' si':k==e.v?' no':'':''}" data-h="cop" data-n="${k}"${e?' disabled':''}>${esc(o)}</button>`).join('')}</div>`
+:`<div class="num"><input id="cox" inputmode="decimal" autocomplete="off" maxlength="9" data-c="cox" value="${esc(ab.x)}" aria-label="Tu respuesta${q.u?q.u=='%'?', en porcentaje':', '+q.u:''}"${e?' disabled':''}>${q.u?`<span>${q.u}</span>`:''}${e?'':'<button class="b ll" data-h="conum">Corregir</button>'}</div>${ab.av?'<p role="status">Escribí un número, por ejemplo 12,5.</p>':''}`}
+${e?`<div class="res" id="res"><p><b>${e.ok?'Bien.':`No. ${q.o?'La correcta es':'Da'} ${buenaC(q)}.`}</b> ${esc(q.e)}</p><div class="bot"><button class="b ll" data-h="coseg">${j+1<n?'Seguir':'Ver el resultado'}</button></div></div>`:''}
+</div>`;
+};
+const finC=()=>{
+  const n=ab.q.length,M=ab.q.filter((_,k)=>!ab.r[k]),T=[...new Set(ab.q.map(q=>q.t))],R=[...new Set(M.map(q=>q.t))];
+  return`${cabC('Resultado',estadoTxt())}
+<div class="cu" id="co-fin">${filaC()}<p class="nota"><output>${n-M.length}</output> de ${n}</p>
+${M.length?`<div><h3>${M.length>1?'Los que fallaste':'El que fallaste'}</h3><ul class="lin">${M.map(q=>`<li>${q.x||''}${q.c?esc(q.c)+'<br>':''}${esc(q.p)}<br><b>${q.o?esc(q.o[q.r]):numC(q)}.</b> ${esc(q.e)}</li>`).join('')}</ul></div>
+<p>${M.length>1?'Vuelven':'Vuelve'} a salir en la próxima ronda del tema. Para repasar: ${lista(R.map(t=>`<button class="en" data-h="tema" data-t="${t}">${esc(nomT(t))}</button>`))}.</p>`:'<p>Salieron todos.</p>'}
+<div class="bot"><button class="b ll" data-h="corto" data-t="${ab.co.join(' ')}">Otra ronda</button><button class="b" data-h="coexa" data-t="${T.join(' ')}">${T.length>1?'Dos preguntas de examen':'Una pregunta de examen'}</button></div></div>`;
+};
+const contestar=(v,q=ab.q[ab.j])=>{
+  if(ab.e)return;const ok=q.o?v==q.r:Math.abs(v-q.n)<(q.n%1?.06:.001);
+  ab.e={v,ok};ab.av=0;ab.r.push(ok?1:0);dibujar();const s=dc.querySelector('[data-h=coseg]');s?.focus({preventScroll:true});s?.scrollIntoView({block:'nearest'});
+};
+const HACE_C={
+  corto:e=>empezarC(e.dataset.t.split(' ')),
+  cop:e=>contestar(+e.dataset.n),
+  conum:()=>{const x=ab.x.trim().replace(/\s*%$/,'');if(/^\d+([.,]\d+)?$/.test(x))return contestar(+x.replace(',','.'));ab.av=1;dibujar();$('#cox')?.focus()},
+  coseg:()=>{ab.j++;ab.e=null;ab.x='';if(ab.j>=ab.q.length)guardarC(ab);dibujar();dlg.scrollTop=0;$(ab.j<ab.q.length?'#coq':'#dt')?.focus({preventScroll:true})},
+  coexa:e=>{const T=e.dataset.t.split(' ');delTema=T.length==1;simular(sorteo(TU.filter(t=>T.includes(t.i)),Math.min(2,T.length)))}
+};
+const ESCRIBE_C={cox:e=>{ab.x=e.value}};
+addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.dataset?.c=='cox'){e.preventDefault();HACE_C.conum()}});
+
+// ───── La franja de Practicar
+const deHoyC=()=>[...new Set(dia(HOY()).b.filter(b=>b.q=='u').flatMap(b=>[...deLaP(b),...(b.tm&&conCortos(b.tm)&&tema(b.tm)?[b.tm]:[])]))];
+const cortosV=()=>{
+  const ts=conC(),H=deHoyC(),F=flojosC(),b=(t,x,l)=>`<button class="b${l?' ll':''}" data-h="corto" data-t="${x.join(' ')}">${t}</button>`,ya=HOY()>=MAT27;
+  const area=a=>{const x=ts.filter(i=>temaU(i).a==a);return x.length?`<section class="cta"><div><h3>${AREA[a][1]}</h3>${x.length>1?`<button class="lk" data-h="corto" data-t="${x.join(' ')}" aria-label="Mezclar los temas de ${AREA[a][1]}">Mezclar</button>`:''}</div>
+<ul>${x.map(i=>`<li><button class="fc" data-h="corto" data-t="${i}"><i class="s ku${corto(i).ok?' x':''}" aria-hidden="true"></i><span>${esc(nomT(i))}</span><small>${estadoC(i)}</small></button></li>`).join('')}</ul></section>`:''};
+  return`<div class="lar azul"><div>
+<div class="txt"><h1>${ya?'Ejercicios cortos':'Practicar antes de febrero'}</h1>
+<p>${ya?'Cuando sepas qué textos trae el material 2027, quedate con los temas que estén.':'El material 2027 llega en febrero y nadie sabe qué trae. Estos son los 35 temas que más conviene adelantar: los 23 que estudiás en enero y otros 12 que ya cayeron en cuatro exámenes o más.'}</p>
+<p>Cada ronda son diez ejercicios. Tocás una opción o escribís un número, y ves enseguida si está bien y por qué.</p>
+${H.length?`<p><b>Hoy toca:</b> ${H.map(i=>esc(minus(nomT(i)))).join('; ')}.</p>`:F.length?`<p><b>Para repasar:</b> ${F.slice(0,3).map(i=>esc(minus(nomT(i)))).join('; ')}.</p>`:''}
+<div class="bot">${H.length?b('Practicar lo de hoy',H,1):F.length?b('Repasar lo que falló',F.slice(0,3),1):''}${b('Mezclar todos',ts,!H.length&&!F.length)}</div></div>
+<div class="hoja"><div class="cab"><h2>${ya?'Por tema':'Ejercicios cortos'}</h2><p class="tot"><span class="ku">${ts.filter(i=>corto(i).ok).length} de ${ts.length} bien</span></p></div>
+<div class="cdc"><div>${['aeds','cli','cc'].map(area).join('')}</div><div>${['bio','sic'].map(area).join('')}</div></div>
+<p class="pie">Cada cuadrado es un tema. Se tacha cuando hiciste diez ejercicios o más y te salieron bien 8 de cada 10. Los que fallás vuelven primero.</p></div>
+</div></div>`;
+};
 // ───── Panel de un día o de un tema
-let ab=null; // qué está abierto: {d:fecha,ed:id del bloque en edición}, {t:tema}, {p:pregunta…}, {fin:notas}, {pe:pregunta en edición} o {en:plan de enero}
+let ab=null; // qué está abierto: {d:fecha,ed:id del bloque en edición}, {t:tema}, {p:pregunta…}, {co:temas,q:ejercicios…}, {fin:notas}, {pe:pregunta en edición} o {en:plan de enero}
 const estadoTxt=()=>({cargando:'Cargando…',lectura:'Solo lectura',cortado:'Sin conexión',sin:'Sin conexión'})[modo]||(pend.size?'Guardando…':'Guardado');
 const opDias=f=>{
   let h='<option value="">Elegí el día</option>',m=0;
@@ -2796,17 +3086,17 @@ ${b.o<b.h?`<label class="f">${b.o?'Pasar a otro día las horas que faltan':'Pasa
 :`<div class="bot" id="bo-${esc(b.i)}"><button class="b" data-h="editar"${ro()}>Cambiar</button></div>`}
 </section>`;
 const panelDia=()=>{
-  const f=ab.d,d=dia(f),v=vencen(f),falta=d.b.filter(b=>b.o<b.h),k=DIAS.indexOf(f);
+  const f=ab.d,d=dia(f),v=vencen(f),falta=d.b.filter(b=>b.o<b.h),fh=d.e=='no'?suma(falta,'h')-suma(falta,'o'):0,k=DIAS.indexOf(f);
   return`<div class="cd ${d.e}"><h2 id="dt" tabindex="-1"><b>${num(f)}</b><span>${D[sem(f)]}<br>${MES[mes(f)-1]}</span></h2><span>${estadoTxt()}</span><button class="b" data-h="cerrar">Cerrar</button></div>
 <div class="cu">
 ${esEx(d.e)?`<p><b>${TIPO[d.e]}.</b></p>`:''}
-${d.b.length?`<p class="lib">Tocá cada cuadrado para tachar una hora hecha.</p>`:esEx(d.e)?'':`<p class="lib">${d.e=='no'?'Marcaste que este día no podés estudiar. Para usarlo, elegí «Día común» más abajo.':'Este día está libre.'}</p>`}
+${d.b.length?`<p class="lib">${fh?`Marcaste que este día no podés estudiar, pero ${fh>1?`quedan ${fh} h cargadas. Más abajo las`:'queda una hora cargada. Más abajo la'} podés pasar a otro día.`:'Tocá cada cuadrado para tachar una hora hecha.'}</p>`:esEx(d.e)?'':`<p class="lib">${d.e=='no'?'Marcaste que este día no podés estudiar. Para usarlo, elegí «Día común» más abajo.':'Este día está libre.'}</p>`}
 ${d.b.map((b,j)=>bloque(f,b,j)).join('')}
 ${v.length?`<div class="t" id="ve-${f}">${v.map(vence).join('')}</div>`:''}
 <div class="f" role="group" aria-label="Agregar">Agregar<div class="bot">${Object.entries(QUIEN).map(([q,t])=>`<button class="b" data-h="agregar" data-q="${q}"${ro()}><i class="s k${q}"></i>${t}</button>`).join('')}</div></div>
 <label class="f" id="av-${f}">Aviso<textarea rows="2" data-c="aviso"${ro()}>${esc(d.v)}</textarea></label>
 <label class="f" id="ti-${f}">Este día es<select data-c="tipo"${ro()}>${Object.entries(TIPO).map(([e,t])=>`<option value="${e}"${e==d.e?' selected':''}>${t}</option>`).join('')}</select></label>
-${falta.length>1?`<label class="f" id="to-${f}">Pasar a otro día todo lo que falta<select data-c="todo"${ro()}>${opDias(f)}</select></label>`:''}
+${falta.length>(fh?0:1)?`<label class="f" id="to-${f}">Pasar a otro día todo lo que falta<select data-c="todo"${ro()}>${opDias(f)}</select></label>`:''}
 ${d.ed?`<div class="bot" id="or-${f}"><button class="b" data-h="original"${ro()}>${BASE[f]?'Volver al plan original':'Vaciar este día'}</button></div>`:''}
 <div class="par" id="ir">${[DIAS[k-1],DIAS[k+1]].map(g=>g?`<button class="b" data-h="dia" data-d="${g}">${mayus(D[sem(g)])} ${num(g)}</button>`:'<span></span>').join('')}</div>
 </div>`;
@@ -2818,15 +3108,15 @@ const panelTema=()=>{
   const t=tema(ab.t);if(!t)return'';const k=AREA[t.a][0];
   return`<div class="cd"><h2 id="dt" tabindex="-1">Tema de la ${QUIEN[k]}</h2><span>${estadoTxt()}</span><button class="b" data-h="cerrar">Cerrar</button></div>
 <div class="cu" id="te-${esc(t.i)}">
-<div id="vu-${esc(t.i)}"><div class="gs" role="group" aria-label="Vueltas">${['Leerlo','Repasarlo','Explicarlo sin mirar'].map((x,j)=>`<button class="g" data-h="nivel" data-n="${j+1}" aria-pressed="${j<t.v}" aria-label="${x}"${ro()}><i class="s k${k}${j<t.v?' x':''}"></i></button>`).join('')}</div>
-<p>${['Falta leerlo.','Ya lo leíste. Falta repasarlo.','Ya lo repasaste. Falta explicarlo sin mirar.','Cerrado: lo explicás sin mirar.'][t.v]}</p></div>
+<div id="vu-${esc(t.i)}"><div class="gs" role="group" aria-label="Los tres pasos">${['Leerlo','Repasarlo','Explicarlo sin mirar'].map((x,j)=>`<button class="g" data-h="nivel" data-n="${j+1}" aria-pressed="${j<t.v}" aria-label="${x}"${ro()}><i class="s k${k}${j<t.v?' x':''}"></i></button>`).join('')}</div>
+<p>${PASO_L[t.v]}</p></div>
 <div class="f" id="pt-${esc(t.i)}" role="group" aria-label="Preguntas para practicar">Preguntas para practicar${(ps=>ps.length?`<div class="gs">${ps.map(cuadP).join('')}</div>`:'')(preguntas().filter(p=>p.tm==t.i))}
 ${pidiendo==t.i?`<div class="t pi">${enCurso('Claude está escribiendo la pregunta.')}</div>`:`<div class="bot"><button class="b" data-h="pregnueva" data-t="${esc(t.i)}"${ro()}>Escribir una</button>${claude&&!pidiendo&&t.t.trim()?`<button class="b" data-h="pedir" data-t="${esc(t.i)}"${ro()}>Pedírsela a Claude</button>`:''}</div>`}</div>
 <label class="f">Notas y dudas<textarea rows="5" data-c="tnota"${ro()}>${esc(t.nota)}</textarea></label>
 ${ajustes(t)}
 </div>`;
 };
-const panel=()=>ab.d?panelDia():ab.t?panelTema():ab.p?(ID_G.test(ab.p)?panelSim():panelPreg()):ab.pe?panelEdP():ab.en?panelEnero():panelFin();
+const panel=()=>ab.d?panelDia():ab.co?panelCorto():ab.t?panelTema():ab.p?(ID_G.test(ab.p)?panelSim():panelPreg()):ab.pe?panelEdP():ab.en?panelEnero():panelFin();
 const abrir=x=>{
   ab=x;const h=panel();if(!h)return dlg.open?cerrar():void(ab=null);poner(dc,h);
   const ya=dlg.open;if(!ya){dlg.append(barra);dlg.showModal()}
@@ -2834,7 +3124,7 @@ const abrir=x=>{
   dlg.scrollTop=0;
 };
 const limpiar=()=>{
-  const x=ab;if(!x)return;ab=null;if(x.cl)ctl?.abort();
+  const x=ab;if(!x)return;ab=null;if(x.cl)ctl?.abort();guardarC(x);
   if(x.pe&&S.get('preg-'+x.pe)?.nuevo){const p=pregunta(x.pe);if(p&&!(p.c+p.q+p.l.join('')).trim())aplicar([['preg-'+x.pe,null]])} // quedó en blanco
   dc.replaceChildren();document.body.append(barra);pintar();
 };
@@ -2866,7 +3156,7 @@ const pasarV=()=>(GUARDADO.preparar(),`
 const bloqueDe=e=>e.closest('[data-b]')?.dataset.b,bl=(e,f=ab.d)=>{const i=bloqueDe(e);return dia(f).b.find(x=>x.i==i)};
 // El tema que se toca: el de la página abierta o el del panel. Los que tienen desarrollo se abren como página
 const temaDe=e=>e.closest('[data-tema]')?.dataset.tema||ab?.t,irATema=i=>{if(!es(TB_ID,i))return abrir({t:i});if(dlg.open)cerrar();location.hash='tema-'+i};
-const HACE={...HACE_SIM,
+const HACE={...HACE_SIM,...HACE_C,
   dia:e=>abrir({d:e.dataset.d}),
   cerrar,
   hora:e=>{const f=e.closest('[data-f]')?.dataset.f||ab.d,b=bl(e,f),k=+e.dataset.n;if(b)marcar(f,b.i,b.o==k?k-1:k)},
@@ -2882,7 +3172,7 @@ const HACE={...HACE_SIM,
   nivel:e=>{const t=tema(temaDe(e)),k=+e.dataset.n;if(t)guardarEn('tema-',t.i,{v:t.v==k?k-1:k})},
   tema:e=>irATema(e.dataset.t),
   ajustar:e=>{const i=temaDe(e);ajusta=ajusta==i?'':i;dibujar()},
-  'saltar-a':e=>{const x=$('#'+(e.dataset.d=='pa-preg'&&!$('#pa-preg')?'pt-'+CSS.escape(temaDe(e)):e.dataset.d));x?.scrollIntoView();x?.querySelector('h2')?.focus({preventScroll:true})},
+  'saltar-a':e=>{const x=$('#'+(e.dataset.d=='pa-preg'&&!$('#pa-preg')?'pt-'+CSS.escape(temaDe(e)):e.dataset.d));x?.scrollIntoView();(x?.matches('h2')?x:x?.querySelector('h2'))?.focus({preventScroll:true})},
   verresp:e=>{const i=temaDe(e);respA=respA==i?'':i;dibujar();const y=respA?$('#rta').getBoundingClientRect().top:0;if(y>innerHeight*.6)scrollBy(0,y-innerHeight*.35)},
   verrespp:()=>{ab.rx=!ab.rx;const a=areaTx(ab.p.slice(0,-3));if(ab.rx&&pide[a]=='no')pide[a]='';dibujar();if(ab.rx)$('#rtap')?.scrollIntoView({block:'start'})},
   otravez:e=>{pide[e.dataset.a]='';dibujar()},
@@ -2891,8 +3181,6 @@ const HACE={...HACE_SIM,
   pedido:async()=>decir(await alPortapapeles(PEDIDO)?'El pedido quedó copiado.':'Este navegador no dejó copiar. Seleccioná el texto y copialo a mano.'),
   verarean:e=>{areaN=e.dataset.a;anotar('arean',areaN);dibujar()},
   verarea:e=>{areaV=e.dataset.a;anotar('area',areaV);dibujar()},
-  iraarea:e=>{HACE.verarea(e);$('#areas')?.scrollIntoView()},
-  mastemas:()=>{masT=!masT;dibujar()},
   temanuevo:e=>{const i=nuevoId();guardarEn('tema-',i,{nuevo:Date.now(),a:e.dataset.a,t:''});abrir({t:i});dc.querySelector('[data-c=tnombre]')?.focus()},
   temax:e=>{const t=tema(temaDe(e));if(ab)cerrar();else{ajusta='';location.hash='temas'}if(t)quitar('tema-',t.i,`Se borró «${t.t||'Sin nombre'}».`)},
   llevar,cargarpegado:cargarPegado,
@@ -2904,7 +3192,7 @@ const HACE={...HACE_SIM,
   semana:e=>{const a=e.dataset.s;semAb[a]=e.getAttribute('aria-expanded')!='true';dibujar()},
   como:()=>{como=!como;dibujar()},
   repartir,yahechas:yaHechas,sacar:sacarEnero,
-  enero:()=>{const h=mas(HOY(),1),l=ENERO.find(f=>f>=h&&sem(f)==0&&f>'2027-01-03')||ENERO.find(f=>f>=h)||ENERO.at(-1);abrir({en:{de:l,hs:4,ds:[0,1,2,3,4],fe:1}})},
+  enero:()=>{const h=mas(HOY(),1),l=ENERO.find(f=>f>=h&&sem(f)==0&&f>'2027-01-03')||ENERO.find(f=>f>=h)||ENERO.at(-1);abrir({en:{de:l,hs:7,ds:[0,1,2,3,4],fe:1}})},
   enh:e=>{ab.en.hs=lim(ab.en.hs+ +e.dataset.n,1,8);dibujar()},
   end:e=>{const k=+e.dataset.n,d=ab.en.ds;ab.en.ds=d.includes(k)?d.filter(x=>x!=k):[...d,k];dibujar()},
   enya:()=>{const o=ab.en;cerrar();cargarEnero(o)},
@@ -2935,7 +3223,7 @@ addEventListener('click',e=>{
 const numero=(e,z)=>{const s=e.value.replace(/\D/g,'');return s===''?null:Math.min(z,+s)};
 const guardarNum=(doc,ruta,v)=>{const{m,...g}=S.get(doc)||{},[k,a]=ruta;
   if(a){g[k]={...g[k]};if(v==null)delete g[k][a];else g[k][a]=v;if(!Object.keys(g[k]).length)delete g[k]}else if(v==null)delete g[k];else g[k]=v;aplicar([[doc,g]])};
-const ESCRIBE={...ESCRIBE_SIM,
+const ESCRIBE={...ESCRIBE_SIM,...ESCRIBE_C,
   texto:e=>cambiar(ab.d,bloqueDe(e),{t:e.value}),
   aviso:e=>aplicar([docDia(ab.d,{v:e.value})]),
   tnombre:e=>guardarEn('tema-',temaDe(e),{t:e.value.replace(/\n/g,' ')}),
